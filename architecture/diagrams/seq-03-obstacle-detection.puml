@@ -1,0 +1,38 @@
+@startuml seq-03-obstacle-detection
+
+title Scenario 3: Obstacle Detection and Execution Termination
+
+actor "Rover Operator" as operator
+participant "CLI" as cli
+participant "Command Processor" as cmd
+participant "Rover Controller" as ctrl
+participant "Mars Grid" as grid
+
+operator -> cli : provide position (0,0), direction N,\ncommand string "FFF",\ngrid 10x10, obstacles=[(0,2)]
+
+cli -> cmd : pass raw input
+
+cmd -> cmd : parse and validate commands [F, F, F]
+cmd -> grid : initialise(width=10, height=10, obstacles=[(0,2)])
+cmd -> ctrl : execute(commands, start=(0,0), direction=N, grid)
+
+ctrl -> ctrl : calculate target position\n(0,0) moving N → (0,1)
+ctrl -> grid : wrap((0,1))
+grid --> ctrl : (0,1)
+ctrl -> grid : is_blocked((0,1))
+grid --> ctrl : false
+ctrl -> ctrl : commit move\nposition=(0,1), direction=N
+
+ctrl -> ctrl : calculate target position\n(0,1) moving N → (0,2)
+ctrl -> grid : wrap((0,2))
+grid --> ctrl : (0,2)
+ctrl -> grid : is_blocked((0,2))
+grid --> ctrl : true — obstacle at (0,2)
+
+ctrl -> ctrl : halt execution\npreserve last valid state\nposition=(0,1), direction=N
+
+ctrl --> cmd : result(position=(0,1), direction=N, obstacle=(0,2))
+cmd --> cli : result(position=(0,1), direction=N, obstacle=(0,2))
+cli --> operator : print "O:0:1:N" (obstacle encountered)
+
+@enduml

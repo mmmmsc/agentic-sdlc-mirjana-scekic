@@ -1,0 +1,36 @@
+@startuml seq-01-successful-execution
+
+title Scenario 1: Successful Command Sequence Execution
+
+actor "Rover Operator" as operator
+participant "CLI" as cli
+participant "Command Processor" as cmd
+participant "Rover Controller" as ctrl
+participant "Mars Grid" as grid
+
+operator -> cli : provide position (0,0), direction N,\ncommand string "FFRFF",\ngrid 10x10, no obstacles
+
+cli -> cmd : pass raw input
+
+cmd -> cmd : parse and validate commands\n[F, F, R, F, F]
+cmd -> grid : initialise(width=10, height=10, obstacles=[])
+cmd -> ctrl : execute(commands, start=(0,0), direction=N, grid)
+
+loop for each command in [F, F, R, F, F]
+    alt movement command (F or B)
+        ctrl -> ctrl : calculate target position\nbased on current position and orientation
+        ctrl -> grid : wrap(target position)
+        grid --> ctrl : wrapped position
+        ctrl -> grid : is_blocked(wrapped position)
+        grid --> ctrl : false
+        ctrl -> ctrl : commit move\nupdate position
+    else rotation command (L or R)
+        ctrl -> ctrl : update orientation only\nno grid query
+    end
+end
+
+ctrl --> cmd : result(position=(2,2), direction=E, obstacle=none)
+cmd --> cli : result(position=(2,2), direction=E, obstacle=none)
+cli --> operator : "2:2:E"
+
+@enduml

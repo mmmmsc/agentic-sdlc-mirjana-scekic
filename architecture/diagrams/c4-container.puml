@@ -1,0 +1,16 @@
+@startuml c4-container
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Container Diagram - Mars Rover
+
+Person(operator, "Rover Operator", "Controls the rover by issuing commands.")
+
+System_Boundary(rover_system, "Mars Rover System") {
+    Container(app, "Mars Rover Application", "Python 3.12", "Accepts a command sequence, navigates the rover across the Mars grid, detects obstacles, and reports the result.")
+}
+
+Rel(operator, app, "Provides initial position, orientation, and command sequence", "stdin / CLI args")
+Rel(app, operator, "Returns final position, orientation, and obstacle status", "stdout")
+
+@enduml

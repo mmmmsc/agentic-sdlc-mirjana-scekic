@@ -1,0 +1,21 @@
+@startuml deployment
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+title Deployment Diagram - Mars Rover
+
+Person(operator, "Rover Operator", "Runs the application and provides commands.")
+
+Deployment_Node(machine, "Developer / Operator Machine", "Linux, macOS, or Windows") {
+
+    Deployment_Node(runtime, "Python 3.12 Runtime", "CPython 3.12") {
+
+        Container(app, "Mars Rover Application", "Python 3.12", "Single-process CLI application. All state is held in memory for the duration of one run.")
+
+    }
+}
+
+Rel(operator, app, "Invokes with position, orientation, commands, and grid parameters", "CLI args / stdin")
+Rel(app, operator, "Returns final position, orientation, and obstacle status", "stdout")
+
+@enduml
