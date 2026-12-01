@@ -1,0 +1,28 @@
+@startuml c4-component-rover
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Component Diagram - Mars Rover Application
+
+Person(operator, "Rover Operator", "Controls the rover by issuing commands.")
+
+Container_Boundary(app, "Mars Rover Application") {
+
+    Component(cli, "CLI", "Python 3.12", "Interface layer. Reads operator input from stdin or CLI arguments, invokes the Command Processor, and writes the result to stdout. Contains no domain logic.")
+
+    Component(cmd_processor, "Command Processor", "Python 3.12", "Parses and validates the raw command string into a sequence of discrete commands. Initialises the Mars Grid and Rover Controller, then delegates execution.")
+
+    Component(rover_ctrl, "Rover Controller", "Python 3.12", "Maintains rover position and orientation. Applies movement rules for each command. Queries the Mars Grid before committing a move. Halts and preserves last valid state when a move is blocked.")
+
+    Component(mars_grid, "Mars Grid", "Python 3.12", "Holds grid dimensions and obstacle positions. Given a target position, resolves wrap-around coordinates and answers whether that cell is blocked. Does not calculate movement.")
+
+}
+
+Rel(operator, cli, "Provides position, orientation, and command sequence", "stdin / CLI args")
+Rel(cli, operator, "Returns final position, orientation, and obstacle status", "stdout")
+Rel(cli, cmd_processor, "Passes raw input")
+Rel(cmd_processor, rover_ctrl, "Passes validated command sequence")
+Rel(rover_ctrl, mars_grid, "Queries for obstacle check and boundary wrapping")
+Rel(cmd_processor, mars_grid, "Initialises grid dimensions and obstacles")
+
+@enduml

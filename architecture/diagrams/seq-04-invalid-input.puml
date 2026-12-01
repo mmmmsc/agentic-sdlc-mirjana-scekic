@@ -1,0 +1,23 @@
+@startuml seq-04-invalid-input
+
+title Scenario 4: Invalid Command Input
+
+actor "Rover Operator" as operator
+participant "CLI" as cli
+participant "Command Processor" as cmd
+participant "Rover Controller" as ctrl
+participant "Mars Grid" as grid
+
+operator -> cli : provide position (0,0), direction N,\ncommand string "FXF",\ngrid 10x10, no obstacles
+
+cli -> cmd : pass raw input
+
+cmd -> cmd : parse and validate commands\ndetects unknown command 'X'
+
+cmd --> cli : validation error\n(invalid command 'X')
+
+note over ctrl, grid : Rover Controller and Mars Grid\nare never invoked
+
+cli --> operator : print error message\n"Invalid command: X"
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml seq-02-boundary-wrapping
+
+title Scenario 2: Movement Across a Grid Boundary with Wrapping
+
+actor "Rover Operator" as operator
+participant "CLI" as cli
+participant "Command Processor" as cmd
+participant "Rover Controller" as ctrl
+participant "Mars Grid" as grid
+
+operator -> cli : provide position (0,0), direction S,\ncommand string "F",\ngrid 5x5, no obstacles
+
+cli -> cmd : pass raw input
+
+cmd -> cmd : parse and validate commands [F]
+cmd -> grid : initialise(width=5, height=5, obstacles=[])
+cmd -> ctrl : execute(commands, start=(0,0), direction=S, grid)
+
+ctrl -> ctrl : calculate target position\n(0,0) moving S → raw (0,-1)
+ctrl -> grid : wrap(position=(0,-1))
+note right of grid : x = 0 mod 5 = 0\ny = -1 mod 5 = 4\nwrapped → (0,4)
+grid --> ctrl : wrapped position (0,4)
+ctrl -> grid : is_blocked((0,4))
+grid --> ctrl : false
+ctrl -> ctrl : commit move\nposition=(0,4), direction=S
+
+ctrl --> cmd : result(position=(0,4), direction=S, obstacle=none)
+cmd --> cli : result(position=(0,4), direction=S, obstacle=none)
+cli --> operator : print "0:4:S"
+
+@enduml

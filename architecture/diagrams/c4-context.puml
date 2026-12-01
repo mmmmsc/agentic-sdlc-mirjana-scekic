@@ -1,0 +1,14 @@
+@startuml c4-context
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title System Context Diagram - Mars Rover
+
+Person(operator, "Rover Operator", "Controls the rover by issuing commands.")
+
+System(rover, "Mars Rover System", "Processes commands, navigates the Mars grid, detects obstacles, and reports execution results.")
+
+Rel(operator, rover, "Sends movement commands")
+Rel(rover, operator, "Returns position, direction, and execution results")
+
+@enduml
