@@ -100,3 +100,56 @@ def test_command_fe_001_2_s2_given_validation_error_when_cli_runs_then_to_stderr
     assert (
         "(0, 1)" not in captured.out or "No" in captured.out
     ), "stdout should not contain successful execution result"
+
+
+def test_command_infra_001_2_s1_given_first_exec_when_isolated_then_second_fresh(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.2-S1: Independent application runs."""
+    # GIVEN a first execution at (0, 0) facing N with command FFRFF
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution ends at (2, 2) facing E
+    assert "(2, 2)" in captured_first.out
+
+    # GIVEN a second execution at (0, 0) facing N with command F
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the second execution runs
+    monkeypatch.setattr(sys, "argv", argv_second)
+    main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution starts fresh from (0, 0) and ends at (0, 1)
+    assert (
+        "(0, 1)" in captured_second.out
+    ), "Second execution should start fresh from (0, 0) and move to (0, 1)"
