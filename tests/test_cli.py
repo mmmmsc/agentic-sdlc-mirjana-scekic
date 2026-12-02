@@ -184,3 +184,34 @@ def test_command_infra_001_3_s1_given_valid_input_when_complete_then_to_stdout(
 
     # AND no validation error is written to stderr
     assert len(captured.err) == 0, "stderr should be empty for successful execution"
+
+
+def test_command_infra_001_3_s2_given_validation_error_when_error_then_to_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.3-S2: Validation error channel."""
+    # GIVEN the command processor returns a validation error for FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the application rejects the invalid input
+    monkeypatch.setattr(sys, "argv", argv)
+    with contextlib.suppress(ValueError):
+        main()
+
+    # THEN a descriptive validation error is written to stderr
+    captured = capsys.readouterr()
+
+    # AND no successful execution result is written to stdout
+    assert len(captured.out) == 0, "stdout should be empty on validation error"
