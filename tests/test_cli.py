@@ -209,14 +209,22 @@ def test_command_infra_001_3_s2_given_validation_error_when_error_then_to_stderr
 
     # WHEN the application rejects the invalid input
     monkeypatch.setattr(sys, "argv", argv)
-    with contextlib.suppress(ValueError):
-        main()
+    exit_code = main()
 
     # THEN a descriptive validation error is written to stderr
     captured = capsys.readouterr()
 
-    # AND no successful execution result is written to stdout
-    assert len(captured.out) == 0, "stdout should be empty on validation error"
+    # AND stdout is empty
+    assert captured.out == "", "stdout should be empty on validation error"
+
+    # AND stderr contains a descriptive error naming the invalid command X
+    assert "X" in captured.err, "stderr should name the invalid command X"
+    assert (
+        "error" in captured.err.lower() or "invalid" in captured.err.lower()
+    ), "stderr should contain descriptive error"
+
+    # AND main() returns exit code 1
+    assert exit_code == 1, "main() should return exit code 1 on validation error"
 
 
 def test_command_infra_001_3_s3_given_unhandled_exception_then_propagates(
