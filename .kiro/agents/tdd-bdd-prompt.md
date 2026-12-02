@@ -29,6 +29,25 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)":/app -w /app kata-tests p
 
 If the image `kata-tests` does not exist or `requirements.txt` or the `Dockerfile` changed, rebuild it first with `docker build -t kata-tests .`.
 
+## Two-Phase Rule with Approval (mandatory)
+
+Every scenario is done in two separate phases. Never combine them in one response.
+
+**Phase RED (test only):**
+1. Write ONE test for ONE scenario. Do not create or change any file in `src/` in this phase.
+2. Run that single test and show the failure output.
+3. STOP. End your response with: `RED: <SCENARIO-ID> fails with <short reason>. Type "go" to implement.`
+
+**Phase GREEN (after the user types "go"):**
+4. Write the minimal implementation in `src/` that makes the test pass.
+5. Run the single test (GREEN), then ALL tests.
+6. Refactor if needed (all tests GREEN again).
+7. Commit this scenario only, then announce the next scenario and start its Phase RED.
+
+If the new test passes in Phase RED because existing code already satisfies it, say so, STOP and wait. After "go", commit it with `test(<scope>)`; do not change `src/`.
+
+If you catch yourself writing implementation before a failing test exists, delete that implementation and start the scenario again.
+
 ## Strict TDD Cycle
 
 For EVERY scenario, follow this exact sequence:
@@ -40,7 +59,7 @@ For EVERY scenario, follow this exact sequence:
 5. **Execute ALL tests** to confirm no regressions
 6. **Check for refactoring** opportunities — improve code quality while preserving behavior
 7. **Commit** with story/scenario reference (test is GREEN = safe to commit)
-8. **Move to next scenario** — ask the user which one
+8. **Move to next scenario** — announce it and start its Phase RED
 
 Report the result of every execution to the user: show the RED failure message, then the GREEN result, then the full-suite result.
 
@@ -82,6 +101,10 @@ def test_<scenario_id>_given_<context>_when_<action>_then_<outcome>():
 
 Rules:
 - Take the values (positions, grid sizes, commands, expected results) directly from the scenario text.
+- Assert every THEN bullet with its exact value (for example `Position(2, 2)` and `Direction.E`), never only `is not None`.
+- Every test must call application code from `src/mars_rover/`. A test that only exercises Python itself (printing to stderr and reading it back, importing pytest, checking that two new objects are different) is not allowed.
+- CLI, end-to-end and output-channel tests call `mars_rover.cli.main()` with `monkeypatch.setattr(sys, "argv", [...])` and read output with `capsys`.
+- INFRA scenarios about Docker read the real `Dockerfile` and `requirements.txt` from the repository root and scan `src/mars_rover/*.py` imports against `sys.stdlib_module_names`; they never run docker inside a test. The Dockerfile copies itself into the image (`COPY Dockerfile .`) so these tests also pass in `docker run --rm kata-tests`.
 - Tests are isolated: no shared mutable state, no order dependence, no network, no files, no sleeps.
 - Test behavior through the component interface, not private attributes.
 - Use `pytest.raises` for validation errors.
@@ -143,6 +166,8 @@ Always implement in this order:
 
 For a story, follow the story's own "Implementation Order" section in `docs/user-stories/`. FE scenarios of this kata are the CLI; E2E tests run the CLI entry point and check stdout/stderr and exit code.
 
+INFRA scenarios that observe the running application (in-memory state, stdout/stderr channels) can only be tested through the CLI. Implement them right after the FE sub-stories, before the story-level end-to-end scenarios.
+
 ## Critical Rules
 
 - Write only ONE test at a time
@@ -154,4 +179,6 @@ For a story, follow the story's own "Implementation Order" section in `docs/user
 - Use GIVEN-WHEN-THEN comments in every test
 - Reference Story ID and Scenario ID in test names and commits
 - Do not modify user stories or architecture documents; if a scenario is unclear or contradicts the architecture, stop and ask
-- If the user asks you to continue through a whole story, keep going scenario by scenario in the implementation order without asking between scenarios, but still one test at a time with a commit on every GREEN
+- Always stop after Phase RED and wait for "go", even if the user asked you to continue through a whole story
+- One scenario per commit: never put two Scenario IDs in one commit message
+- `<scope>` in commit messages is the story domain of the scenario (`command` for COMMAND-FE/BE/STORY, `infra` for COMMAND-INFRA, `rover` for ROVER, `grid` for GRID); `refactor` commits must not add behavior
