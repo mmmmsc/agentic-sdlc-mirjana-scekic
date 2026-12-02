@@ -245,3 +245,43 @@ def test_command_infra_001_3_s3_given_unhandled_exception_then_propagates(
     # THEN the exception propagates as a standard Python exception
     with pytest.raises(SystemExit):
         main()
+
+
+def test_command_story_001_s1_given_valid_sequence_when_executed_then_success(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-001-S1: Successful command sequence execution."""
+    # GIVEN valid parameters
+    # - Grid dimensions: 10 x 10
+    # - No obstacles
+    # - Rover starts at (0, 0) facing North
+    # - Command sequence: FFRFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the operator submits the command sequence FFRFF
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+
+    # THEN all five commands are executed
+    captured = capsys.readouterr()
+
+    # AND the final rover position is (2, 2)
+    assert "(2, 2)" in captured.out
+
+    # AND the final orientation is East
+    assert "E" in captured.out
+
+    # AND the result indicates that no obstacle was encountered
+    assert "None" in captured.out or "none" in captured.out.lower()
