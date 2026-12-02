@@ -549,3 +549,38 @@ def test_rover_fe_003_1_s2_given_obstacle_when_formatted_then_same_channel(
     assert obstacle_out.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
     assert success_out.err == ""
     assert obstacle_out.err == ""
+
+
+def test_rover_story_003_s1_given_obstacle_ahead_when_fff_submitted_then_halts(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-003-S1: Rover halts before an obstacle mid-sequence."""
+    # GIVEN a 10 x 10 grid with an obstacle at (0, 2),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the rover reports its last valid position (0, 1),
+    # orientation North, and the obstacle position (0, 2)
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
+    assert captured.err == ""
