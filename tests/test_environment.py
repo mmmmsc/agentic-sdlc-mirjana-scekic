@@ -75,3 +75,27 @@ def test_command_infra_001_1_s3_given_requirements_when_examined_then_pytest_onl
     ]
     assert len(lines) == 1, f"Expected only pytest in requirements.txt, found: {lines}"
     assert lines[0].startswith("pytest"), f"Expected pytest, found: {lines[0]}"
+
+
+def test_command_infra_001_1_s4_given_project_when_examined_then_pytest_discovers():
+    """COMMAND-INFRA-001.1-S4: Project structure supports pytest discovery."""
+    # GIVEN the project structure follows the convention
+    root = pathlib.Path(__file__).parent.parent
+    src_dir = root / "src"
+    tests_dir = root / "tests"
+
+    # WHEN checking the structure
+    # THEN src/mars_rover/ exists
+    assert (src_dir / "mars_rover").exists(), "src/mars_rover/ not found"
+
+    # AND src/mars_rover/__init__.py exists (makes it a package)
+    assert (
+        src_dir / "mars_rover" / "__init__.py"
+    ).exists(), "src/mars_rover/__init__.py not found"
+
+    # AND tests/ directory exists
+    assert tests_dir.exists(), "tests/ directory not found"
+
+    # AND test files follow naming convention
+    test_files = list(tests_dir.glob("test_*.py"))
+    assert len(test_files) > 0, "No test files found matching test_*.py"
