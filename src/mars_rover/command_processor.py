@@ -1,6 +1,6 @@
 """Command Processor: parse, validate, and orchestrate command execution.
 
-Implements: COMMAND-BE-001.1, COMMAND-BE-001.2, COMMAND-BE-002.3.
+Implements: COMMAND-BE-001.1-S1, COMMAND-BE-001.1-S2, COMMAND-BE-001.2-S1.
 """
 
 from mars_rover.domain import Command, Direction, ExecutionResult, Position
@@ -11,14 +11,13 @@ from mars_rover.rover_controller import RoverController
 class CommandProcessor:
     """Parses and validates input, then orchestrates command execution.
 
-    Serves: COMMAND-BE-001.1, COMMAND-BE-001.2, COMMAND-BE-002.3,
-    COMMAND-FE-001.1.
+    Serves: COMMAND-BE-001.1-S1, COMMAND-BE-001.1-S2, COMMAND-BE-001.2-S1.
     """
 
     def parse_commands(self, command_string: str) -> list[Command]:
         """Parse a command string into a list of Command enums.
 
-        Serves: COMMAND-BE-001.1.
+        Serves: COMMAND-BE-001.1-S1, COMMAND-BE-001.1-S2.
         """
         commands = []
         for char in command_string:
@@ -39,8 +38,7 @@ class CommandProcessor:
     ) -> ExecutionResult:
         """Initialize components and execute the command sequence.
 
-        Serves: COMMAND-BE-001.2, COMMAND-BE-002.3,
-        COMMAND-FE-001.1.
+        Serves: COMMAND-BE-001.2-S1.
         """
         # Parse commands
         commands = self.parse_commands(command_string)

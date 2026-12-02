@@ -1,7 +1,6 @@
 """Domain concepts shared by the Mars Rover components (architecture 5.6).
 
-Implements: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1, ROVER-BE-003.2,
-GRID-BE-001.1, GRID-BE-002.1, COMMAND-BE-001.1, COMMAND-BE-001.2.
+Implements: COMMAND-BE-001.1-S1, COMMAND-BE-001.2-S1, ROVER-BE-002.1-S1.
 """
 
 from dataclasses import dataclass
@@ -11,8 +10,7 @@ from enum import Enum
 class Direction(Enum):
     """Cardinal orientation of the rover.
 
-    Serves: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-    COMMAND-BE-001.1, COMMAND-BE-002.1.
+    Serves: COMMAND-BE-001.2-S1, ROVER-BE-002.1-S1.
     """
 
     N = "N"
@@ -24,7 +22,7 @@ class Direction(Enum):
 class Command(Enum):
     """Single rover instruction.
 
-    Serves: COMMAND-BE-001.1, COMMAND-BE-001.2.
+    Serves: COMMAND-BE-001.1-S1, COMMAND-BE-001.2-S1.
     """
 
     F = "F"
@@ -37,9 +35,7 @@ class Command(Enum):
 class Position:
     """An (x, y) coordinate on the grid.
 
-    Serves: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-    ROVER-BE-003.2, GRID-BE-001.1, GRID-BE-002.1,
-    COMMAND-BE-002.1, COMMAND-BE-002.2.
+    Serves: COMMAND-BE-001.2-S1, ROVER-BE-002.1-S1.
     """
 
     x: int
@@ -50,8 +46,7 @@ class Position:
 class ExecutionResult:
     """Final rover state and the blocking obstacle, if any.
 
-    Serves: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-    COMMAND-BE-001.2.
+    Serves: COMMAND-BE-001.2-S1, ROVER-BE-002.1-S1.
     """
 
     position: Position

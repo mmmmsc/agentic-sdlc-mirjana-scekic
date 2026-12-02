@@ -1,6 +1,8 @@
 """CLI interface layer (architecture 5.4.1).
 
-Implements: COMMAND-FE-001.1, COMMAND-FE-001.2, COMMAND-FE-002.1.
+Implements: COMMAND-FE-001.1-S1, COMMAND-FE-001.2-S1, COMMAND-FE-001.2-S2,
+COMMAND-INFRA-001.2-S1, COMMAND-INFRA-001.3-S1, COMMAND-INFRA-001.3-S2,
+COMMAND-INFRA-001.3-S3.
 """
 
 import argparse
@@ -13,8 +15,8 @@ from mars_rover.domain import Direction, Position
 def main() -> int:
     """Main CLI entry point.
 
-    Serves: COMMAND-FE-001.1, COMMAND-FE-001.2, COMMAND-FE-002.1,
-    COMMAND-INFRA-001.3.
+    Serves: COMMAND-FE-001.1-S1, COMMAND-FE-001.2-S1, COMMAND-FE-001.2-S2,
+    COMMAND-INFRA-001.3-S1, COMMAND-INFRA-001.3-S2, COMMAND-INFRA-001.3-S3.
     """
     parser = argparse.ArgumentParser(description="Mars Rover CLI")
     parser.add_argument(

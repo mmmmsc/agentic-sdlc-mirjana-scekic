@@ -1,6 +1,6 @@
 """Entry point for running the application via python -m mars_rover.
 
-Implements: COMMAND-FE-001.1.
+Implements: COMMAND-FE-001.1-S1, COMMAND-STORY-001-S1.
 """
 
 import sys

@@ -1,7 +1,6 @@
 """Rover Controller: movement and rotation rules (architecture 5.4.3).
 
-Implements: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-ROVER-BE-003.2.
+Implements: ROVER-BE-002.1-S1, COMMAND-BE-001.2-S1.
 """
 
 from mars_rover.domain import Command, Direction, ExecutionResult, Position
@@ -11,8 +10,7 @@ from mars_rover.mars_grid import MarsGrid
 class RoverController:
     """Holds the rover state and applies commands to it.
 
-    Serves: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-    ROVER-BE-003.2, COMMAND-BE-001.2.
+    Serves: ROVER-BE-002.1-S1, COMMAND-BE-001.2-S1.
     """
 
     def __init__(
@@ -20,8 +18,7 @@ class RoverController:
     ) -> None:
         """Initialize rover with position, direction, and grid.
 
-        Serves: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-        COMMAND-BE-002.3.
+        Serves: ROVER-BE-002.1-S1, COMMAND-BE-001.2-S1.
         """
         self._position = position
         self._direction = direction
@@ -30,8 +27,7 @@ class RoverController:
     def execute(self, commands: list[Command]) -> ExecutionResult:
         """Execute the commands in order and return the final state.
 
-        Serves: ROVER-BE-001.1, ROVER-BE-002.1, ROVER-BE-003.1,
-        COMMAND-BE-001.2.
+        Serves: ROVER-BE-002.1-S1, COMMAND-BE-001.2-S1.
         """
         for command in commands:
             if command is Command.R:
@@ -49,7 +45,7 @@ class RoverController:
     def _rotate_right(direction: Direction) -> Direction:
         """Rotate 90 degrees clockwise.
 
-        Serves: ROVER-BE-002.1.
+        Serves: ROVER-BE-002.1-S1, COMMAND-BE-001.2-S1.
         """
         rotation_map = {
             Direction.N: Direction.E,
@@ -63,7 +59,7 @@ class RoverController:
     def _rotate_left(direction: Direction) -> Direction:
         """Rotate 90 degrees counter-clockwise.
 
-        Serves: ROVER-BE-002.1.
+        Serves: ROVER-BE-002.1 (L rotation, scenarios follow in Module 6).
         """
         rotation_map = {
             Direction.N: Direction.W,
@@ -76,7 +72,7 @@ class RoverController:
     def _move_forward(self, position: Position, direction: Direction) -> Position:
         """Calculate the next position when moving forward.
 
-        Serves: ROVER-BE-001.1.
+        Serves: COMMAND-BE-001.2-S1 (F moves in FFRFF).
         """
         if direction is Direction.N:
             raw_target = Position(position.x, position.y + 1)
@@ -94,7 +90,7 @@ class RoverController:
     def _move_backward(self, position: Position, direction: Direction) -> Position:
         """Calculate the next position when moving backward.
 
-        Serves: ROVER-BE-001.1.
+        Serves: ROVER-BE-001.1 (B moves, scenarios follow in Module 6).
         """
         if direction is Direction.N:
             raw_target = Position(position.x, position.y - 1)
@@ -112,7 +108,7 @@ class RoverController:
     def _wrap(self, position: Position) -> Position:
         """Apply boundary wrapping to a position.
 
-        Serves: GRID-BE-001.1.
+        Serves: GRID-BE-001.1 (wrapping, scenarios follow in Module 6).
         """
         wrapped_x = position.x % self._grid.width
         wrapped_y = position.y % self._grid.height
