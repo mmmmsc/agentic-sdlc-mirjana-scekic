@@ -1,0 +1,11 @@
+.git/
+.github/
+.kiro/
+.venv/
+__pycache__/
+*.pyc
+*.bak
+.pytest_cache/
+architecture/
+docs/
+scripts/
