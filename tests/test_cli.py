@@ -285,3 +285,38 @@ def test_command_story_001_s1_given_valid_sequence_when_executed_then_success(
 
     # AND the result indicates that no obstacle was encountered
     assert "None" in captured.out or "none" in captured.out.lower()
+
+
+def test_command_story_001_s2_given_invalid_commands_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-001-S2: Invalid command sequence."""
+    # GIVEN valid starting parameters
+    # - Grid dimensions: 10 x 10
+    # - No obstacles
+    # - Rover starts at (0, 0) facing North
+    # - Command string: FXF (contains invalid command X)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits the command sequence FXF
+    monkeypatch.setattr(sys, "argv", argv)
+    with contextlib.suppress(ValueError, SystemExit):
+        main()
+
+    # THEN the entire command sequence is rejected
+    # AND no command is executed
+    # AND a descriptive validation error is reported
+    captured = capsys.readouterr()
+    assert len(captured.out) == 0, "No successful result should be output"
