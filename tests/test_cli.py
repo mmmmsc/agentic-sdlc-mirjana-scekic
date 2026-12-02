@@ -621,6 +621,60 @@ def test_rover_story_003_s2_given_obstacle_at_first_step_when_fff_then_no_move(
     assert captured.err == ""
 
 
+def test_command_infra_002_1_s1_given_prior_run_when_second_run_starts_then_only_supplied_state(  # noqa: E501
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-002.1-S1: Initial state is not retained after the process exits."""
+    # GIVEN a first execution with position (2, 3), orientation E, grid
+    # 10 x 10, obstacle at (3, 4), and command string F
+    first_argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "3",
+        "4",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", first_argv)
+    first_code = main()
+    first_out = capsys.readouterr().out
+    assert first_code == 0
+    assert first_out == "Position: (3, 3)\nDirection: E\nObstacle: None\n"
+
+    # WHEN a second execution starts with position (0, 0), orientation N,
+    # grid 5 x 5, no obstacles, and command string F
+    second_argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", second_argv)
+    second_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the second execution uses only the state supplied to it:
+    # final position (0, 1), orientation N, no obstacle carried over
+    assert second_code == 0
+    assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
+
+
 def test_rover_story_003_s3_given_blocked_f_when_executed_then_value_not_exception(
     monkeypatch, capsys
 ):
