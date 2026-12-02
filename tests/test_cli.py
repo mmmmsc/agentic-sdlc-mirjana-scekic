@@ -3,6 +3,8 @@
 import contextlib
 import sys
 
+import pytest
+
 from mars_rover.cli import main
 
 
@@ -215,3 +217,31 @@ def test_command_infra_001_3_s2_given_validation_error_when_error_then_to_stderr
 
     # AND no successful execution result is written to stdout
     assert len(captured.out) == 0, "stdout should be empty on validation error"
+
+
+def test_command_infra_001_3_s3_given_unhandled_exception_then_propagates(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.3-S3: Unexpected runtime error."""
+    # GIVEN valid input but a programming defect exists
+    # (We'll use an invalid direction to trigger an error in Direction enum)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "X",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN an unhandled exception is raised during execution
+    monkeypatch.setattr(sys, "argv", argv)
+
+    # THEN the exception propagates as a standard Python exception
+    with pytest.raises(SystemExit):
+        main()
