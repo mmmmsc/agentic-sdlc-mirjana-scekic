@@ -231,15 +231,14 @@ def test_command_infra_001_3_s3_given_unhandled_exception_then_propagates(
     monkeypatch, capsys
 ):
     """COMMAND-INFRA-001.3-S3: Unexpected runtime error."""
-    # GIVEN valid input but a programming defect exists
-    # (We'll use an invalid direction to trigger an error in Direction enum)
+    # GIVEN valid input
     argv = [
         "mars_rover",
         "--position",
         "0",
         "0",
         "--direction",
-        "X",
+        "N",
         "--grid",
         "10",
         "10",
@@ -247,11 +246,17 @@ def test_command_infra_001_3_s3_given_unhandled_exception_then_propagates(
         "F",
     ]
 
+    # AND CommandProcessor.execute raises RuntimeError (simulating a defect)
+    def mock_execute(*args, **kwargs):
+        raise RuntimeError("defect")
+
+    monkeypatch.setattr("mars_rover.cli.CommandProcessor.execute", mock_execute)
+
     # WHEN an unhandled exception is raised during execution
     monkeypatch.setattr(sys, "argv", argv)
 
     # THEN the exception propagates as a standard Python exception
-    with pytest.raises(SystemExit):
+    with pytest.raises(RuntimeError, match="defect"):
         main()
 
 
