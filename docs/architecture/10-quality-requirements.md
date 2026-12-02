@@ -52,8 +52,6 @@ Mars Rover Quality
 
 ### Correctness
 
----
-
 **QS-01 — Forward movement**
 
 | Field             | Description                                                        |
@@ -116,8 +114,6 @@ Mars Rover Quality
 
 ### Testability
 
----
-
 **QS-06 — Mars Grid tested in isolation**
 
 | Field             | Description                                                                       |
@@ -156,8 +152,6 @@ Mars Rover Quality
 
 ### Maintainability
 
----
-
 **QS-09 — Adding a new command type**
 
 | Field             | Description                                                                               |
@@ -183,8 +177,6 @@ Mars Rover Quality
 ---
 
 ### Simplicity
-
----
 
 **QS-11 — No third-party runtime dependency**
 

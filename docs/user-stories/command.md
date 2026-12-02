@@ -7,9 +7,9 @@
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 5.4.2 - Command Processor](../../architecture/05-building-block-view.md#542-command-processor)
-- [Chapter 6.2 - Successful Command Sequence Execution](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+- [Chapter 1.2 - Requirements Overview](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 5.4.2 - Command Processor](../architecture/05-building-block-view.md#542-command-processor)
+- [Chapter 6.2 - Successful Command Sequence Execution](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 ### Original User Story
 
@@ -21,7 +21,7 @@ SO THAT I can navigate the Mars grid and obtain the final rover state.
 
 **Scenario ID:** COMMAND-STORY-001-S1
 
-**Architecture Reference:** [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 10.3 (QS-05)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 10.3 (QS-05)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -43,7 +43,7 @@ SO THAT I can navigate the Mars grid and obtain the final rover state.
 
 **Scenario ID:** COMMAND-STORY-001-S2
 
-**Architecture Reference:** [Chapter 6.5](../../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 6.5](../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -67,7 +67,7 @@ SO THAT I can navigate the Mars grid and obtain the final rover state.
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 AS A Rover Operator
 I WANT to provide rover commands and starting parameters through the CLI
@@ -77,7 +77,7 @@ SO THAT I can control the rover.
 
 **Scenario ID:** COMMAND-FE-001.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 **GIVEN**
 * The CLI application is available.
@@ -96,7 +96,7 @@ SO THAT I can control the rover.
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the execution result
@@ -106,7 +106,7 @@ SO THAT I know the final state of the rover.
 
 **Scenario ID:** COMMAND-FE-001.2-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns position (2, 2).
@@ -125,7 +125,7 @@ SO THAT I know the final state of the rover.
 
 **Scenario ID:** COMMAND-FE-001.2-S2
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns a validation error
@@ -146,7 +146,7 @@ SO THAT I know the final state of the rover.
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 AS A Rover Operator
 I WANT the command sequence to be validated before execution
@@ -156,7 +156,7 @@ SO THAT invalid commands cannot cause partial execution.
 
 **Scenario ID:** COMMAND-BE-001.1-S1
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The starting position, orientation, grid dimensions,
@@ -175,7 +175,7 @@ SO THAT invalid commands cannot cause partial execution.
 
 **Scenario ID:** COMMAND-BE-001.1-S2
 
-**Architecture Reference:** [Chapter 6.5](../../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 6.5](../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * All starting parameters are valid.
@@ -194,7 +194,7 @@ SO THAT invalid commands cannot cause partial execution.
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 AS A Rover Operator
 I WANT the validated command sequence to be executed in order
@@ -204,7 +204,7 @@ SO THAT the rover reaches the expected final state.
 
 **Scenario ID:** COMMAND-BE-001.2-S1
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 **GIVEN**
 * The validated starting position is (0, 0).
@@ -232,7 +232,7 @@ SO THAT the rover reaches the expected final state.
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 7.5](../../architecture/07-deployment-view.md#75-application-deployment-and-execution)
+**Architecture Reference:** [Chapter 7.3](../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 7.5](../architecture/07-deployment-view.md#75-application-deployment-and-execution)
 
 AS A Developer
 I WANT to build and test the application locally in Docker
@@ -242,7 +242,7 @@ SO THAT the application runs in a consistent, isolated environment with all test
 
 **Scenario ID:** COMMAND-INFRA-001.1-S1
 
-**Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements)
+**Architecture Reference:** [Chapter 7.3](../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../architecture/07-deployment-view.md#74-python-runtime-requirements)
 
 **GIVEN**
 * The repository contains a `Dockerfile` based on `python:3.12-slim`.
@@ -263,7 +263,7 @@ SO THAT the application runs in a consistent, isolated environment with all test
 
 **Scenario ID:** COMMAND-INFRA-001.1-S2
 
-**Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.5](../../architecture/07-deployment-view.md#75-application-deployment-and-execution)
+**Architecture Reference:** [Chapter 7.3](../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.5](../architecture/07-deployment-view.md#75-application-deployment-and-execution)
 
 **GIVEN**
 * The `kata-tests` image has been built successfully.
@@ -284,7 +284,7 @@ SO THAT the application runs in a consistent, isolated environment with all test
 
 **Scenario ID:** COMMAND-INFRA-001.1-S3
 
-**Architecture Reference:** [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 10.3 (QS-11)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 7.4](../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 10.3 (QS-11)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The `Dockerfile` installs dependencies from `requirements.txt` using `pip install --no-cache-dir -r requirements.txt`.
@@ -305,7 +305,7 @@ SO THAT the application runs in a consistent, isolated environment with all test
 
 **Scenario ID:** COMMAND-INFRA-001.1-S4
 
-**Architecture Reference:** [Chapter 7.5](../../architecture/07-deployment-view.md#75-application-deployment-and-execution)
+**Architecture Reference:** [Chapter 7.5](../architecture/07-deployment-view.md#75-application-deployment-and-execution)
 
 **GIVEN**
 * Application code is located in `src/mars_rover/`.
@@ -326,7 +326,7 @@ SO THAT the application runs in a consistent, isolated environment with all test
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT rover and grid state to be isolated within each execution
@@ -336,7 +336,7 @@ SO THAT independent runs do not affect one another.
 
 **Scenario ID:** COMMAND-INFRA-001.2-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution starts at position (0, 0), facing N.
@@ -358,7 +358,7 @@ SO THAT independent runs do not affect one another.
 
 **Parent Story:** COMMAND-STORY-001
 
-**Architecture Reference:** [Chapter 8.3](../../architecture/08-cross-cutting-concepts.md#83-error-handling), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 8.3](../architecture/08-cross-cutting-concepts.md#83-error-handling), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Developer
 I WANT normal results and validation errors to use separate output channels
@@ -368,7 +368,7 @@ SO THAT execution outcomes and diagnostics can be distinguished.
 
 **Scenario ID:** COMMAND-INFRA-001.3-S1
 
-**Architecture Reference:** [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The application receives valid input.
@@ -385,7 +385,7 @@ SO THAT execution outcomes and diagnostics can be distinguished.
 
 **Scenario ID:** COMMAND-INFRA-001.3-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The starting parameters are valid.
@@ -403,7 +403,7 @@ SO THAT execution outcomes and diagnostics can be distinguished.
 
 **Scenario ID:** COMMAND-INFRA-001.3-S3
 
-**Architecture Reference:** [Chapter 8.3.3](../../architecture/08-cross-cutting-concepts.md#833-unexpected-runtime-errors)
+**Architecture Reference:** [Chapter 8.3.3](../architecture/08-cross-cutting-concepts.md#833-unexpected-runtime-errors)
 
 **GIVEN**
 * The application receives valid input.
@@ -423,7 +423,7 @@ SO THAT execution outcomes and diagnostics can be distinguished.
 |---|---|---|
 | Deployment | Applicable - Docker-based local build and test | COMMAND-INFRA-001.1 |
 | Data store | Applicable - in-memory only | COMMAND-INFRA-001.2 |
-| Event handling | Not applicable as separate infrastructure | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable as separate infrastructure | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Applicable - stdout and stderr | COMMAND-INFRA-001.3 |
 
 The architecture defines a synchronous, single-process CLI
@@ -477,12 +477,12 @@ of this exercise.
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 4.5 - Domain Model](../../architecture/04-solution-strategy.md#45-domain-model)
-- [Chapter 5.4.2 - Command Processor](../../architecture/05-building-block-view.md#542-command-processor)
-- [Chapter 5.4.3 - Rover Controller](../../architecture/05-building-block-view.md#543-rover-controller)
-- [Chapter 5.5 - Interface Summary](../../architecture/05-building-block-view.md#55-interface-summary)
-- [Chapter 8.2 - Input Validation](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
-- [ADR-004 - Input Validation and Error Handling](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+- [Chapter 4.5 - Domain Model](../architecture/04-solution-strategy.md#45-domain-model)
+- [Chapter 5.4.2 - Command Processor](../architecture/05-building-block-view.md#542-command-processor)
+- [Chapter 5.4.3 - Rover Controller](../architecture/05-building-block-view.md#543-rover-controller)
+- [Chapter 5.5 - Interface Summary](../architecture/05-building-block-view.md#55-interface-summary)
+- [Chapter 8.2 - Input Validation](../architecture/08-cross-cutting-concepts.md#82-input-validation)
+- [ADR-004 - Input Validation and Error Handling](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 ### Original User Story
 
@@ -496,7 +496,7 @@ executed.
 
 **Scenario ID:** COMMAND-STORY-002-S1
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 **GIVEN**
 * The starting position is (2, 3).
@@ -519,7 +519,7 @@ executed.
 
 **Scenario ID:** COMMAND-STORY-002-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 5 x 5.
@@ -541,7 +541,7 @@ executed.
 
 **Scenario ID:** COMMAND-STORY-002-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -563,7 +563,7 @@ executed.
 
 **Scenario ID:** COMMAND-STORY-002-S4
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -589,7 +589,7 @@ executed.
 
 **Parent Story:** COMMAND-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 AS A Rover Operator
 I WANT to supply the starting position, orientation, grid dimensions,
@@ -600,7 +600,7 @@ SO THAT the rover begins at the correct location before any command runs.
 
 **Scenario ID:** COMMAND-FE-002.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 **GIVEN**
 * The CLI application is available.
@@ -621,7 +621,7 @@ SO THAT the rover begins at the correct location before any command runs.
 
 **Scenario ID:** COMMAND-FE-002.1-S2
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns a validation error
@@ -643,7 +643,7 @@ SO THAT the rover begins at the correct location before any command runs.
 
 **Parent Story:** COMMAND-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 AS A Developer
 I WANT the Command Processor to validate the starting position and
@@ -654,7 +654,7 @@ SO THAT the Rover Controller is never initialised with invalid state.
 
 **Scenario ID:** COMMAND-BE-002.1-S1
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -674,7 +674,7 @@ SO THAT the Rover Controller is never initialised with invalid state.
 
 **Scenario ID:** COMMAND-BE-002.1-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -693,7 +693,7 @@ SO THAT the Rover Controller is never initialised with invalid state.
 
 **Scenario ID:** COMMAND-BE-002.1-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 5 x 5.
@@ -712,7 +712,7 @@ SO THAT the Rover Controller is never initialised with invalid state.
 
 **Scenario ID:** COMMAND-BE-002.1-S4
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -731,7 +731,7 @@ SO THAT the Rover Controller is never initialised with invalid state.
 
 **Scenario ID:** COMMAND-BE-002.1-S5
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -751,7 +751,7 @@ SO THAT the Rover Controller is never initialised with invalid state.
 
 **Parent Story:** COMMAND-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 AS A Developer
 I WANT the Command Processor to validate grid dimensions and obstacle
@@ -762,7 +762,7 @@ SO THAT the Mars Grid is never initialised with invalid terrain data.
 
 **Scenario ID:** COMMAND-BE-002.2-S1
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -780,7 +780,7 @@ SO THAT the Mars Grid is never initialised with invalid terrain data.
 
 **Scenario ID:** COMMAND-BE-002.2-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 0 x 10.
@@ -799,7 +799,7 @@ SO THAT the Mars Grid is never initialised with invalid terrain data.
 
 **Scenario ID:** COMMAND-BE-002.2-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 5 x 5.
@@ -820,7 +820,7 @@ SO THAT the Mars Grid is never initialised with invalid terrain data.
 
 **Parent Story:** COMMAND-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 AS A Developer
 I WANT the Command Processor to initialise the Mars Grid and Rover
@@ -831,7 +831,7 @@ SO THAT domain objects are never constructed with invalid inputs.
 
 **Scenario ID:** COMMAND-BE-002.3-S1
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 **GIVEN**
 * The validated grid dimensions are 10 x 10.
@@ -850,7 +850,7 @@ SO THAT domain objects are never constructed with invalid inputs.
 
 **Scenario ID:** COMMAND-BE-002.3-S2
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 **GIVEN**
 * The validated starting position is (2, 3).
@@ -873,7 +873,7 @@ SO THAT domain objects are never constructed with invalid inputs.
 
 **Parent Story:** COMMAND-STORY-002
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT the initial rover position, orientation, grid dimensions, and
@@ -885,7 +885,7 @@ no carry-over from a previous run.
 
 **Scenario ID:** COMMAND-INFRA-002.1-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution starts with position (2, 3), orientation E,
@@ -906,9 +906,9 @@ no carry-over from a previous run.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Applicable — in-memory only | COMMAND-INFRA-002.1 |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Deployment and diagnostic output infrastructure is established by
@@ -934,10 +934,10 @@ the same stderr channel defined in COMMAND-INFRA-001.3.
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-1)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 5.4.2 - Command Processor](../../architecture/05-building-block-view.md#542-command-processor)
-- [Chapter 8.2 - Input Validation](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
-- [ADR-004 - Input Validation and Error Handling](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+- [Chapter 1.2 - Requirements Overview (FR-1)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 5.4.2 - Command Processor](../architecture/05-building-block-view.md#542-command-processor)
+- [Chapter 8.2 - Input Validation](../architecture/08-cross-cutting-concepts.md#82-input-validation)
+- [ADR-004 - Input Validation and Error Handling](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 ### Original User Story
 
@@ -950,7 +950,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S1
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -976,7 +976,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 1 x 1 (minimum valid).
@@ -997,7 +997,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 0 x 10.
@@ -1017,7 +1017,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S4
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are -5 x 10.
@@ -1036,7 +1036,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S5
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 5.5 x 10 (non-integer).
@@ -1057,7 +1057,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S6
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1078,7 +1078,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S7
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 5 x 5.
@@ -1098,7 +1098,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S8
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1117,7 +1117,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S9
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 5 x 5.
@@ -1136,7 +1136,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S10
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1156,7 +1156,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S11
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1175,7 +1175,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S12
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1194,7 +1194,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S13
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1214,7 +1214,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Scenario ID:** COMMAND-STORY-004-S14
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1238,7 +1238,7 @@ SO THAT the rover and grid are never initialised with invalid or inconsistent da
 
 **Parent Story:** COMMAND-STORY-004
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 AS A Rover Operator
 I WANT to supply all initial parameters (grid dimensions, obstacles,
@@ -1249,7 +1249,7 @@ SO THAT I can configure the entire initial state before commands run.
 
 **Scenario ID:** COMMAND-FE-004.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 **GIVEN**
 * The CLI application is available.
@@ -1268,7 +1268,7 @@ SO THAT I can configure the entire initial state before commands run.
 
 **Scenario ID:** COMMAND-FE-004.1-S2
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns a validation error
@@ -1289,7 +1289,7 @@ SO THAT I can configure the entire initial state before commands run.
 
 **Parent Story:** COMMAND-STORY-004
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 AS A Developer
 I WANT the Command Processor to perform comprehensive validation of all
@@ -1301,7 +1301,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S1
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 15 x 20.
@@ -1320,7 +1320,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 1 x 1 (minimum).
@@ -1338,7 +1338,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 5.5 x 10 (non-integer).
@@ -1356,7 +1356,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S4
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 0 x 5 or -1 x 5.
@@ -1372,7 +1372,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S5
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1390,7 +1390,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S6
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1409,7 +1409,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S7
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1426,7 +1426,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S8
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 5 x 5.
@@ -1443,7 +1443,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S9
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1461,7 +1461,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S10
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The starting orientation is X, 1, or any non-{N,E,S,W} value.
@@ -1477,7 +1477,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S11
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1495,7 +1495,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S12
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1512,7 +1512,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S13
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1529,7 +1529,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S14
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1548,7 +1548,7 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 **Scenario ID:** COMMAND-BE-004.1-S15
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 0 x 0 (invalid).
@@ -1569,9 +1569,9 @@ SO THAT domain objects are never constructed with inconsistent or out-of-range d
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.2](command.md#command-infra-0012---in-memory-state-management) |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Grid and starting parameter validation is stateless and synchronous.
@@ -1594,12 +1594,12 @@ in COMMAND-INFRA-001.3.
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-6)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 5.4.1 - CLI Interface Layer](../../architecture/05-building-block-view.md#541-cli-interface-layer)
-- [Chapter 5.4.2 - Command Processor](../../architecture/05-building-block-view.md#542-command-processor)
-- [Chapter 6.4 - Obstacle Detection](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
-- [Chapter 8.3 - Error Handling](../../architecture/08-cross-cutting-concepts.md#83-error-handling)
-- [Chapter 8.4 - Logging and Diagnostic Output](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+- [Chapter 1.2 - Requirements Overview (FR-6)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 5.4.1 - CLI Interface Layer](../architecture/05-building-block-view.md#541-cli-interface-layer)
+- [Chapter 5.4.2 - Command Processor](../architecture/05-building-block-view.md#542-command-processor)
+- [Chapter 6.4 - Obstacle Detection](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
+- [Chapter 8.3 - Error Handling](../architecture/08-cross-cutting-concepts.md#83-error-handling)
+- [Chapter 8.4 - Logging and Diagnostic Output](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 ### Original User Story
 
@@ -1613,7 +1613,7 @@ if validation failed.
 
 **Scenario ID:** COMMAND-STORY-005-S1
 
-**Architecture Reference:** [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The grid dimensions are 10 x 10 with no obstacles.
@@ -1634,7 +1634,7 @@ if validation failed.
 
 **Scenario ID:** COMMAND-STORY-005-S2
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1657,7 +1657,7 @@ if validation failed.
 
 **Scenario ID:** COMMAND-STORY-005-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.3.1](../../architecture/08-cross-cutting-concepts.md#831-input-errors), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.3.1](../architecture/08-cross-cutting-concepts.md#831-input-errors), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The grid dimensions are 10 x 10.
@@ -1676,7 +1676,7 @@ if validation failed.
 
 **Scenario ID:** COMMAND-STORY-005-S4
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The grid dimensions are 10 x 10, no obstacles.
@@ -1695,7 +1695,7 @@ if validation failed.
 
 **Scenario ID:** COMMAND-STORY-005-S5
 
-**Architecture Reference:** [Chapter 8.3.3](../../architecture/08-cross-cutting-concepts.md#833-unexpected-runtime-errors)
+**Architecture Reference:** [Chapter 8.3.3](../architecture/08-cross-cutting-concepts.md#833-unexpected-runtime-errors)
 
 **GIVEN**
 * The application receives valid input.
@@ -1716,7 +1716,7 @@ if validation failed.
 
 **Parent Story:** COMMAND-STORY-005
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the final rover position, orientation, and obstacle status
@@ -1727,7 +1727,7 @@ SO THAT I can verify the execution completed successfully.
 
 **Scenario ID:** COMMAND-FE-005.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns the final position (2, 2), orientation E,
@@ -1745,7 +1745,7 @@ SO THAT I can verify the execution completed successfully.
 
 **Scenario ID:** COMMAND-FE-005.1-S2
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns the final position (0, 1), orientation N,
@@ -1763,7 +1763,7 @@ SO THAT I can verify the execution completed successfully.
 
 **Parent Story:** COMMAND-STORY-005
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3](../../architecture/08-cross-cutting-concepts.md#83-error-handling), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3](../architecture/08-cross-cutting-concepts.md#83-error-handling), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to receive clear error messages when input is invalid or an
@@ -1774,7 +1774,7 @@ SO THAT I can understand what went wrong and correct my input or report a bug.
 
 **Scenario ID:** COMMAND-FE-005.2-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.1](../../architecture/08-cross-cutting-concepts.md#831-input-errors), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.1](../architecture/08-cross-cutting-concepts.md#831-input-errors), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns a validation error
@@ -1792,7 +1792,7 @@ SO THAT I can understand what went wrong and correct my input or report a bug.
 
 **Scenario ID:** COMMAND-FE-005.2-S2
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.3](../../architecture/08-cross-cutting-concepts.md#833-unexpected-runtime-errors)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.3](../architecture/08-cross-cutting-concepts.md#833-unexpected-runtime-errors)
 
 **GIVEN**
 * An unhandled Python exception is raised during domain execution.
@@ -1812,7 +1812,7 @@ SO THAT I can understand what went wrong and correct my input or report a bug.
 
 **Parent Story:** COMMAND-STORY-005
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
 
 AS A Developer
 I WANT the Command Processor to return a structured result containing
@@ -1823,7 +1823,7 @@ SO THAT the CLI can format and display the outcome appropriately.
 
 **Scenario ID:** COMMAND-BE-005.1-S1
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 **GIVEN**
 * The command sequence is FFRFF.
@@ -1841,7 +1841,7 @@ SO THAT the CLI can format and display the outcome appropriately.
 
 **Scenario ID:** COMMAND-BE-005.1-S2
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
 
 **GIVEN**
 * The command sequence is FFF.
@@ -1859,7 +1859,7 @@ SO THAT the CLI can format and display the outcome appropriately.
 
 **Scenario ID:** COMMAND-BE-005.1-S3
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The starting position is (-1, 0).
@@ -1877,7 +1877,7 @@ SO THAT the CLI can format and display the outcome appropriately.
 
 **Scenario ID:** COMMAND-BE-005.1-S4
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.6](../../architecture/08-cross-cutting-concepts.md#86-testability)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.6](../architecture/08-cross-cutting-concepts.md#86-testability)
 
 **GIVEN**
 * The Command Processor is called directly by test code.
@@ -1902,9 +1902,9 @@ SO THAT the CLI can format and display the outcome appropriately.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.2](command.md#command-infra-0012---in-memory-state-management) |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Result reporting is stateless: the Command Processor returns a plain result
@@ -1931,11 +1931,11 @@ requirements are established by COMMAND-STORY-001 and apply equally to this stor
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-7)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 5.4.2 - Command Processor](../../architecture/05-building-block-view.md#542-command-processor)
-- [Chapter 6.5 - Invalid Command Input](../../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input)
-- [Chapter 8.2 - Input Validation](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
-- [ADR-004 - Input Validation and Error Handling](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+- [Chapter 1.2 - Requirements Overview (FR-7)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 5.4.2 - Command Processor](../architecture/05-building-block-view.md#542-command-processor)
+- [Chapter 6.5 - Invalid Command Input](../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input)
+- [Chapter 8.2 - Input Validation](../architecture/08-cross-cutting-concepts.md#82-input-validation)
+- [ADR-004 - Input Validation and Error Handling](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 ### Original User Story
 
@@ -1948,7 +1948,7 @@ SO THAT no command is executed when the input is invalid.
 
 **Scenario ID:** COMMAND-STORY-003-S1
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10 with no obstacles.
@@ -1970,7 +1970,7 @@ SO THAT no command is executed when the input is invalid.
 
 **Scenario ID:** COMMAND-STORY-003-S2
 
-**Architecture Reference:** [Chapter 6.5](../../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation)
+**Architecture Reference:** [Chapter 6.5](../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation)
 
 **GIVEN**
 * The grid dimensions are 10 x 10 with no obstacles.
@@ -1991,7 +1991,7 @@ SO THAT no command is executed when the input is invalid.
 
 **Scenario ID:** COMMAND-STORY-003-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * The grid dimensions are 10 x 10 with no obstacles.
@@ -2014,7 +2014,7 @@ SO THAT no command is executed when the input is invalid.
 
 **Parent Story:** COMMAND-STORY-003
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to receive a descriptive error message when my command string is
@@ -2025,7 +2025,7 @@ SO THAT I can identify and correct the invalid input.
 
 **Scenario ID:** COMMAND-FE-003.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.1](../../architecture/08-cross-cutting-concepts.md#831-input-errors), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.1](../architecture/08-cross-cutting-concepts.md#831-input-errors), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns a validation error
@@ -2047,7 +2047,7 @@ SO THAT I can identify and correct the invalid input.
 
 **Parent Story:** COMMAND-STORY-003
 
-**Architecture Reference:** [Chapter 5.4.2](../../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 5.4.2](../architecture/05-building-block-view.md#542-command-processor), [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 AS A Developer
 I WANT the Command Processor to accept only F, B, L, R characters and
@@ -2059,7 +2059,7 @@ subprocess interaction.
 
 **Scenario ID:** COMMAND-BE-003.1-S1
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [ADR-004](../architecture/09-architecture-decisions.md#adr-004-input-validation-and-error-handling)
 
 **GIVEN**
 * All starting parameters are valid.
@@ -2076,7 +2076,7 @@ subprocess interaction.
 
 **Scenario ID:** COMMAND-BE-003.1-S2
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 6.5](../../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 6.5](../architecture/06-runtime-view.md#65-scenario-4-invalid-command-input)
 
 **GIVEN**
 * All starting parameters are valid.
@@ -2094,7 +2094,7 @@ subprocess interaction.
 
 **Scenario ID:** COMMAND-BE-003.1-S3
 
-**Architecture Reference:** [Chapter 8.2](../../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.3.1](../../architecture/08-cross-cutting-concepts.md#831-input-errors)
+**Architecture Reference:** [Chapter 8.2](../architecture/08-cross-cutting-concepts.md#82-input-validation), [Chapter 8.3.1](../architecture/08-cross-cutting-concepts.md#831-input-errors)
 
 **GIVEN**
 * All starting parameters are valid.
@@ -2113,7 +2113,7 @@ subprocess interaction.
 
 **Scenario ID:** COMMAND-BE-003.1-S4
 
-**Architecture Reference:** [Chapter 8.6](../../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-08)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 8.6](../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-08)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The Command Processor is called directly with valid starting parameters
@@ -2134,9 +2134,9 @@ subprocess interaction.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.2](command.md#command-infra-0012---in-memory-state-management) |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Command string validation is stateless: when validation fails, no domain
