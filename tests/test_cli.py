@@ -1,0 +1,400 @@
+"""CLI tests for COMMAND-STORY-001."""
+
+import sys
+
+import pytest
+
+from mars_rover.cli import main
+
+
+def test_command_fe_001_1_s1_given_valid_input_when_cli_runs_then_forwards_input(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-001.1-S1: Forward operator input."""
+    # GIVEN valid CLI input parameters
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the CLI application is run
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI forwards the input and prints exactly the final state:
+    # position (2, 2), orientation E, no obstacle
+    captured = capsys.readouterr()
+    assert captured.out == "Position: (2, 2)\nDirection: E\nObstacle: None\n"
+
+    # AND nothing is written to stderr
+    assert captured.err == ""
+
+    # AND the exit code is 0
+    assert exit_code == 0
+
+
+def test_command_fe_001_2_s1_given_success_result_when_cli_displays_then_to_stdout(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-001.2-S1: Display successful execution result."""
+    # GIVEN valid input that produces successful execution
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the CLI executes the command sequence
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+
+    # THEN the final position (2, 2) is written to stdout
+    captured = capsys.readouterr()
+    assert "(2, 2)" in captured.out, "stdout should contain final position (2, 2)"
+
+    # AND the final orientation E is written to stdout
+    assert "E" in captured.out, "stdout should contain final orientation E"
+
+    # AND no error is written to stderr
+    assert "error" not in captured.err.lower(), "No error should be in stderr"
+
+
+def test_command_fe_001_2_s2_given_validation_error_when_cli_runs_then_to_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-001.2-S2: Display validation error."""
+    # GIVEN an invalid command sequence FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the CLI runs with invalid input
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the exit code is 1
+    assert exit_code == 1
+
+    # AND nothing is written to stdout
+    captured = capsys.readouterr()
+    assert captured.out == ""
+
+    # AND a descriptive error message naming the invalid command X is written to stderr
+    assert captured.err == "Error: Invalid command: 'X'\n"
+
+
+def test_command_infra_001_2_s1_given_first_exec_when_isolated_then_second_fresh(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.2-S1: Independent application runs."""
+    # GIVEN a first execution at (0, 0) facing N with command FFRFF
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution ends at (2, 2) facing E
+    assert "(2, 2)" in captured_first.out
+
+    # GIVEN a second execution at (0, 0) facing N with command F
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the second execution runs
+    monkeypatch.setattr(sys, "argv", argv_second)
+    main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution starts fresh from (0, 0) and ends at (0, 1)
+    assert (
+        "(0, 1)" in captured_second.out
+    ), "Second execution should start fresh from (0, 0) and move to (0, 1)"
+
+
+def test_command_infra_001_3_s1_given_valid_input_when_complete_then_to_stdout(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.3-S1: Normal output channel."""
+    # GIVEN valid input that completes without errors
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the application reports the result
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+
+    # THEN the normal execution result is written to stdout
+    captured = capsys.readouterr()
+    assert len(captured.out) > 0, "stdout should contain execution result"
+
+    # AND no validation error is written to stderr
+    assert len(captured.err) == 0, "stderr should be empty for successful execution"
+
+
+def test_command_infra_001_3_s2_given_validation_error_when_error_then_to_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.3-S2: Validation error channel."""
+    # GIVEN the command processor returns a validation error for FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the application rejects the invalid input
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN a descriptive validation error is written to stderr
+    captured = capsys.readouterr()
+
+    # AND stdout is empty
+    assert captured.out == "", "stdout should be empty on validation error"
+
+    # AND stderr contains a descriptive error naming the invalid command X
+    assert "X" in captured.err, "stderr should name the invalid command X"
+    assert (
+        "error" in captured.err.lower() or "invalid" in captured.err.lower()
+    ), "stderr should contain descriptive error"
+
+    # AND main() returns exit code 1
+    assert exit_code == 1, "main() should return exit code 1 on validation error"
+
+
+def test_command_infra_001_3_s3_given_unhandled_exception_then_propagates(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.3-S3: Unexpected runtime error."""
+    # GIVEN valid input
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # AND CommandProcessor.execute raises RuntimeError (simulating a defect)
+    def mock_execute(*args, **kwargs):
+        raise RuntimeError("defect")
+
+    monkeypatch.setattr("mars_rover.cli.CommandProcessor.execute", mock_execute)
+
+    # WHEN an unhandled exception is raised during execution
+    monkeypatch.setattr(sys, "argv", argv)
+
+    # THEN the exception propagates as a standard Python exception
+    with pytest.raises(RuntimeError, match="defect"):
+        main()
+
+
+def test_command_story_001_s1_given_valid_sequence_when_executed_then_success(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-001-S1: Successful command sequence execution."""
+    # GIVEN valid parameters
+    # - Grid dimensions: 10 x 10
+    # - No obstacles
+    # - Rover starts at (0, 0) facing North
+    # - Command sequence: FFRFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the operator submits the command sequence FFRFF
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+
+    # THEN all five commands are executed
+    captured = capsys.readouterr()
+
+    # AND the final rover position is (2, 2)
+    assert "(2, 2)" in captured.out
+
+    # AND the final orientation is East
+    assert "E" in captured.out
+
+    # AND the result indicates that no obstacle was encountered
+    assert "None" in captured.out or "none" in captured.out.lower()
+
+
+def test_command_story_001_s1_e2e_given_valid_sequence_when_run_via_subprocess_then_success(  # noqa: E501
+    monkeypatch,
+):
+    """COMMAND-STORY-001-S1 E2E: Successful command sequence execution via subprocess."""  # noqa: E501
+    import os
+    import subprocess
+
+    # GIVEN valid input via command line
+    cmd = [
+        sys.executable,
+        "-m",
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the operator runs the CLI module
+    env = os.environ.copy()
+    env["PYTHONPATH"] = "src"
+    result = subprocess.run(
+        cmd,
+        cwd=os.getcwd(),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+    # THEN the command succeeds with exit code 0
+    assert (
+        result.returncode == 0
+    ), f"Exit code should be 0, got {result.returncode}. stderr: {result.stderr}"
+
+    # AND the final rover position (2, 2) is in stdout
+    assert (
+        "(2, 2)" in result.stdout
+    ), f"stdout should contain (2, 2). Got: {result.stdout}"
+
+    # AND the final orientation E is in stdout
+    assert "E" in result.stdout, f"stdout should contain E. Got: {result.stdout}"
+
+
+def test_command_story_001_s2_given_invalid_commands_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-001-S2: Invalid command sequence."""
+    # GIVEN valid starting parameters
+    # - Grid dimensions: 10 x 10
+    # - No obstacles
+    # - Rover starts at (0, 0) facing North
+    # - Command string: FXF (contains invalid command X)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits the command sequence FXF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the entire command sequence is rejected
+    # AND no command is executed
+    # AND a descriptive validation error is reported
+    captured = capsys.readouterr()
+
+    # AND stdout is empty
+    assert captured.out == "", "stdout should be empty on validation error"
+
+    # AND stderr contains a descriptive error naming the invalid command X
+    assert "X" in captured.err, "stderr should name the invalid command X"
+    assert (
+        "error" in captured.err.lower() or "invalid" in captured.err.lower()
+    ), "stderr should contain descriptive error"
+
+    # AND main() returns exit code 1
+    assert exit_code == 1, "main() should return exit code 1 on validation error"
