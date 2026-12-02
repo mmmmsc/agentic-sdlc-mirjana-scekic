@@ -228,36 +228,99 @@ SO THAT the rover reaches the expected final state.
 
 ## Infrastructure Sub-stories
 
-### COMMAND-INFRA-001.1 - Local application deployment
+### COMMAND-INFRA-001.1 - Local Docker-based deployment and test execution
 
 **Parent Story:** COMMAND-STORY-001
 
 **Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 7.5](../../architecture/07-deployment-view.md#75-application-deployment-and-execution)
 
 AS A Developer
-I WANT the application to run locally using Python 3.12
-SO THAT the operator can execute commands without external services.
+I WANT to build and test the application locally in Docker
+SO THAT the application runs in a consistent, isolated environment with all test dependencies provisioned correctly.
 
-#### SCENARIO 1: Execute without external dependencies
+#### SCENARIO 1: Dockerfile builds successfully
 
 **Scenario ID:** COMMAND-INFRA-001.1-S1
 
-**Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 10.3 (QS-11)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements)
 
 **GIVEN**
-* Python 3.12 is installed.
-* The application source files are available.
-* No third-party runtime packages are installed.
-* Network connectivity is unavailable.
+* The repository contains a `Dockerfile` based on `python:3.12-slim`.
+* The `Dockerfile` is in the repository root.
+* `requirements.txt` contains only test dependencies (pytest).
+* The `src/` directory contains application source files.
+* The `tests/` directory contains test files.
 
 **WHEN**
-* The operator starts the application with valid input.
+* `docker build -t kata-tests .` is executed in the repository root.
 
 **THEN**
-* The application executes successfully.
-* No third-party runtime package installation is required.
-* No network connection is required.
-* The application prints the execution result and exits.
+* The Docker image builds successfully.
+* The image is tagged as `kata-tests`.
+* No build errors occur.
+
+#### SCENARIO 2: Test suite runs inside the Docker container
+
+**Scenario ID:** COMMAND-INFRA-001.1-S2
+
+**Architecture Reference:** [Chapter 7.3](../../architecture/07-deployment-view.md#73-execution-environment), [Chapter 7.5](../../architecture/07-deployment-view.md#75-application-deployment-and-execution)
+
+**GIVEN**
+* The `kata-tests` image has been built successfully.
+* The `Dockerfile` CMD is set to run `pytest tests/ -v --tb=short`.
+* All application source files are copied into the image.
+* All test files are copied into the image.
+
+**WHEN**
+* `docker run --rm kata-tests` is executed.
+
+**THEN**
+* The test suite runs inside the container.
+* pytest discovers and executes all tests in `tests/test_*.py`.
+* Test output is printed to stdout.
+* The container exits cleanly after tests complete.
+
+#### SCENARIO 3: Test dependencies installed correctly with no third-party runtime packages
+
+**Scenario ID:** COMMAND-INFRA-001.1-S3
+
+**Architecture Reference:** [Chapter 7.4](../../architecture/07-deployment-view.md#74-python-runtime-requirements), [Chapter 10.3 (QS-11)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+
+**GIVEN**
+* The `Dockerfile` installs dependencies from `requirements.txt` using `pip install --no-cache-dir -r requirements.txt`.
+* `requirements.txt` contains only test dependencies: `pytest==8.3.5`.
+* The `Dockerfile` uses `COPY src/ src/` and `COPY tests/ tests/`.
+* No application runtime code attempts to import third-party packages.
+
+**WHEN**
+* `docker build -t kata-tests .` completes.
+
+**THEN**
+* All test dependencies (pytest and its transitive dependencies) are installed.
+* No build cache is retained for pip layers.
+* The application source code (in `src/`) uses only Python 3.12 standard library imports.
+* No third-party package is required at application runtime.
+
+#### SCENARIO 4: Project structure supports pytest discovery
+
+**Scenario ID:** COMMAND-INFRA-001.1-S4
+
+**Architecture Reference:** [Chapter 7.5](../../architecture/07-deployment-view.md#75-application-deployment-and-execution)
+
+**GIVEN**
+* Application code is located in `src/mars_rover/`.
+* Test files are located in `tests/` and follow the naming convention `test_*.py`.
+* The `PYTHONPATH` is set to `/app/src` inside the Docker container.
+* The `Dockerfile` CMD runs `pytest tests/ -v --tb=short`.
+
+**WHEN**
+* `docker run --rm kata-tests` executes pytest.
+
+**THEN**
+* pytest discovers all test files matching `test_*.py` in the `tests/` directory.
+* pytest can import application modules from `src/mars_rover/` using the configured `PYTHONPATH`.
+* All tests are located and executed without additional configuration.
+* Test discovery output indicates all tests are found and run.
 
 ### COMMAND-INFRA-001.2 - In-memory state management
 
@@ -358,17 +421,25 @@ SO THAT execution outcomes and diagnostics can be distinguished.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Applicable | COMMAND-INFRA-001.1 |
+| Deployment | Applicable - Docker-based local build and test | COMMAND-INFRA-001.1 |
 | Data store | Applicable - in-memory only | COMMAND-INFRA-001.2 |
 | Event handling | Not applicable as separate infrastructure | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Applicable - stdout and stderr | COMMAND-INFRA-001.3 |
 
 The architecture defines a synchronous, single-process CLI
-application. No database, message broker, external monitoring
-service, or container runtime is required.
+application. Deployment uses Docker containers for local testing and CI/CD.
+The application runs in a `python:3.12-slim` container built from the
+repository `Dockerfile` and tested with pytest via
+`docker build -t kata-tests .` and `docker run --rm kata-tests`.
 
-Obstacle outcomes are synchronous domain results, not
-asynchronous infrastructure events.
+No production database, message broker, external monitoring service,
+or cloud infrastructure is required. Obstacle outcomes are synchronous
+domain results, not asynchronous infrastructure events.
+
+**Docker Build Files:**
+- [`Dockerfile`](../../Dockerfile) — Container image based on python:3.12-slim
+- [`requirements.txt`](../../requirements.txt) — Test dependencies (pytest only)
+- [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) — CI/CD workflow
 
 ## Implementation Order
 
