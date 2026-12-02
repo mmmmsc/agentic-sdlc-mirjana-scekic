@@ -455,3 +455,38 @@ def test_rover_infra_003_1_s1_given_obstacle_run_when_second_run_fresh_then_no_o
     captured_second = capsys.readouterr()
     assert exit_code_second == 0
     assert captured_second.out == ("Position: (0, 1)\nDirection: N\nObstacle: None\n")
+
+
+def test_rover_fe_003_1_s1_given_obstacle_result_when_cli_displays_then_to_stdout(
+    monkeypatch, capsys
+):
+    """ROVER-FE-003.1-S1: Display obstacle result on stdout."""
+    # GIVEN an execution that halts: a 10 x 10 grid with an obstacle at (0, 2),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the CLI receives the obstacle result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the last valid position, orientation, and obstacle position
+    # are written to stdout, and the outcome is not an error
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
+    assert captured.err == ""
