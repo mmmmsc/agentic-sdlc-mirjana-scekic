@@ -92,3 +92,42 @@ def test_command_be_002_1_s1_given_valid_position_and_orientation_when_validatin
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_command_be_002_1_s2_given_negative_coordinate_when_validating_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-002.1-S2: Negative starting coordinate is rejected."""
+    # GIVEN grid dimensions 10 x 10, no obstacles, starting position
+    # (-1, 0) and starting orientation N
+    import mars_rover.command_processor as cp
+
+    constructions = []
+
+    class FakeComponent:
+        def __init__(self, *args, **kwargs):
+            constructions.append(args)
+
+        def execute(self, commands):
+            raise AssertionError("commands must not execute on invalid state")
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeComponent)
+    monkeypatch.setattr(cp, "RoverController", FakeComponent)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting state
+    # THEN a validation error is reported for the out-of-range
+    # coordinate and the Rover Controller is not constructed
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(
+            Position(-1, 0),
+            Direction.N,
+            10,
+            10,
+            set(),
+            "F",
+        )
+
+    assert "-1" in str(exc_info.value)
+    assert constructions == [], "Rover Controller must not be constructed"

@@ -27,6 +27,17 @@ class CommandProcessor:
                 raise ValueError(f"Invalid command: '{char}'") from None
         return commands
 
+    def validate_starting_state(self, position: Position) -> None:
+        """Validate the starting position.
+
+        Serves: COMMAND-BE-002.1-S2.
+        """
+        if position.x < 0 or position.y < 0:
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (coordinates must be non-negative)"
+            )
+
     def execute(
         self,
         position: Position,
@@ -38,8 +49,11 @@ class CommandProcessor:
     ) -> ExecutionResult:
         """Initialize components and execute the command sequence.
 
-        Serves: COMMAND-BE-001.2-S1.
+        Serves: COMMAND-BE-001.2-S1, COMMAND-BE-002.1-S2.
         """
+        # Validate the starting state before constructing any domain object
+        self.validate_starting_state(position)
+
         # Parse commands
         commands = self.parse_commands(command_string)
 
