@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 *.bak
 .pytest_cache/
+docs/_build/
+docs/README.md
