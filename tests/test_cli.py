@@ -398,3 +398,261 @@ def test_command_story_001_s2_given_invalid_commands_when_submitted_then_error(
 
     # AND main() returns exit code 1
     assert exit_code == 1, "main() should return exit code 1 on validation error"
+
+
+def test_rover_infra_003_1_s1_given_obstacle_run_when_second_run_fresh_then_no_obstacle(
+    monkeypatch, capsys
+):
+    """ROVER-INFRA-003.1-S1: Obstacle positions are not shared between runs."""
+    # GIVEN a first execution with a 10 x 10 grid, an obstacle at (0, 2),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+
+    # THEN the first execution halts at (0, 1) with obstacle (0, 2)
+    captured_first = capsys.readouterr()
+    assert exit_code_first == 0
+    assert captured_first.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
+
+    # AND WHEN a second execution starts on a 10 x 10 grid with the rover
+    # at (0, 0) facing North, command string F, and no declared obstacles
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+
+    # THEN the second execution has no knowledge of the obstacle:
+    # the rover moves to (0, 1) with no obstacle reported
+    captured_second = capsys.readouterr()
+    assert exit_code_second == 0
+    assert captured_second.out == ("Position: (0, 1)\nDirection: N\nObstacle: None\n")
+
+
+def test_rover_fe_003_1_s1_given_obstacle_result_when_cli_displays_then_to_stdout(
+    monkeypatch, capsys
+):
+    """ROVER-FE-003.1-S1: Display obstacle result on stdout."""
+    # GIVEN an execution that halts: a 10 x 10 grid with an obstacle at (0, 2),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the CLI receives the obstacle result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the last valid position, orientation, and obstacle position
+    # are written to stdout, and the outcome is not an error
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
+    assert captured.err == ""
+
+
+def test_rover_fe_003_1_s2_given_obstacle_when_formatted_then_same_channel(
+    monkeypatch, capsys
+):
+    """ROVER-FE-003.1-S2: Obstacle result and successful result use the same channel."""
+    # GIVEN a successful execution: 10 x 10 grid, rover at (0, 0) facing
+    # North, command string F, no obstacles
+    argv_success = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # AND an execution that halts on an obstacle at (0, 1)
+    argv_obstacle = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "0",
+        "1",
+    ]
+
+    # WHEN the CLI is run for the successful execution and then for the
+    # execution that halts on the obstacle
+    monkeypatch.setattr(sys, "argv", argv_success)
+    exit_code_success = main()
+    success_out = capsys.readouterr()
+    monkeypatch.setattr(sys, "argv", argv_obstacle)
+    exit_code_obstacle = main()
+    obstacle_out = capsys.readouterr()
+
+    # THEN the obstacle result is written to stdout in the same
+    # three-line format as the successful result, and neither outcome
+    # is reported as a validation or runtime error
+    assert exit_code_success == 0
+    assert exit_code_obstacle == 0
+    assert success_out.out.splitlines()[0].startswith("Position:")
+    assert obstacle_out.out.splitlines()[0].startswith("Position:")
+    assert obstacle_out.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
+    assert success_out.err == ""
+    assert obstacle_out.err == ""
+
+
+def test_rover_story_003_s1_given_obstacle_ahead_when_fff_submitted_then_halts(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-003-S1: Rover halts before an obstacle mid-sequence."""
+    # GIVEN a 10 x 10 grid with an obstacle at (0, 2),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the rover reports its last valid position (0, 1),
+    # orientation North, and the obstacle position (0, 2)
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
+    assert captured.err == ""
+
+
+def test_rover_story_003_s2_given_obstacle_at_first_step_when_fff_then_no_move(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-003-S2: Rover halts on the first command."""
+    # GIVEN a 10 x 10 grid with an obstacle at (0, 1),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "1",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN no command is executed successfully: the result carries
+    # position (0, 0), orientation North, and obstacle position (0, 1)
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
+    assert captured.err == ""
+
+
+def test_rover_story_003_s3_given_blocked_f_when_executed_then_value_not_exception(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-003-S3: Obstacle result is a regular return value."""
+    # GIVEN a 10 x 10 grid with an obstacle at (0, 1),
+    # the rover at (0, 0) facing North, and command string F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "0",
+        "1",
+    ]
+
+    # WHEN the Rover Controller attempts to move forward
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the outcome is a result value, not an exception: the process
+    # exits normally, the result is on stdout, and no traceback or error
+    # appears on stderr
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
+    assert captured.err == ""
+    assert "Traceback" not in captured.err

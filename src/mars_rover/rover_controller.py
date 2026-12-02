@@ -35,11 +35,39 @@ class RoverController:
             elif command is Command.L:
                 self._direction = self._rotate_left(self._direction)
             elif command is Command.F:
-                self._position = self._move_forward(self._position, self._direction)
+                halted = self._attempt_move(forward=True)
+                if halted is not None:
+                    return halted
             elif command is Command.B:
-                self._position = self._move_backward(self._position, self._direction)
+                halted = self._attempt_move(forward=False)
+                if halted is not None:
+                    return halted
 
         return ExecutionResult(self._position, self._direction)
+
+    def _attempt_move(self, forward: bool) -> ExecutionResult | None:
+        """Compute the target cell, wrap it, and halt on a blocked cell.
+
+        Returns an ExecutionResult carrying the obstacle when the target
+        cell is blocked, or None when the move succeeds.
+
+        Serves: ROVER-INFRA-003.1-S1.
+        """
+        step = 1 if forward else -1
+        if self._direction is Direction.N:
+            raw_target = Position(self._position.x, self._position.y + step)
+        elif self._direction is Direction.E:
+            raw_target = Position(self._position.x + step, self._position.y)
+        elif self._direction is Direction.S:
+            raw_target = Position(self._position.x, self._position.y - step)
+        else:  # West
+            raw_target = Position(self._position.x - step, self._position.y)
+
+        wrapped = self._grid.wrap(raw_target)
+        if self._grid.is_blocked(wrapped):
+            return ExecutionResult(self._position, self._direction, obstacle=wrapped)
+        self._position = wrapped
+        return None
 
     @staticmethod
     def _rotate_right(direction: Direction) -> Direction:
@@ -68,48 +96,3 @@ class RoverController:
             Direction.E: Direction.N,
         }
         return rotation_map[direction]
-
-    def _move_forward(self, position: Position, direction: Direction) -> Position:
-        """Calculate the next position when moving forward.
-
-        Serves: COMMAND-BE-001.2-S1 (F moves in FFRFF).
-        """
-        if direction is Direction.N:
-            raw_target = Position(position.x, position.y + 1)
-        elif direction is Direction.E:
-            raw_target = Position(position.x + 1, position.y)
-        elif direction is Direction.S:
-            raw_target = Position(position.x, position.y - 1)
-        else:  # West
-            raw_target = Position(position.x - 1, position.y)
-
-        # Wrap the target position
-        wrapped = self._wrap(raw_target)
-        return wrapped
-
-    def _move_backward(self, position: Position, direction: Direction) -> Position:
-        """Calculate the next position when moving backward.
-
-        Serves: ROVER-BE-001.1 (B moves, scenarios follow in Module 6).
-        """
-        if direction is Direction.N:
-            raw_target = Position(position.x, position.y - 1)
-        elif direction is Direction.E:
-            raw_target = Position(position.x - 1, position.y)
-        elif direction is Direction.S:
-            raw_target = Position(position.x, position.y + 1)
-        else:  # West
-            raw_target = Position(position.x + 1, position.y)
-
-        # Wrap the target position
-        wrapped = self._wrap(raw_target)
-        return wrapped
-
-    def _wrap(self, position: Position) -> Position:
-        """Apply boundary wrapping to a position.
-
-        Serves: GRID-BE-001.1 (wrapping, scenarios follow in Module 6).
-        """
-        wrapped_x = position.x % self._grid.width
-        wrapped_y = position.y % self._grid.height
-        return Position(wrapped_x, wrapped_y)

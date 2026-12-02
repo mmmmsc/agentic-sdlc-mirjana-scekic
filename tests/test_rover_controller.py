@@ -18,3 +18,105 @@ def test_rover_be_002_1_s1_given_rover_facing_north_when_r_then_faces_east():
     assert result.direction == Direction.E
     assert result.position == Position(0, 0)
     assert result.obstacle is None
+
+
+def test_rover_be_003_1_s1_given_obstacle_mid_sequence_when_executing_then_halt():
+    """ROVER-BE-003.1-S1: Halt mid-sequence and preserve last valid state."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a 10 x 10 Mars Grid with an obstacle at (0, 2)
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2)})
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command sequence F, F, F is executed
+    result = rover.execute([Command.F, Command.F, Command.F])
+
+    # THEN the first F moved the rover to (0, 1) and the second F is blocked:
+    # the returned position is (0, 1), orientation North,
+    # and the obstacle position is (0, 2); the third F is never attempted
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 2)
+
+
+def test_rover_be_003_1_s2_given_blocked_target_when_moving_then_no_commit():
+    """ROVER-BE-003.1-S2: Obstacle check precedes state commit."""
+
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a grid whose obstacle check is recorded
+    class RecordingGrid:
+        def __init__(self):
+            self.checked_positions = []
+
+        def wrap(self, position):
+            return position
+
+        def is_blocked(self, position):
+            self.checked_positions.append(position)
+            return position == Position(0, 1)
+
+    fake_grid = RecordingGrid()
+    rover = RoverController(Position(0, 0), Direction.N, fake_grid)
+
+    # WHEN the Rover Controller attempts the move
+    result = rover.execute([Command.F])
+
+    # THEN the obstacle check was performed with the target (0, 1)
+    # before the rover's position was updated
+    assert fake_grid.checked_positions == [Position(0, 1)]
+
+    # AND the rover's position remains (0, 0)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+
+    # AND the returned obstacle position is (0, 1)
+    assert result.obstacle == Position(0, 1)
+
+
+def test_rover_be_003_1_s3_given_halt_on_first_when_commands_remain_then_stop():
+    """ROVER-BE-003.1-S3: No remaining commands are attempted after a halt."""
+
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a grid whose obstacle check is counted
+    class RecordingGrid:
+        def __init__(self):
+            self.check_count = 0
+
+        def wrap(self, position):
+            return position
+
+        def is_blocked(self, position):
+            self.check_count += 1
+            return position == Position(0, 1)
+
+    fake_grid = RecordingGrid()
+    rover = RoverController(Position(0, 0), Direction.N, fake_grid)
+
+    # WHEN the command sequence F, F, F is executed
+    result = rover.execute([Command.F, Command.F, Command.F])
+
+    # THEN execution stops after the first blocked command:
+    # the obstacle check ran exactly once, for the first F
+    assert fake_grid.check_count == 1
+
+    # AND the returned position is (0, 0) with obstacle (0, 1)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 1)
+
+
+def test_rover_be_003_1_s4_given_direct_construction_when_ff_f_then_result_obstacle():
+    """ROVER-BE-003.1-S4: Rover Controller tested in isolation."""
+    # GIVEN a Mars Grid constructed directly with an obstacle at (0, 2),
+    # and the Rover Controller constructed directly at (0, 0) facing North
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2)})
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command sequence F, F, F is passed directly
+    # to the Rover Controller, with no CLI or Command Processor involved
+    result = rover.execute([Command.F, Command.F, Command.F])
+
+    # THEN the returned result carries position (0, 1), orientation North,
+    # and obstacle position (0, 2), with no subprocess or I/O setup
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 2)
