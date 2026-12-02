@@ -102,3 +102,21 @@ def test_rover_be_003_1_s3_given_halt_on_first_when_commands_remain_then_stop():
     assert result.position == Position(0, 0)
     assert result.direction == Direction.N
     assert result.obstacle == Position(0, 1)
+
+
+def test_rover_be_003_1_s4_given_direct_construction_when_ff_f_then_result_obstacle():
+    """ROVER-BE-003.1-S4: Rover Controller tested in isolation."""
+    # GIVEN a Mars Grid constructed directly with an obstacle at (0, 2),
+    # and the Rover Controller constructed directly at (0, 0) facing North
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2)})
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command sequence F, F, F is passed directly
+    # to the Rover Controller, with no CLI or Command Processor involved
+    result = rover.execute([Command.F, Command.F, Command.F])
+
+    # THEN the returned result carries position (0, 1), orientation North,
+    # and obstacle position (0, 2), with no subprocess or I/O setup
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 2)
