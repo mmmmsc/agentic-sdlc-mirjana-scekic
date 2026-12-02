@@ -49,3 +49,29 @@ def test_command_infra_001_1_s2_given_container_image_when_examined_then_copies_
     # AND the CMD is set to run pytest on tests/
     assert "pytest" in dockerfile_content, "Must run pytest"
     assert "tests/" in dockerfile_content, "pytest must target tests/ directory"
+
+
+def test_command_infra_001_1_s3_given_requirements_when_examined_then_pytest_only():
+    """COMMAND-INFRA-001.1-S3: Test dependencies installed with no runtime packages."""
+    # GIVEN requirements.txt exists
+    requirements_path = pathlib.Path(__file__).parent.parent / "requirements.txt"
+    assert requirements_path.exists(), "requirements.txt not found"
+
+    # WHEN requirements.txt is read
+    requirements_content = requirements_path.read_text()
+
+    # THEN it installs from requirements.txt using no-cache-dir
+    dockerfile_path = pathlib.Path(__file__).parent.parent / "Dockerfile"
+    dockerfile_content = dockerfile_path.read_text()
+    assert (
+        "pip install --no-cache-dir -r requirements.txt" in dockerfile_content
+    ), "Must use --no-cache-dir flag"
+
+    # AND requirements.txt contains only pytest
+    lines = [
+        line.strip()
+        for line in requirements_content.split("\n")
+        if line.strip() and not line.strip().startswith("#")
+    ]
+    assert len(lines) == 1, f"Expected only pytest in requirements.txt, found: {lines}"
+    assert lines[0].startswith("pytest"), f"Expected pytest, found: {lines[0]}"
