@@ -619,3 +619,40 @@ def test_rover_story_003_s2_given_obstacle_at_first_step_when_fff_then_no_move(
     assert exit_code == 0
     assert captured.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
     assert captured.err == ""
+
+
+def test_rover_story_003_s3_given_blocked_f_when_executed_then_value_not_exception(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-003-S3: Obstacle result is a regular return value."""
+    # GIVEN a 10 x 10 grid with an obstacle at (0, 1),
+    # the rover at (0, 0) facing North, and command string F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "0",
+        "1",
+    ]
+
+    # WHEN the Rover Controller attempts to move forward
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the outcome is a result value, not an exception: the process
+    # exits normally, the result is on stdout, and no traceback or error
+    # appears on stderr
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
+    assert captured.err == ""
+    assert "Traceback" not in captured.err
