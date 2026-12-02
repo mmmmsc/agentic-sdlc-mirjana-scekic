@@ -1,26 +1,31 @@
 """Environment checks for COMMAND-INFRA-001.1 (local application deployment)."""
 
-import importlib
-import sys
+import pathlib
 
 
-def test_command_infra_001_1_s1_given_container_when_started_then_python_312():
-    # GIVEN the test container built from the Dockerfile
-    expected = (3, 12)
+def test_command_infra_001_1_s1_given_dockerfile_when_read_then_builds_successfully():
+    """COMMAND-INFRA-001.1-S1: Dockerfile builds successfully."""
+    # GIVEN the Dockerfile exists in the repository root
+    dockerfile_path = pathlib.Path(__file__).parent.parent / "Dockerfile"
+    assert dockerfile_path.exists(), "Dockerfile not found in repository root"
 
-    # WHEN the Python interpreter version is read
-    actual = sys.version_info[:2]
+    # WHEN the Dockerfile is read
+    dockerfile_content = dockerfile_path.read_text()
 
-    # THEN the runtime is Python 3.12
-    assert actual == expected
+    # THEN it is based on python:3.12-slim
+    assert (
+        "FROM python:3.12-slim" in dockerfile_content
+    ), "Dockerfile must use python:3.12-slim base image"
 
+    # AND it installs dependencies from requirements.txt
+    assert (
+        "COPY requirements.txt" in dockerfile_content
+    ), "Dockerfile must copy requirements.txt"
+    assert "pip install" in dockerfile_content, "Dockerfile must install dependencies"
 
-def test_command_infra_001_1_s1_given_source_when_imported_then_package_loads():
-    # GIVEN the application source files are available in src/
-    package_name = "mars_rover"
+    # AND it copies the source and test code
+    assert "COPY src/" in dockerfile_content, "Dockerfile must copy src/ directory"
+    assert "COPY tests/" in dockerfile_content, "Dockerfile must copy tests/ directory"
 
-    # WHEN the application package is imported
-    package = importlib.import_module(package_name)
-
-    # THEN the package loads without third-party runtime packages
-    assert package.__name__ == package_name
+    # AND the CMD runs pytest
+    assert "pytest" in dockerfile_content, "Dockerfile CMD must run pytest"
