@@ -21,6 +21,15 @@ class MarsGrid:
         self.height = height
         self.obstacles = frozenset(obstacles)
 
+    def wrap(self, position: Position) -> Position:
+        """Resolve an out-of-bounds coordinate to its in-bounds equivalent.
+
+        Serves: ROVER-BE-003.2-S4.
+        """
+        wrapped_x = position.x % self.width
+        wrapped_y = position.y % self.height
+        return Position(wrapped_x, wrapped_y)
+
     def is_blocked(self, position: Position) -> bool:
         """Answer whether the given cell is occupied by an obstacle.
 

@@ -63,7 +63,7 @@ class RoverController:
         else:  # West
             raw_target = Position(self._position.x - step, self._position.y)
 
-        wrapped = self._wrap(raw_target)
+        wrapped = self._grid.wrap(raw_target)
         if self._grid.is_blocked(wrapped):
             return ExecutionResult(self._position, self._direction, obstacle=wrapped)
         self._position = wrapped
@@ -96,12 +96,3 @@ class RoverController:
             Direction.E: Direction.N,
         }
         return rotation_map[direction]
-
-    def _wrap(self, position: Position) -> Position:
-        """Apply boundary wrapping to a position.
-
-        Serves: GRID-BE-001.1 (wrapping, scenarios follow in Module 6).
-        """
-        wrapped_x = position.x % self._grid.width
-        wrapped_y = position.y % self._grid.height
-        return Position(wrapped_x, wrapped_y)
