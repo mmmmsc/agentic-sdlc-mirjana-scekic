@@ -29,13 +29,18 @@ def test_command_fe_001_1_s1_given_valid_input_when_cli_runs_then_forwards_input
 
     # WHEN the CLI application is run
     monkeypatch.setattr(sys, "argv", argv)
-    main()
+    exit_code = main()
 
-    # THEN the CLI produces output (position and orientation)
+    # THEN the CLI forwards the input and prints exactly the final state:
+    # position (2, 2), orientation E, no obstacle
     captured = capsys.readouterr()
-    assert (
-        "2" in captured.out or "2" in captured.err
-    ), "Output should contain position info"
+    assert captured.out == "Position: (2, 2)\nDirection: E\nObstacle: None\n"
+
+    # AND nothing is written to stderr
+    assert captured.err == ""
+
+    # AND the exit code is 0
+    assert exit_code == 0
 
 
 def test_command_fe_001_2_s1_given_success_result_when_cli_displays_then_to_stdout(
