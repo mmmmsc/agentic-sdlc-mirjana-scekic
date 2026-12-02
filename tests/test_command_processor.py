@@ -131,3 +131,42 @@ def test_command_be_002_1_s2_given_negative_coordinate_when_validating_then_reje
 
     assert "-1" in str(exc_info.value)
     assert constructions == [], "Rover Controller must not be constructed"
+
+
+def test_command_be_002_1_s3_given_position_outside_grid_when_validating_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-002.1-S3: Starting position outside grid width is rejected."""
+    # GIVEN grid dimensions 5 x 5, no obstacles, starting position (5, 0)
+    # and starting orientation N
+    import mars_rover.command_processor as cp
+
+    constructions = []
+
+    class FakeComponent:
+        def __init__(self, *args, **kwargs):
+            constructions.append(args)
+
+        def execute(self, commands):
+            raise AssertionError("commands must not execute on invalid state")
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeComponent)
+    monkeypatch.setattr(cp, "RoverController", FakeComponent)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting state
+    # THEN a validation error is reported for the out-of-bounds
+    # position and the Rover Controller is not constructed
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(
+            Position(5, 0),
+            Direction.N,
+            5,
+            5,
+            set(),
+            "F",
+        )
+
+    assert "5" in str(exc_info.value)
+    assert constructions == [], "Rover Controller must not be constructed"

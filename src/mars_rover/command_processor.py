@@ -27,15 +27,20 @@ class CommandProcessor:
                 raise ValueError(f"Invalid command: '{char}'") from None
         return commands
 
-    def validate_starting_state(self, position: Position) -> None:
+    def validate_starting_state(self, position: Position, grid_width: int) -> None:
         """Validate the starting position.
 
-        Serves: COMMAND-BE-002.1-S2.
+        Serves: COMMAND-BE-002.1-S2, COMMAND-BE-002.1-S3.
         """
         if position.x < 0 or position.y < 0:
             raise ValueError(
                 f"Invalid starting position: ({position.x}, {position.y})"
                 " (coordinates must be non-negative)"
+            )
+        if position.x >= grid_width:
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (position must be inside the grid)"
             )
 
     def execute(
@@ -52,7 +57,7 @@ class CommandProcessor:
         Serves: COMMAND-BE-001.2-S1, COMMAND-BE-002.1-S2.
         """
         # Validate the starting state before constructing any domain object
-        self.validate_starting_state(position)
+        self.validate_starting_state(position, grid_width)
 
         # Parse commands
         commands = self.parse_commands(command_string)
