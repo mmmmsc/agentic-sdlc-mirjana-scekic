@@ -1,4 +1,7 @@
-"""Entry point for running the application via python -m mars_rover."""
+"""Entry point for running the application via python -m mars_rover.
+
+Implements: COMMAND-FE-001.1.
+"""
 
 import sys
 
