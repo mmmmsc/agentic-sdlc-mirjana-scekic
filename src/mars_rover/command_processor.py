@@ -1,6 +1,8 @@
 """Command Processor: parse, validate, and orchestrate command execution."""
 
-from mars_rover.domain import Command
+from mars_rover.domain import Command, Direction, ExecutionResult, Position
+from mars_rover.mars_grid import MarsGrid
+from mars_rover.rover_controller import RoverController
 
 
 class CommandProcessor:
@@ -12,3 +14,25 @@ class CommandProcessor:
         for char in command_string:
             commands.append(Command(char))
         return commands
+
+    def execute(
+        self,
+        position: Position,
+        direction: Direction,
+        grid_width: int,
+        grid_height: int,
+        obstacles: set[Position],
+        command_string: str,
+    ) -> ExecutionResult:
+        """Initialize components and execute the command sequence."""
+        # Parse commands
+        commands = self.parse_commands(command_string)
+
+        # Initialize Mars Grid
+        grid = MarsGrid(grid_width, grid_height, obstacles)
+
+        # Initialize Rover Controller
+        rover = RoverController(position, direction, grid)
+
+        # Execute commands
+        return rover.execute(commands)
