@@ -1,6 +1,5 @@
 """CLI tests for COMMAND-STORY-001."""
 
-import contextlib
 import sys
 
 import pytest
@@ -98,15 +97,17 @@ def test_command_fe_001_2_s2_given_validation_error_when_cli_runs_then_to_stderr
 
     # WHEN the CLI runs with invalid input
     monkeypatch.setattr(sys, "argv", argv)
-    with contextlib.suppress(ValueError):
-        main()
+    exit_code = main()
 
-    # THEN a descriptive error message is written to stderr
+    # THEN the exit code is 1
+    assert exit_code == 1
+
+    # AND nothing is written to stdout
     captured = capsys.readouterr()
-    # The error should not produce successful output
-    assert (
-        "(0, 1)" not in captured.out or "No" in captured.out
-    ), "stdout should not contain successful execution result"
+    assert captured.out == ""
+
+    # AND a descriptive error message naming the invalid command X is written to stderr
+    assert captured.err == "Error: Invalid command: 'X'\n"
 
 
 def test_command_infra_001_2_s1_given_first_exec_when_isolated_then_second_fresh(
