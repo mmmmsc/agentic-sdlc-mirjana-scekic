@@ -64,3 +64,31 @@ def test_command_be_001_2_s1_given_validated_state_when_executing_then_delegated
     assert result.position == Position(2, 2)
     assert result.direction == Direction.E
     assert result.obstacle is None
+
+
+def test_command_be_002_1_s1_given_valid_position_and_orientation_when_validating_then_accepted():  # noqa: E501
+    """COMMAND-BE-002.1-S1: Valid position and orientation pass validation."""
+    # GIVEN grid dimensions 10 x 10, no obstacles, starting position
+    # (0, 0) and starting orientation N
+    start_position = Position(0, 0)
+    start_direction = Direction.N
+    grid_width = 10
+    grid_height = 10
+    obstacles = set()
+
+    # WHEN the Command Processor validates the starting state
+    processor = CommandProcessor()
+    result = processor.execute(
+        start_position,
+        start_direction,
+        grid_width,
+        grid_height,
+        obstacles,
+        "F",
+    )
+
+    # THEN validation succeeds and the position (0, 0) and
+    # orientation N are accepted as the initial rover state
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
