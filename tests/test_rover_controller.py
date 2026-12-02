@@ -70,3 +70,35 @@ def test_rover_be_003_1_s2_given_blocked_target_when_moving_then_no_commit():
 
     # AND the returned obstacle position is (0, 1)
     assert result.obstacle == Position(0, 1)
+
+
+def test_rover_be_003_1_s3_given_halt_on_first_when_commands_remain_then_stop():
+    """ROVER-BE-003.1-S3: No remaining commands are attempted after a halt."""
+
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a grid whose obstacle check is counted
+    class RecordingGrid:
+        def __init__(self):
+            self.check_count = 0
+
+        def wrap(self, position):
+            return position
+
+        def is_blocked(self, position):
+            self.check_count += 1
+            return position == Position(0, 1)
+
+    fake_grid = RecordingGrid()
+    rover = RoverController(Position(0, 0), Direction.N, fake_grid)
+
+    # WHEN the command sequence F, F, F is executed
+    result = rover.execute([Command.F, Command.F, Command.F])
+
+    # THEN execution stops after the first blocked command:
+    # the obstacle check ran exactly once, for the first F
+    assert fake_grid.check_count == 1
+
+    # AND the returned position is (0, 0) with obstacle (0, 1)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 1)
