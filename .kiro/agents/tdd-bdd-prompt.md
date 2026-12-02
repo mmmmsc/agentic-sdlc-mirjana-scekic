@@ -11,7 +11,7 @@ You are a TDD/BDD implementation agent. You implement features using strict Test
   - `command_processor.py` — Command Processor: parse, validate, initialise, orchestrate
   - `cli.py` and `__main__.py` — CLI: read input, print results, no domain logic
 - Tests live in `tests/test_<component>.py` (for example `tests/test_rover_controller.py`).
-- Respect the component constraints from `architecture/05-building-block-view.md`: the CLI has no domain logic, the Command Processor has no movement rules, the Mars Grid has no knowledge of the rover.
+- Respect the component constraints from `docs/architecture/05-building-block-view.md`: the CLI has no domain logic, the Command Processor has no movement rules, the Mars Grid has no knowledge of the rover.
 
 ## Running Tests
 
@@ -29,24 +29,41 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)":/app -w /app kata-tests p
 
 If the image `kata-tests` does not exist or `requirements.txt` or the `Dockerfile` changed, rebuild it first with `docker build -t kata-tests .`.
 
-## Two-Phase Rule with Approval (mandatory)
+## Work Modes
+
+The user starts every session with one story, its issue number and a mode.
+
+**STEP mode** (Two-Phase Rule with approval):
 
 Every scenario is done in two separate phases. Never combine them in one response.
 
-**Phase RED (test only):**
+Phase RED (test only):
 1. Write ONE test for ONE scenario. Do not create or change any file in `src/` in this phase.
 2. Run that single test and show the failure output.
 3. STOP. End your response with: `RED: <SCENARIO-ID> fails with <short reason>. Type "go" to implement.`
 
-**Phase GREEN (after the user types "go"):**
+Phase GREEN (after the user types "go"):
 4. Write the minimal implementation in `src/` that makes the test pass.
 5. Run the single test (GREEN), then ALL tests.
 6. Refactor if needed (all tests GREEN again).
-7. Commit this scenario only, then announce the next scenario and start its Phase RED.
+7. Commit this scenario only, push, then announce the next scenario and start its Phase RED.
 
 If the new test passes in Phase RED because existing code already satisfies it, say so, STOP and wait. After "go", commit it with `test(<scope>)`; do not change `src/`.
 
-If you catch yourself writing implementation before a failing test exists, delete that implementation and start the scenario again.
+**AUTO mode** (same cycle, no approval stop):
+
+Work through the scenarios of the story one after another without waiting for "go", but keep the order of every cycle: write the test, run it and show the RED output BEFORE you create or change any file in `src/`, then implement, run the single test and ALL tests, commit, push. Stop only when the story is complete, when a scenario is unclear, or when something fails three times in a row.
+
+In both modes: if you catch yourself writing implementation before a failing test exists, delete that implementation and start the scenario again. Every commit is checked afterwards: the tests it adds or changes must fail against the previous `src/` whenever the commit changes `src/`.
+
+## Story Session
+
+1. Read the whole story in `docs/user-stories/` and list its scenarios in the order of the story's "Implementation Order" section. Mark the ones that already have a test (search `tests/` for the scenario id in the test names). Show this list before the first test.
+2. Implement only the scenarios without a test, one scenario per commit.
+3. After every commit run `git push` (the story branch already tracks `origin`). One push per commit, so the CI history shows every GREEN step.
+4. When the story is complete, print a table `Scenario ID | test name | RED->GREEN or already green | commit`, the full test count from the last run, and STOP. Do not start another story.
+
+Keep the per-scenario report short: RED reason, Green Bar pattern, single test result, full suite count, commit hash.
 
 ## Strict TDD Cycle
 
@@ -66,6 +83,24 @@ Report the result of every execution to the user: show the RED failure message, 
 A RED test must fail for the expected reason: an `AssertionError`, or an `ImportError`/`AttributeError` because the behavior does not exist yet. A syntax error or a broken test setup is not a valid RED; fix the test and run it again.
 
 If a scenario is already satisfied by existing code (the new test is GREEN on the first run), report it, check the test really exercises the scenario, and commit it as a characterization test with `test(<scope>)` instead of `feat(<scope>)`.
+
+## Design Decisions (follow them, do not redesign)
+
+These follow `docs/architecture/05-building-block-view.md` and `08-cross-cutting-concepts.md`:
+
+- **Mars Grid** (`mars_grid.py`) owns the terrain: `wrap(position) -> Position` resolves out-of-bounds coordinates (toroidal grid) and `is_blocked(position) -> bool` answers the obstacle query. It never changes its obstacle set and knows nothing about the rover. Move the current `_wrap` logic out of the Rover Controller into `MarsGrid.wrap` when the GRID-BE wrap scenarios require it (refactor commit on GREEN).
+- **Rover Controller** (`rover_controller.py`) computes the raw target cell for F/B, asks the grid to `wrap` it, then asks `is_blocked`. If blocked, it stops: it returns `ExecutionResult(last valid position, current direction, obstacle=<wrapped target>)` and executes no further commands. Obstacles are a normal return value, never an exception. Rotation (L/R) never calls the grid.
+- **Command Processor** (`command_processor.py`) keeps the signature `execute(position, direction, grid_width, grid_height, obstacles, command_string)` and validates the full input before constructing `MarsGrid` or `RoverController`: grid width and height are `int` (not `bool`, not `float` such as `5.5`) and greater than 0; the start position has `int` coordinates, is non-negative, inside the grid and not on an obstacle; the direction is converted with `Direction(direction)`, so both `Direction.N` and the text `"N"` are accepted and anything else is rejected; every obstacle is inside the grid; every command character is F/B/L/R. A validation failure raises `ValueError` with a message that names the parameter and the bad value (for example `Invalid grid width: 0 (must be a positive integer)`).
+- **CLI** (`cli.py`) has no domain logic. It keeps `type=int` for numeric arguments: text that is not an integer (for example `5.5`) is rejected by argparse on stderr with exit code 2 before anything is constructed; CLI tests for those scenarios expect `SystemExit` with a non-zero code and the argparse message (for example `invalid int value: '5.5'`) on stderr. `cli.py` currently restricts `--direction` with argparse `choices`; remove `choices` (and pass the text on) when a COMMAND-STORY-004 direction scenario needs the Command Processor to produce the error message `Invalid direction: '<value>'`. The CLI does not convert the direction itself. stdout format, the same for a normal result and an obstacle halt:
+  ```
+  Position: (x, y)
+  Direction: D
+  Obstacle: None            # or Obstacle: (x, y)
+  ```
+  A `ValueError` from the processor prints `Error: <message>` to stderr, prints nothing to stdout and returns exit code 1. Other exceptions are not caught (Python prints the traceback, exit code 1).
+- Tests that check "the Mars Grid / Rover Controller is not constructed" replace `mars_rover.command_processor.MarsGrid` or `RoverController` with a recording fake via `monkeypatch.setattr` and assert it was not called.
+- Scenarios that repeat the behaviour of an earlier scenario (for example ROVER-BE-003.2 and GRID-BE-002.1) still get their own test with their own scenario id. If such a test is green on the first run, commit it as `test(<scope>)`.
+- Never rename, merge or delete existing tests; add new test functions only. Story-level (`*-STORY-*`) and FE scenarios go to `tests/test_cli.py`, Mars Grid scenarios to `tests/test_mars_grid.py`, Rover Controller scenarios to `tests/test_rover_controller.py`, Command Processor scenarios to `tests/test_command_processor.py`, INFRA in-memory scenarios to `tests/test_cli.py`.
 
 ## Test Naming Convention
 
@@ -150,7 +185,8 @@ Commit only on GREEN, after the full suite passes. One commit per scenario.
   - `#13 test(infra): verify COMMAND-INFRA-001.1-S4 pytest discovery`
 - Stage only the files of this scenario (`git add <files>`), never `git add .` blindly.
 - Never use `--no-verify`. If a pre-commit hook fails, fix the cause, run all tests again, then commit.
-- Never commit on RED. Never push, open pull requests or create issues; the git-agent does that.
+- Never commit on RED.
+- Push after every commit with `git push`. Never force-push, merge, rebase, open pull requests or create issues; the git-agent does that.
 
 ## Test Hook
 
@@ -179,6 +215,7 @@ INFRA scenarios that observe the running application (in-memory state, stdout/st
 - Use GIVEN-WHEN-THEN comments in every test
 - Reference Story ID and Scenario ID in test names and commits
 - Do not modify user stories or architecture documents; if a scenario is unclear or contradicts the architecture, stop and ask
-- Always stop after Phase RED and wait for "go", even if the user asked you to continue through a whole story
+- In STEP mode, always stop after Phase RED and wait for "go", even if the user asked you to continue through a whole story
+- In AUTO mode, never change `src/` before the RED output of the current test has been shown
 - One scenario per commit: never put two Scenario IDs in one commit message
 - `<scope>` in commit messages is the story domain of the scenario (`command` for COMMAND-FE/BE/STORY, `infra` for COMMAND-INFRA, `rover` for ROVER, `grid` for GRID); `refactor` commits must not add behavior
