@@ -398,3 +398,60 @@ def test_command_story_001_s2_given_invalid_commands_when_submitted_then_error(
 
     # AND main() returns exit code 1
     assert exit_code == 1, "main() should return exit code 1 on validation error"
+
+
+def test_rover_infra_003_1_s1_given_obstacle_run_when_second_run_fresh_then_no_obstacle(
+    monkeypatch, capsys
+):
+    """ROVER-INFRA-003.1-S1: Obstacle positions are not shared between runs."""
+    # GIVEN a first execution with a 10 x 10 grid, an obstacle at (0, 2),
+    # the rover at (0, 0) facing North, and command string FFF
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+
+    # THEN the first execution halts at (0, 1) with obstacle (0, 2)
+    captured_first = capsys.readouterr()
+    assert exit_code_first == 0
+    assert captured_first.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
+
+    # AND WHEN a second execution starts on a 10 x 10 grid with the rover
+    # at (0, 0) facing North, command string F, and no declared obstacles
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+
+    # THEN the second execution has no knowledge of the obstacle:
+    # the rover moves to (0, 1) with no obstacle reported
+    captured_second = capsys.readouterr()
+    assert exit_code_second == 0
+    assert captured_second.out == ("Position: (0, 1)\nDirection: N\nObstacle: None\n")

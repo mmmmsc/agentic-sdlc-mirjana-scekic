@@ -20,3 +20,10 @@ class MarsGrid:
         self.width = width
         self.height = height
         self.obstacles = frozenset(obstacles)
+
+    def is_blocked(self, position: Position) -> bool:
+        """Answer whether the given cell is occupied by an obstacle.
+
+        Serves: ROVER-INFRA-003.1-S1.
+        """
+        return position in self.obstacles
