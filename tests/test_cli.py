@@ -153,3 +153,34 @@ def test_command_infra_001_2_s1_given_first_exec_when_isolated_then_second_fresh
     assert (
         "(0, 1)" in captured_second.out
     ), "Second execution should start fresh from (0, 0) and move to (0, 1)"
+
+
+def test_command_infra_001_3_s1_given_valid_input_when_complete_then_to_stdout(
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-001.3-S1: Normal output channel."""
+    # GIVEN valid input that completes without errors
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the application reports the result
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+
+    # THEN the normal execution result is written to stdout
+    captured = capsys.readouterr()
+    assert len(captured.out) > 0, "stdout should contain execution result"
+
+    # AND no validation error is written to stderr
+    assert len(captured.err) == 0, "stderr should be empty for successful execution"
