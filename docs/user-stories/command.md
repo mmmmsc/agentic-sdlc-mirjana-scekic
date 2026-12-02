@@ -454,7 +454,7 @@ domain results, not asynchronous infrastructure events.
 
 ## Manual Traceability Review
 
-- [x] All 13 scenarios reference existing architecture sections.
+- [x] All 16 scenarios reference existing architecture sections.
 - [x] All 7 sub-stories reference their parent story.
 - [x] All scenarios use GIVEN-WHEN-THEN format.
 - [x] All scenario IDs are unique.
