@@ -36,3 +36,37 @@ def test_rover_be_003_1_s1_given_obstacle_mid_sequence_when_executing_then_halt(
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle == Position(0, 2)
+
+
+def test_rover_be_003_1_s2_given_blocked_target_when_moving_then_no_commit():
+    """ROVER-BE-003.1-S2: Obstacle check precedes state commit."""
+
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a grid whose obstacle check is recorded
+    class RecordingGrid:
+        def __init__(self):
+            self.checked_positions = []
+
+        def wrap(self, position):
+            return position
+
+        def is_blocked(self, position):
+            self.checked_positions.append(position)
+            return position == Position(0, 1)
+
+    fake_grid = RecordingGrid()
+    rover = RoverController(Position(0, 0), Direction.N, fake_grid)
+
+    # WHEN the Rover Controller attempts the move
+    result = rover.execute([Command.F])
+
+    # THEN the obstacle check was performed with the target (0, 1)
+    # before the rover's position was updated
+    assert fake_grid.checked_positions == [Position(0, 1)]
+
+    # AND the rover's position remains (0, 0)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+
+    # AND the returned obstacle position is (0, 1)
+    assert result.obstacle == Position(0, 1)
