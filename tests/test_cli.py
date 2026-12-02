@@ -490,3 +490,62 @@ def test_rover_fe_003_1_s1_given_obstacle_result_when_cli_displays_then_to_stdou
     assert exit_code == 0
     assert captured.out == ("Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n")
     assert captured.err == ""
+
+
+def test_rover_fe_003_1_s2_given_obstacle_when_formatted_then_same_channel(
+    monkeypatch, capsys
+):
+    """ROVER-FE-003.1-S2: Obstacle result and successful result use the same channel."""
+    # GIVEN a successful execution: 10 x 10 grid, rover at (0, 0) facing
+    # North, command string F, no obstacles
+    argv_success = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # AND an execution that halts on an obstacle at (0, 1)
+    argv_obstacle = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "0",
+        "1",
+    ]
+
+    # WHEN the CLI is run for the successful execution and then for the
+    # execution that halts on the obstacle
+    monkeypatch.setattr(sys, "argv", argv_success)
+    exit_code_success = main()
+    success_out = capsys.readouterr()
+    monkeypatch.setattr(sys, "argv", argv_obstacle)
+    exit_code_obstacle = main()
+    obstacle_out = capsys.readouterr()
+
+    # THEN the obstacle result is written to stdout in the same
+    # three-line format as the successful result, and neither outcome
+    # is reported as a validation or runtime error
+    assert exit_code_success == 0
+    assert exit_code_obstacle == 0
+    assert success_out.out.splitlines()[0].startswith("Position:")
+    assert obstacle_out.out.splitlines()[0].startswith("Position:")
+    assert obstacle_out.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
+    assert success_out.err == ""
+    assert obstacle_out.err == ""
