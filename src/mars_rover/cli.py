@@ -1,12 +1,13 @@
 """CLI interface layer (architecture 5.4.1)."""
 
 import argparse
+import sys
 
 from mars_rover.command_processor import CommandProcessor
 from mars_rover.domain import Direction, Position
 
 
-def main() -> None:
+def main() -> int:
     """Main CLI entry point."""
     parser = argparse.ArgumentParser(description="Mars Rover CLI")
     parser.add_argument(
@@ -63,15 +64,20 @@ def main() -> None:
                 obstacles.add(Position(args.obstacles[i], args.obstacles[i + 1]))
 
     # Execute
-    processor = CommandProcessor()
-    result = processor.execute(
-        position, direction, grid_width, grid_height, obstacles, command_string
-    )
+    try:
+        processor = CommandProcessor()
+        result = processor.execute(
+            position, direction, grid_width, grid_height, obstacles, command_string
+        )
 
-    # Output result
-    print(f"Position: ({result.position.x}, {result.position.y})")
-    print(f"Direction: {result.direction.value}")
-    if result.obstacle:
-        print(f"Obstacle: ({result.obstacle.x}, {result.obstacle.y})")
-    else:
-        print("Obstacle: None")
+        # Output result
+        print(f"Position: ({result.position.x}, {result.position.y})")
+        print(f"Direction: {result.direction.value}")
+        if result.obstacle:
+            print(f"Obstacle: ({result.obstacle.x}, {result.obstacle.y})")
+        else:
+            print("Obstacle: None")
+        return 0
+    except ValueError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1

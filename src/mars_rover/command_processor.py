@@ -12,7 +12,10 @@ class CommandProcessor:
         """Parse a command string into a list of Command enums."""
         commands = []
         for char in command_string:
-            commands.append(Command(char))
+            try:
+                commands.append(Command(char))
+            except ValueError:
+                raise ValueError(f"Invalid command: '{char}'") from None
         return commands
 
     def execute(
