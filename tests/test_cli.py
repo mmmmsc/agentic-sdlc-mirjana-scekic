@@ -300,6 +300,55 @@ def test_command_story_001_s1_given_valid_sequence_when_executed_then_success(
     assert "None" in captured.out or "none" in captured.out.lower()
 
 
+def test_command_story_001_s1_e2e_given_valid_sequence_when_run_via_subprocess_then_success(  # noqa: E501
+    monkeypatch,
+):
+    """COMMAND-STORY-001-S1 E2E: Successful command sequence execution via subprocess."""  # noqa: E501
+    import os
+    import subprocess
+
+    # GIVEN valid input via command line
+    cmd = [
+        sys.executable,
+        "-m",
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the operator runs the CLI module
+    env = os.environ.copy()
+    env["PYTHONPATH"] = "src"
+    result = subprocess.run(
+        cmd,
+        cwd=os.getcwd(),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+    # THEN the command succeeds with exit code 0
+    assert (
+        result.returncode == 0
+    ), f"Exit code should be 0, got {result.returncode}. stderr: {result.stderr}"
+
+    # AND the final rover position (2, 2) is in stdout
+    assert (
+        "(2, 2)" in result.stdout
+    ), f"stdout should contain (2, 2). Got: {result.stdout}"
+
+    # AND the final orientation E is in stdout
+    assert "E" in result.stdout, f"stdout should contain E. Got: {result.stdout}"
+
+
 def test_command_story_001_s2_given_invalid_commands_when_submitted_then_error(
     monkeypatch, capsys
 ):
