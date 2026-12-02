@@ -320,11 +320,21 @@ def test_command_story_001_s2_given_invalid_commands_when_submitted_then_error(
 
     # WHEN the operator submits the command sequence FXF
     monkeypatch.setattr(sys, "argv", argv)
-    with contextlib.suppress(ValueError, SystemExit):
-        main()
+    exit_code = main()
 
     # THEN the entire command sequence is rejected
     # AND no command is executed
     # AND a descriptive validation error is reported
     captured = capsys.readouterr()
-    assert len(captured.out) == 0, "No successful result should be output"
+
+    # AND stdout is empty
+    assert captured.out == "", "stdout should be empty on validation error"
+
+    # AND stderr contains a descriptive error naming the invalid command X
+    assert "X" in captured.err, "stderr should name the invalid command X"
+    assert (
+        "error" in captured.err.lower() or "invalid" in captured.err.lower()
+    ), "stderr should contain descriptive error"
+
+    # AND main() returns exit code 1
+    assert exit_code == 1, "main() should return exit code 1 on validation error"
