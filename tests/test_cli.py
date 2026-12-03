@@ -1809,3 +1809,34 @@ def test_grid_story_002_s3_given_obstacle_at_wrapped_cell_when_f_south_then_halt
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: S\nObstacle: (0, 4)\n"
     assert captured.err == ""
+
+
+def test_command_fe_003_1_s1_given_fxf_command_when_cli_receives_error_then_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-003.1-S1: Descriptive error message written to stderr."""
+    # GIVEN the CLI receives an invalid command string FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits the input through the CLI
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes a descriptive error message to stderr,
+    # the error message identifies the invalid input, nothing on stdout
+    assert exit_code == 1
+    assert "X" in captured.err
+    assert captured.out == ""
