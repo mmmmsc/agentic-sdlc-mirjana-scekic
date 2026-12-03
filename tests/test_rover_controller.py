@@ -443,3 +443,41 @@ def test_rover_be_002_1_s9_given_rover_north_when_lr_then_grid_not_called():
     # AND the returned position is (0, 0) and orientation is North
     assert result.position == Position(0, 0)
     assert result.direction == Direction.N
+
+
+def test_grid_be_002_2_s1_given_obstacle_at_wrapped_cell_when_f_south_then_blocked():
+    """GRID-BE-002.2-S1: Wrapped coordinate is passed to the obstacle check."""
+
+    # GIVEN a Mars Grid with dimensions 5 x 5 and an obstacle at (0, 4),
+    # and the Rover Controller at (0, 0) facing South
+    class RecordingGrid:
+        def __init__(self):
+            self.wrap_calls = []
+            self.blocked_calls = []
+
+        def wrap(self, position):
+            self.wrap_calls.append(position)
+            return Position(position.x % 5, position.y % 5)
+
+        def is_blocked(self, position):
+            self.blocked_calls.append(position)
+            return position == Position(0, 4)
+
+    fake_grid = RecordingGrid()
+    rover = RoverController(Position(0, 0), Direction.S, fake_grid)
+
+    # WHEN the Rover Controller executes command F
+    result = rover.execute([Command.F])
+
+    # THEN the wrap query is called with raw target (0, -1)
+    assert fake_grid.wrap_calls == [Position(0, -1)]
+
+    # AND the obstacle-check query is called with the wrapped coordinate (0, 4),
+    # not with the raw (0, -1)
+    assert fake_grid.blocked_calls == [Position(0, 4)]
+
+    # AND the Mars Grid reports (0, 4) as blocked
+    # AND the rover halts at (0, 0)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.S
+    assert result.obstacle == Position(0, 4)
