@@ -2275,3 +2275,33 @@ def test_command_story_004_s9_given_start_outside_grid_when_submitted_then_error
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_004_s10_given_orientation_s_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S10: Valid orientation S is accepted."""
+    # GIVEN grid 10x10, position (0,5), orientation S, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "5",
+        "--direction",
+        "S",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits with orientation S
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Rover Controller is initialised with South
+    assert exit_code == 0
+    assert "Direction: S" in captured.out
+    assert captured.err == ""
