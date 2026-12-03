@@ -9,7 +9,7 @@ import argparse
 import sys
 
 from mars_rover.command_processor import CommandProcessor
-from mars_rover.domain import Direction, Position
+from mars_rover.domain import Position
 
 
 def main() -> int:
@@ -31,8 +31,7 @@ def main() -> int:
         "--direction",
         type=str,
         required=True,
-        choices=["N", "E", "S", "W"],
-        help="Starting direction",
+        help="Starting direction (N, E, S, W)",
     )
     parser.add_argument(
         "--grid",
@@ -61,7 +60,7 @@ def main() -> int:
 
     # Parse input
     position = Position(args.position[0], args.position[1])
-    direction = Direction(args.direction)
+    direction = args.direction  # passed as-is; Command Processor validates
     grid_width, grid_height = args.grid
     command_string = args.commands
 

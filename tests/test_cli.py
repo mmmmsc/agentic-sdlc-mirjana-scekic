@@ -875,3 +875,34 @@ def test_command_story_002_s3_given_start_on_obstacle_when_submitted_then_error(
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_002_s4_given_invalid_orientation_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S4: Invalid orientation is rejected."""
+    # GIVEN grid 10 x 10, no obstacles, starting position (0, 0),
+    # orientation X (unrecognised), command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "X",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN a descriptive validation error is reported and no result is on stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""

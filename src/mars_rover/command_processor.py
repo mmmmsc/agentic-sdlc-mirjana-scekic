@@ -84,6 +84,8 @@ class CommandProcessor:
         self.validate_starting_state(
             position, direction, grid_width, grid_height, obstacles
         )
+        # Convert direction string to enum after validation
+        direction = Direction(direction)
 
         # Parse commands
         commands = self.parse_commands(command_string)
