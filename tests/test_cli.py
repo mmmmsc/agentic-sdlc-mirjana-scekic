@@ -2668,3 +2668,34 @@ def test_command_story_005_s3_given_invalid_position_when_submitted_then_stderr_
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_005_s4_given_invalid_command_when_fxf_then_stderr_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S4: Invalid command string reported to stderr; no result."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error identifying X is written to stderr; no result to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert "X" in captured.err
+    assert captured.out == ""
