@@ -1238,3 +1238,35 @@ def test_rover_fe_002_1_s1_given_rotation_result_when_cli_displays_then_to_stdou
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_rover_story_002_s1_given_rover_north_when_r_then_faces_east(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-002-S1: Rotate right from North."""
+    # GIVEN a 10 x 10 grid with no obstacles,
+    # the rover starts at position (0, 0) facing North
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "R",
+    ]
+
+    # WHEN the operator submits the command R
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the rover's final orientation is East, position is (0, 0),
+    # and the result indicates no obstacle was encountered
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
+    assert captured.err == ""
