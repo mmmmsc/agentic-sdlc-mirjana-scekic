@@ -116,3 +116,15 @@ def test_grid_be_001_1_s4_given_5x5_grid_when_wrap_x_equals_width_then_returns_0
 
     # THEN the returned position is (0, 0)
     assert result == Position(0, 0)
+
+
+def test_grid_be_001_1_s5_given_5x5_grid_when_wrap_in_bounds_then_unchanged():
+    """GRID-BE-001.1-S5: In-bounds coordinate is returned unchanged."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (2, 3)
+    result = grid.wrap(Position(2, 3))
+
+    # THEN the returned position is (2, 3)
+    assert result == Position(2, 3)
