@@ -743,3 +743,36 @@ def test_command_fe_002_1_s1_given_initial_state_when_cli_runs_then_forwards_to_
     assert "Direction: E" in captured.out
     assert "Obstacle: None" in captured.out
     assert captured.err == ""
+
+
+def test_command_fe_002_1_s2_given_invalid_start_when_cli_runs_then_error_on_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-002.1-S2: CLI writes validation error to stderr for invalid initial state."""  # noqa: E501
+    # GIVEN the Command Processor returns a validation error because
+    # starting position (5, 0) is outside a 5 x 5 grid
+    argv = [
+        "mars_rover",
+        "--position",
+        "5",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the CLI receives the validation error
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI writes a descriptive error message to stderr and
+    # no successful result is written to stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert "5" in captured.err
+    assert captured.out == ""
