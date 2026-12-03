@@ -982,3 +982,17 @@ def test_command_be_005_1_s3_given_invalid_position_when_executed_then_raises_no
     # THEN a validation error is raised; no domain object is constructed
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_005_1_s4_given_direct_call_when_f_then_returns_result_no_io():
+    """COMMAND-BE-005.1-S4: CP isolated from CLI; domain logic independent of I/O."""
+    # GIVEN CP called directly, grid 10x10, rover at (0,0) facing N, command F
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor orchestrates execution
+    result = processor.execute(Position(0, 0), "N", 10, 10, set(), "F")
+
+    # THEN the returned result contains position (0,1), orientation N, no obstacle
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
