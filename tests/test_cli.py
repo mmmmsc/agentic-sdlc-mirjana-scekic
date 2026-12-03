@@ -776,3 +776,37 @@ def test_command_fe_002_1_s2_given_invalid_start_when_cli_runs_then_error_on_std
     assert "Error:" in captured.err
     assert "5" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_002_s1_given_valid_initial_state_when_submitted_then_executes(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S1: Valid initial state initialises rover and grid."""
+    # GIVEN starting position (2, 3), orientation E, grid 10 x 10,
+    # no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the Mars Grid is initialised with 10 x 10, the Rover Controller
+    # is initialised with (2, 3) East, and execution proceeds
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert "Position: (3, 3)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
