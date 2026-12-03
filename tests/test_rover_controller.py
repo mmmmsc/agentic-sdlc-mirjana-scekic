@@ -205,3 +205,20 @@ def test_rover_be_001_1_s5_given_rover_facing_west_when_f_then_x_decrements():
     assert result.position == Position(4, 0)
     assert result.direction == Direction.W
     assert result.obstacle is None
+
+
+def test_rover_be_001_1_s6_given_rover_east_when_fb_then_orientation_unchanged():
+    """ROVER-BE-001.1-S6: Orientation is unchanged by F and B commands."""
+    # GIVEN the Rover Controller is constructed with position (3, 3),
+    # orientation East, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(3, 3), Direction.E, grid)
+
+    # WHEN the command sequence F, B is passed to the Rover Controller
+    result = rover.execute([Command.F, Command.B])
+
+    # THEN the returned position is (3, 3), orientation is East,
+    # and the result indicates no obstacle
+    assert result.position == Position(3, 3)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
