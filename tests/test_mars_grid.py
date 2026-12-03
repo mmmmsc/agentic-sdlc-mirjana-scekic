@@ -92,3 +92,15 @@ def test_grid_be_001_1_s2_given_5x5_grid_when_wrap_y_equals_height_then_returns_
 
     # THEN the returned position is (0, 0)
     assert result == Position(0, 0)
+
+
+def test_grid_be_001_1_s3_given_5x5_grid_when_wrap_x_minus_1_then_returns_4_0():
+    """GRID-BE-001.1-S3: x below zero wraps to maximum x."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (-1, 0)
+    result = grid.wrap(Position(-1, 0))
+
+    # THEN the returned position is (4, 0)
+    assert result == Position(4, 0)
