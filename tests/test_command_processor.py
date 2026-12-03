@@ -577,3 +577,17 @@ def test_command_be_004_1_s1_given_valid_all_params_when_validated_then_accepted
     assert result.position == Position(6, 10)
     assert result.direction == Direction.E
     assert result.obstacle is None
+
+
+def test_command_be_004_1_s2_given_1x1_grid_when_validated_then_accepted():
+    """COMMAND-BE-004.1-S2: Minimum valid grid 1x1 is accepted."""
+    # GIVEN grid 1x1, position (0,0), orientation N, no obstacles
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor validates the grid parameters
+    result = processor.execute(Position(0, 0), "N", 1, 1, set(), "F")
+
+    # THEN validation succeeds and 1x1 grid is accepted (F wraps back to (0,0))
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
