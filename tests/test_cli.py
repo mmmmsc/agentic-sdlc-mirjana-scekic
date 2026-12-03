@@ -2369,3 +2369,40 @@ def test_command_story_004_s12_given_obstacle_outside_grid_when_submitted_then_e
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_004_s13_given_multi_obstacles_in_bounds_when_submitted_then_ok(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S13: Multiple in-bounds obstacles are accepted."""
+    # GIVEN grid 10x10, obstacles at (2,3),(5,7),(9,9), position (0,0)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "9",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Mars Grid is initialised with all three obstacles
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert captured.err == ""
