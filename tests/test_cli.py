@@ -2155,3 +2155,33 @@ def test_command_story_004_s5_given_float_grid_dim_when_submitted_then_rejected(
     # THEN argparse rejects the non-integer value with a non-zero exit code
     assert exc_info.value.code != 0
     assert "invalid int value" in captured.err or "5.5" in captured.err
+
+
+def test_command_story_004_s6_given_float_start_coord_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S6: Non-integer starting coordinate 2.5 rejected by CLI."""
+    # GIVEN grid 10x10, starting position (2.5, 3), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "2.5",
+        "3",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+    captured = capsys.readouterr()
+
+    # THEN argparse rejects the non-integer value with a non-zero exit code
+    assert exc_info.value.code != 0
+    assert "invalid int value" in captured.err or "2.5" in captured.err
