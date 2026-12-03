@@ -2603,3 +2603,38 @@ def test_command_story_005_s1_given_no_obstacle_when_ffrff_then_stdout_final_sta
     assert "Direction: E" in captured.out
     assert "Obstacle: None" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_005_s2_given_obstacle_when_fff_then_halt_reported_to_stdout(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S2: Execution halted by obstacle reports state and obstacle."""
+    # GIVEN grid 10x10, obstacle at (0,2), rover at (0,0) facing N, command FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the operator submits the command sequence and execution proceeds
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN position (0,1), orientation N, obstacle (0,2) written to stdout
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert "Direction: N" in captured.out
+    assert "Obstacle: (0, 2)" in captured.out
+    assert captured.err == ""
