@@ -1809,3 +1809,124 @@ def test_grid_story_002_s3_given_obstacle_at_wrapped_cell_when_f_south_then_halt
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: S\nObstacle: (0, 4)\n"
     assert captured.err == ""
+
+
+def test_command_fe_003_1_s1_given_fxf_command_when_cli_receives_error_then_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-003.1-S1: Descriptive error message written to stderr."""
+    # GIVEN the CLI receives an invalid command string FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits the input through the CLI
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes a descriptive error message to stderr,
+    # the error message identifies the invalid input, nothing on stdout
+    assert exit_code == 1
+    assert "X" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_003_s1_given_fblr_string_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-003-S1: Valid command string accepted and parsed (E2E)."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command string FBLR
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FBLR",
+    ]
+
+    # WHEN the operator submits the command string FBLR
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds, execution proceeds, final pos (0,0) facing N, no obs
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
+
+
+def test_command_story_003_s2_given_fxf_string_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-003-S2: Command string with unrecognised character is rejected."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command string FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits the command string FXF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN command string is rejected; error on stderr, nothing on stdout
+    assert exit_code == 1
+    assert "X" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_003_s3_given_ffzff_string_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-003-S3: Validation rejects on the first unrecognised character."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command string FFZFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFZFF",
+    ]
+
+    # WHEN the operator submits the command string FFZFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN entire string is rejected; no F before Z executed; error on stderr
+    assert exit_code == 1
+    assert "Z" in captured.err
+    assert captured.out == ""

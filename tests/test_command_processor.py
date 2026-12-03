@@ -446,3 +446,118 @@ def test_command_be_002_3_s2_given_validated_state_when_executing_then_rover_con
     assert pos == Position(2, 3)
     assert direction == Direction.E
     assert grid is sentinel_grid
+
+
+def test_command_be_003_1_s1_given_fblr_string_when_validated_then_accepted():
+    """COMMAND-BE-003.1-S1: Each of F, B, L, R is a valid command character."""
+    # GIVEN all starting parameters are valid and command string is FBLR
+
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor validates the command string
+    result = processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FBLR")
+
+    # THEN validation succeeds and the parsed sequence contains F, B, L, R
+    # (rover returns to (0,0) facing N after FBLR: F→(0,1), B→(0,0), L→W, R→N)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
+
+
+def test_command_be_003_1_s2_given_fxf_string_when_validated_then_rejects_x(
+    monkeypatch,
+):
+    """COMMAND-BE-003.1-S2: Unrecognised character rejects the entire string."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN all starting parameters are valid and command string is FXF
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the command string FXF
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FXF")
+
+    # THEN a validation error identifies X, the Grid and Rover are not constructed
+    assert "X" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
+
+
+def test_command_be_003_1_s3_given_ffzff_string_when_validated_then_rejects_z(
+    monkeypatch,
+):
+    """COMMAND-BE-003.1-S3: Unrecognised char mid-string prevents all commands."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN all starting parameters are valid and command string is FFZFF
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the command string FFZFF
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FFZFF")
+
+    # THEN a validation error is returned, Grid and Rover are not constructed
+    assert "Z" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
+
+
+def test_command_be_003_1_s4_given_fxf_string_when_called_directly_then_error_no_io(
+    monkeypatch,
+):
+    """COMMAND-BE-003.1-S4: Command Processor tested in isolation from CLI."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN the Command Processor is called directly with FXF (no CLI)
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the input
+    with pytest.raises(ValueError):
+        processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FXF")
+
+    # THEN the Command Processor returns a validation error,
+    # the Rover Controller and Mars Grid are never constructed
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
