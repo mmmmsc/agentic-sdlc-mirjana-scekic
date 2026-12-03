@@ -1706,3 +1706,39 @@ def test_grid_fe_002_1_s1_given_obstacle_result_when_cli_displays_then_halt_to_s
     assert exit_code == 0
     assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
     assert captured.err == ""
+
+
+def test_grid_story_002_s1_given_obstacle_at_0_2_when_fff_submitted_then_halts(
+    monkeypatch, capsys
+):
+    """GRID-STORY-002-S1: Rover halts before an obstacle in a straight path."""
+    # GIVEN the grid is 10 x 10 with an obstacle at (0, 2),
+    # the rover starts at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "0",
+        "2",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the rover moves to (0, 1) on the first command,
+    # halts before (0, 2) on the second command, and the result
+    # carries position (0, 1), orientation North, and obstacle (0, 2)
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
+    assert captured.err == ""
