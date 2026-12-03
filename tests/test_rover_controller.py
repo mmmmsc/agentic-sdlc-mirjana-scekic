@@ -410,3 +410,36 @@ def test_rover_be_002_1_s8_given_rover_facing_east_when_l_then_faces_north():
     assert result.direction == Direction.N
     assert result.position == Position(0, 0)
     assert result.obstacle is None
+
+
+def test_rover_be_002_1_s9_given_rover_north_when_lr_then_grid_not_called():
+    """ROVER-BE-002.1-S9: Rotation commands do not invoke the Mars Grid."""
+
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a recording grid that tracks calls
+    class RecordingGrid:
+        def __init__(self):
+            self.wrap_calls = 0
+            self.blocked_calls = 0
+
+        def wrap(self, position):
+            self.wrap_calls += 1
+            return position
+
+        def is_blocked(self, position):
+            self.blocked_calls += 1
+            return False
+
+    fake_grid = RecordingGrid()
+    rover = RoverController(Position(0, 0), Direction.N, fake_grid)
+
+    # WHEN the command sequence L, R is passed to the Rover Controller
+    result = rover.execute([Command.L, Command.R])
+
+    # THEN the Mars Grid's wrap and obstacle-check queries are not called
+    assert fake_grid.wrap_calls == 0
+    assert fake_grid.blocked_calls == 0
+
+    # AND the returned position is (0, 0) and orientation is North
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
