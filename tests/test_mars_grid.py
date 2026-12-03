@@ -142,3 +142,16 @@ def test_grid_be_001_1_s6_given_direct_construction_when_wrap_called_then_no_io(
     # THEN the returned position is (0, 4);
     # no subprocess interaction or I/O setup is required
     assert result == Position(0, 4)
+
+
+def test_grid_be_002_1_s1_given_obstacle_at_0_2_when_queried_then_blocked():
+    """GRID-BE-002.1-S1: Obstacle query returns blocked for a declared obstacle."""
+    # GIVEN a Mars Grid constructed with dimensions 10 x 10
+    # and an obstacle at position (0, 2)
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2)})
+
+    # WHEN the obstacle-check query is called with position (0, 2)
+    result = grid.is_blocked(Position(0, 2))
+
+    # THEN the Mars Grid reports the cell is blocked
+    assert result is True
