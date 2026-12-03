@@ -810,3 +810,34 @@ def test_command_story_002_s1_given_valid_initial_state_when_submitted_then_exec
     assert "Direction: E" in captured.out
     assert "Obstacle: None" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_002_s2_given_position_outside_grid_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S2: Starting position outside grid dimensions is rejected."""
+    # GIVEN grid 5 x 5, no obstacles, starting position (5, 0) outside grid,
+    # orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "5",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN a descriptive validation error is reported and no result is on stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
