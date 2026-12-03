@@ -399,3 +399,50 @@ def test_command_be_002_3_s1_given_validated_params_when_executing_then_grid_con
     assert width == 10
     assert height == 10
     assert obs_set == frozenset({Position(3, 4), Position(7, 2)})
+
+
+def test_command_be_002_3_s2_given_validated_state_when_executing_then_rover_constructed(  # noqa: E501
+    monkeypatch,
+):
+    """COMMAND-BE-002.3-S2: Rover Controller initialised with validated starting state."""  # noqa: E501
+    # GIVEN validated starting position (2, 3), orientation E,
+    # Mars Grid already initialised with 10 x 10
+    import mars_rover.command_processor as cp
+
+    rover_calls = []
+    sentinel_grid = object()
+
+    class FakeGrid:
+        def __init__(self, width, height, obstacles):
+            pass
+
+        # return sentinel so we can check it was passed to RoverController
+        def __new__(cls, *a, **kw):
+            return sentinel_grid
+
+    class FakeRover:
+        def __init__(self, pos, direction, grid):
+            rover_calls.append((pos, direction, grid))
+
+        def execute(self, commands):
+            from mars_rover.domain import ExecutionResult
+
+            return ExecutionResult(
+                position=Position(2, 4), direction=Direction.E, obstacle=None
+            )
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor initialises the Rover Controller
+    processor.execute(Position(2, 3), Direction.E, 10, 10, set(), "F")
+
+    # THEN the Rover Controller is constructed with position (2, 3),
+    # orientation East, and the configured Mars Grid
+    assert len(rover_calls) == 1
+    pos, direction, grid = rover_calls[0]
+    assert pos == Position(2, 3)
+    assert direction == Direction.E
+    assert grid is sentinel_grid
