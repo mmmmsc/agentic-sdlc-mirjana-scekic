@@ -170,3 +170,42 @@ def test_command_be_002_1_s3_given_position_outside_grid_when_validating_then_re
 
     assert "5" in str(exc_info.value)
     assert constructions == [], "Rover Controller must not be constructed"
+
+
+def test_command_be_002_1_s4_given_unrecognised_orientation_when_validating_then_rejected(  # noqa: E501
+    monkeypatch,
+):
+    """COMMAND-BE-002.1-S4: Starting orientation not in {N, E, S, W} is rejected."""
+    # GIVEN grid dimensions 10 x 10, no obstacles, starting position (0, 0)
+    # and starting orientation X
+    import mars_rover.command_processor as cp
+
+    constructions = []
+
+    class FakeComponent:
+        def __init__(self, *args, **kwargs):
+            constructions.append(args)
+
+        def execute(self, commands):
+            raise AssertionError("commands must not execute on invalid state")
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeComponent)
+    monkeypatch.setattr(cp, "RoverController", FakeComponent)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting state
+    # THEN a validation error is reported for the unrecognised
+    # orientation and the Rover Controller is not constructed
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(
+            Position(0, 0),
+            "X",
+            10,
+            10,
+            set(),
+            "F",
+        )
+
+    assert "X" in str(exc_info.value)
+    assert constructions == [], "Rover Controller must not be constructed"

@@ -27,11 +27,18 @@ class CommandProcessor:
                 raise ValueError(f"Invalid command: '{char}'") from None
         return commands
 
-    def validate_starting_state(self, position: Position, grid_width: int) -> None:
-        """Validate the starting position.
+    def validate_starting_state(
+        self, position: Position, direction, grid_width: int
+    ) -> None:
+        """Validate the starting position and orientation.
 
-        Serves: COMMAND-BE-002.1-S2, COMMAND-BE-002.1-S3.
+        Serves: COMMAND-BE-002.1-S2, COMMAND-BE-002.1-S3, COMMAND-BE-002.1-S4.
         """
+        # Validate orientation (accepts Direction and text like "N")
+        try:
+            Direction(direction)
+        except ValueError:
+            raise ValueError(f"Invalid direction: '{direction}'") from None
         if position.x < 0 or position.y < 0:
             raise ValueError(
                 f"Invalid starting position: ({position.x}, {position.y})"
@@ -57,7 +64,7 @@ class CommandProcessor:
         Serves: COMMAND-BE-001.2-S1, COMMAND-BE-002.1-S2.
         """
         # Validate the starting state before constructing any domain object
-        self.validate_starting_state(position, grid_width)
+        self.validate_starting_state(position, direction, grid_width)
 
         # Parse commands
         commands = self.parse_commands(command_string)
