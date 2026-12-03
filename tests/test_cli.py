@@ -1742,3 +1742,35 @@ def test_grid_story_002_s1_given_obstacle_at_0_2_when_fff_submitted_then_halts(
     assert exit_code == 0
     assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
     assert captured.err == ""
+
+
+def test_grid_story_002_s2_given_no_obstacle_when_fff_submitted_then_moves_freely(
+    monkeypatch, capsys
+):
+    """GRID-STORY-002-S2: Rover moves freely when no obstacle is present."""
+    # GIVEN the grid is 10 x 10 with no obstacles,
+    # the rover starts at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN all three commands execute and the rover's final position is (0, 3),
+    # orientation North, and the result indicates no obstacle was encountered
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 3)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
