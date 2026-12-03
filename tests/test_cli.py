@@ -1150,3 +1150,59 @@ def test_rover_story_001_s5_given_rover_west_at_5_0_when_f_then_moves_to_4_0(
     assert exit_code == 0
     assert captured.out == "Position: (4, 0)\nDirection: W\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_rover_infra_002_1_s1_given_first_exec_when_second_starts_then_no_orientation(
+    monkeypatch, capsys
+):
+    """ROVER-INFRA-002.1-S1: Orientation not retained after process exits."""
+    # GIVEN a first execution at (0, 0) facing North, grid 10 x 10,
+    # no obstacles, and command string L — it ends with orientation West
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "L",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution ends with orientation West
+    assert exit_code_first == 0
+    assert "Direction: W" in captured_first.out
+
+    # WHEN a second execution starts at (0, 0) facing North,
+    # grid 10 x 10, no obstacles, and command string R
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "R",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution starts from orientation North and ends East —
+    # no orientation from the first execution is present, and no persistent
+    # storage is read or written
+    assert exit_code_second == 0
+    assert captured_second.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
+    assert captured_second.err == ""
