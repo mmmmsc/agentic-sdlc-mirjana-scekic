@@ -1424,3 +1424,34 @@ def test_grid_fe_001_1_s1_given_wrapped_result_when_cli_displays_then_to_stdout(
     assert exit_code == 0
     assert captured.out == "Position: (0, 4)\nDirection: S\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_grid_story_001_s1_given_rover_south_at_0_0_when_f_then_wraps_to_0_4(
+    monkeypatch, capsys
+):
+    """GRID-STORY-001-S1: Move forward beyond south boundary wraps to north edge."""
+    # GIVEN the grid is 5 x 5 with no obstacles,
+    # the rover starts at position (0, 0) facing South
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "S",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+
+    # WHEN the operator submits command F
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the rover's final position is (0, 4), orientation South, no obstacle
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 4)\nDirection: S\nObstacle: None\n"
+    assert captured.err == ""
