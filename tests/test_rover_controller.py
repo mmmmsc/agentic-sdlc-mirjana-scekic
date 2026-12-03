@@ -120,3 +120,174 @@ def test_rover_be_003_1_s4_given_direct_construction_when_ff_f_then_result_obsta
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle == Position(0, 2)
+
+
+def test_rover_be_001_1_s1_given_rover_facing_north_when_f_then_y_increments():
+    """ROVER-BE-001.1-S1: F increments y-coordinate facing North."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command F is passed to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (0, 1), orientation is North,
+    # and the result indicates no obstacle
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s2_given_rover_facing_north_when_b_then_y_decrements():
+    """ROVER-BE-001.1-S2: B decrements y-coordinate facing North."""
+    # GIVEN the Rover Controller is constructed with position (0, 2),
+    # orientation North, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 2), Direction.N, grid)
+
+    # WHEN the command B is passed to the Rover Controller
+    result = rover.execute([Command.B])
+
+    # THEN the returned position is (0, 1), orientation is North,
+    # and the result indicates no obstacle
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s3_given_rover_facing_east_when_f_then_x_increments():
+    """ROVER-BE-001.1-S3: F increments x-coordinate facing East."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation East, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.E, grid)
+
+    # WHEN the command F is passed to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (1, 0), orientation is East,
+    # and the result indicates no obstacle
+    assert result.position == Position(1, 0)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s4_given_rover_facing_south_when_f_then_y_decrements():
+    """ROVER-BE-001.1-S4: F decrements y-coordinate facing South."""
+    # GIVEN the Rover Controller is constructed with position (0, 5),
+    # orientation South, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 5), Direction.S, grid)
+
+    # WHEN the command F is passed to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (0, 4), orientation is South,
+    # and the result indicates no obstacle
+    assert result.position == Position(0, 4)
+    assert result.direction == Direction.S
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s5_given_rover_facing_west_when_f_then_x_decrements():
+    """ROVER-BE-001.1-S5: F decrements x-coordinate facing West."""
+    # GIVEN the Rover Controller is constructed with position (5, 0),
+    # orientation West, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(5, 0), Direction.W, grid)
+
+    # WHEN the command F is passed to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (4, 0), orientation is West,
+    # and the result indicates no obstacle
+    assert result.position == Position(4, 0)
+    assert result.direction == Direction.W
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s6_given_rover_east_when_fb_then_orientation_unchanged():
+    """ROVER-BE-001.1-S6: Orientation is unchanged by F and B commands."""
+    # GIVEN the Rover Controller is constructed with position (3, 3),
+    # orientation East, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(3, 3), Direction.E, grid)
+
+    # WHEN the command sequence F, B is passed to the Rover Controller
+    result = rover.execute([Command.F, Command.B])
+
+    # THEN the returned position is (3, 3), orientation is East,
+    # and the result indicates no obstacle
+    assert result.position == Position(3, 3)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s7_given_rover_facing_east_when_b_then_x_decrements():
+    """ROVER-BE-001.1-S7: B decrements x-coordinate facing East."""
+    # GIVEN the Rover Controller is constructed with position (3, 3),
+    # orientation East, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(3, 3), Direction.E, grid)
+
+    # WHEN the command B is passed to the Rover Controller
+    result = rover.execute([Command.B])
+
+    # THEN the returned position is (2, 3), orientation is East,
+    # and the result indicates no obstacle
+    assert result.position == Position(2, 3)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s8_given_rover_facing_south_when_b_then_y_increments():
+    """ROVER-BE-001.1-S8: B increments y-coordinate facing South."""
+    # GIVEN the Rover Controller is constructed with position (3, 3),
+    # orientation South, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(3, 3), Direction.S, grid)
+
+    # WHEN the command B is passed to the Rover Controller
+    result = rover.execute([Command.B])
+
+    # THEN the returned position is (3, 4), orientation is South,
+    # and the result indicates no obstacle
+    assert result.position == Position(3, 4)
+    assert result.direction == Direction.S
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s9_given_rover_facing_west_when_b_then_x_increments():
+    """ROVER-BE-001.1-S9: B increments x-coordinate facing West."""
+    # GIVEN the Rover Controller is constructed with position (3, 3),
+    # orientation West, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(3, 3), Direction.W, grid)
+
+    # WHEN the command B is passed to the Rover Controller
+    result = rover.execute([Command.B])
+
+    # THEN the returned position is (4, 3), orientation is West,
+    # and the result indicates no obstacle
+    assert result.position == Position(4, 3)
+    assert result.direction == Direction.W
+    assert result.obstacle is None
+
+
+def test_rover_be_001_1_s10_given_direct_construction_when_f_north_then_moves():
+    """ROVER-BE-001.1-S10: Rover Controller tested in isolation."""
+    # GIVEN a 10 x 10 Mars Grid instance is constructed directly with no obstacles
+    # and the Rover Controller is constructed directly with position (0, 0)
+    # and orientation North, with no CLI or Command Processor involved
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command F is passed directly to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (0, 1), orientation is North,
+    # and no subprocess interaction or I/O setup is required
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
