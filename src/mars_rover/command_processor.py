@@ -39,6 +39,19 @@ class CommandProcessor:
 
         Serves: COMMAND-BE-002.1-S2 to S5, COMMAND-BE-002.2-S3.
         """
+        # Validate grid width is not a float
+        if isinstance(grid_width, float):
+            raise ValueError(
+                f"Invalid grid width: {grid_width} (must be a positive integer)"
+            )
+
+        # Validate starting coordinates are not floats
+        if isinstance(position.x, float):
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (coordinates must be integers)"
+            )
+
         # Validate obstacle positions are inside the grid
         for obs in obstacles:
             if obs.x < 0 or obs.y < 0 or obs.x >= grid_width or obs.y >= grid_height:
@@ -62,6 +75,11 @@ class CommandProcessor:
                 " (coordinates must be non-negative)"
             )
         if position.x >= grid_width:
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (position must be inside the grid)"
+            )
+        if position.y >= grid_height:
             raise ValueError(
                 f"Invalid starting position: ({position.x}, {position.y})"
                 " (position must be inside the grid)"

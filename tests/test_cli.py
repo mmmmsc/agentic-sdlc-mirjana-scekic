@@ -1930,3 +1930,512 @@ def test_command_story_003_s3_given_ffzff_string_when_submitted_then_rejected(
     assert exit_code == 1
     assert "Z" in captured.err
     assert captured.out == ""
+
+
+def test_command_fe_004_1_s1_given_all_params_when_submitted_then_forwarded(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-004.1-S1: CLI forwards all parameters to Command Processor."""
+    # GIVEN grid 10x10, obstacle at (3,4), position (0,0), orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "3",
+        "4",
+    ]
+
+    # WHEN the operator submits the input through the CLI
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI forwards all parameters and returns the execution result
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert "Direction: N" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
+
+
+def test_command_fe_004_1_s2_given_invalid_grid_dim_when_submitted_then_error_on_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-004.1-S2: CLI writes validation error to stderr for invalid params."""
+    # GIVEN grid 0x10 (invalid dimension), position (0,0), orientation N
+    # argparse uses type=int so 0 is a valid int; the Command Processor rejects it
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "0",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the CLI receives a validation error from the Command Processor
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes error to stderr, nothing to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_004_s1_given_all_valid_params_when_submitted_then_executes(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S1: All valid parameters initialise system and execute."""
+    # GIVEN grid 10x10, position (3,4), orientation E,
+    # obstacles at (1,1),(5,5),(9,0), command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "3",
+        "4",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "1",
+        "1",
+        "5",
+        "5",
+        "9",
+        "0",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN all validation passes, final position is (4,4), direction E, no obstacle
+    assert exit_code == 0
+    assert "Position: (4, 4)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_004_s2_given_1x1_grid_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S2: 1x1 grid (minimum valid) is accepted."""
+    # GIVEN grid 1x1, position (0,0), orientation N, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "1",
+        "1",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Mars Grid 1x1 is initialised (F wraps to (0,0))
+    assert exit_code == 0
+    assert "Position: (0, 0)" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_004_s3_given_zero_grid_dim_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S3: Grid dimension zero is rejected with error on stderr."""
+    # GIVEN grid 0x10, position (0,0), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "0",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_004_s4_given_negative_grid_dim_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S4: Negative grid dimension is rejected with error."""
+    # GIVEN grid -5x10, position (0,0), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "-5",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert captured.out == ""
+
+
+def test_command_story_004_s5_given_float_grid_dim_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S5: Non-integer grid dimension 5.5 is rejected by argparse."""
+    # GIVEN grid 5.5x10 (non-integer width supplied via CLI)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5.5",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+    captured = capsys.readouterr()
+
+    # THEN argparse rejects the non-integer value with a non-zero exit code
+    assert exc_info.value.code != 0
+    assert "invalid int value" in captured.err or "5.5" in captured.err
+
+
+def test_command_story_004_s6_given_float_start_coord_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S6: Non-integer starting coordinate 2.5 rejected by CLI."""
+    # GIVEN grid 10x10, starting position (2.5, 3), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "2.5",
+        "3",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+    captured = capsys.readouterr()
+
+    # THEN argparse rejects the non-integer value with a non-zero exit code
+    assert exc_info.value.code != 0
+    assert "invalid int value" in captured.err or "2.5" in captured.err
+
+
+def test_command_story_004_s7_given_origin_in_5x5_grid_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S7: Non-negative position (0,0) within 5x5 grid is accepted."""
+    # GIVEN grid 5x5, position (0,0), orientation N, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Rover Controller is initialised at (0,0)
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_004_s8_given_negative_start_coord_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S8: Negative starting coordinate is rejected with error."""
+    # GIVEN grid 10x10, starting position (-1, 5), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "-1",
+        "5",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_004_s9_given_start_outside_grid_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S9: Starting position exceeding grid dimensions is rejected."""
+    # GIVEN grid 5x5, starting position (5, 3) — outside the grid
+    argv = [
+        "mars_rover",
+        "--position",
+        "5",
+        "3",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_004_s10_given_orientation_s_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S10: Valid orientation S is accepted."""
+    # GIVEN grid 10x10, position (0,5), orientation S, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "5",
+        "--direction",
+        "S",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits with orientation S
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Rover Controller is initialised with South
+    assert exit_code == 0
+    assert "Direction: S" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_004_s11_given_invalid_orientation_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S11: Invalid orientation U is rejected with error."""
+    # GIVEN grid 10x10, position (0,0), orientation U (not valid)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "U",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert "U" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_004_s12_given_obstacle_outside_grid_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S12: Obstacle coordinate outside grid is rejected."""
+    # GIVEN grid 10x10, obstacle at (10,5) — outside the grid
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "10",
+        "5",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_004_s13_given_multi_obstacles_in_bounds_when_submitted_then_ok(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S13: Multiple in-bounds obstacles are accepted."""
+    # GIVEN grid 10x10, obstacles at (2,3),(5,7),(9,9), position (0,0)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "9",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Mars Grid is initialised with all three obstacles
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_004_s14_given_start_on_obstacle_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S14: Starting position on an obstacle is rejected."""
+    # GIVEN grid 10x10, obstacle at (3,4), starting position (3,4)
+    argv = [
+        "mars_rover",
+        "--position",
+        "3",
+        "4",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "3",
+        "4",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
