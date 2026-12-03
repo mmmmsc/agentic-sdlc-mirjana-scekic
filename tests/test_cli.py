@@ -2245,3 +2245,33 @@ def test_command_story_004_s8_given_negative_start_coord_when_submitted_then_err
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_004_s9_given_start_outside_grid_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S9: Starting position exceeding grid dimensions is rejected."""
+    # GIVEN grid 5x5, starting position (5, 3) — outside the grid
+    argv = [
+        "mars_rover",
+        "--position",
+        "5",
+        "3",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
