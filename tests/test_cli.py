@@ -710,3 +710,36 @@ def test_rover_story_003_s3_given_blocked_f_when_executed_then_value_not_excepti
     assert captured.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
     assert captured.err == ""
     assert "Traceback" not in captured.err
+
+
+def test_command_fe_002_1_s1_given_initial_state_when_cli_runs_then_forwards_to_processor(  # noqa: E501
+    monkeypatch, capsys
+):
+    """COMMAND-FE-002.1-S1: CLI forwards initial state to processor unchanged."""
+    # GIVEN position (2, 3), orientation E, grid 10 x 10, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits the input through the CLI
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI forwards all values to the Command Processor (result proves
+    # the correct starting state reached the processor) and performs no domain logic
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert "Position: (3, 3)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
