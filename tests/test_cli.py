@@ -2096,3 +2096,32 @@ def test_command_story_004_s3_given_zero_grid_dim_when_submitted_then_error(
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_004_s4_given_negative_grid_dim_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S4: Negative grid dimension is rejected with error."""
+    # GIVEN grid -5x10, position (0,0), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "-5",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert captured.out == ""
