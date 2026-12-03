@@ -1206,3 +1206,35 @@ def test_rover_infra_002_1_s1_given_first_exec_when_second_starts_then_no_orient
     assert exit_code_second == 0
     assert captured_second.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
     assert captured_second.err == ""
+
+
+def test_rover_fe_002_1_s1_given_rotation_result_when_cli_displays_then_to_stdout(
+    monkeypatch, capsys
+):
+    """ROVER-FE-002.1-S1: Display orientation after a successful rotation."""
+    # GIVEN the Command Processor returns position (0, 0),
+    # orientation East, and no obstacle (rover at (0, 0) facing North, command R)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "R",
+    ]
+
+    # WHEN the CLI receives the execution result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI writes the final position (0, 0) to stdout,
+    # the final orientation East to stdout, and indicates no obstacle
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
+    assert captured.err == ""
