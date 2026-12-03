@@ -1774,3 +1774,38 @@ def test_grid_story_002_s2_given_no_obstacle_when_fff_submitted_then_moves_freel
     assert exit_code == 0
     assert captured.out == "Position: (0, 3)\nDirection: N\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_grid_story_002_s3_given_obstacle_at_wrapped_cell_when_f_south_then_halts(
+    monkeypatch, capsys
+):
+    """GRID-STORY-002-S3: Rover halts before an obstacle reached by wrapping."""
+    # GIVEN the grid is 5 x 5 with an obstacle at (0, 4),
+    # the rover starts at (0, 0) facing South, and command string F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "S",
+        "--grid",
+        "5",
+        "5",
+        "--obstacles",
+        "0",
+        "4",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits command F
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the raw target (0, -1) wraps to (0, 4), which is blocked;
+    # the rover halts at (0, 0) facing South and reports obstacle at (0, 4)
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: S\nObstacle: (0, 4)\n"
+    assert captured.err == ""
