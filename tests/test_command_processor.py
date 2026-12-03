@@ -923,3 +923,17 @@ def test_command_be_004_1_s15_given_all_invalid_params_when_validated_then_first
     # no domain object is constructed
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_005_1_s1_given_valid_input_when_ffrff_then_returns_pos_2_2_east():
+    """COMMAND-BE-005.1-S1: CP returns final position and orientation on success."""
+    # GIVEN command sequence FFRFF, rover at (0,0) facing N, grid 10x10, no obstacles
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor orchestrates execution
+    result = processor.execute(Position(0, 0), "N", 10, 10, set(), "FFRFF")
+
+    # THEN the returned result contains position (2,2), orientation E, no obstacle
+    assert result.position == Position(2, 2)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
