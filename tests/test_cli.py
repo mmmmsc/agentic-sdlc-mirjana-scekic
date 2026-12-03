@@ -2185,3 +2185,33 @@ def test_command_story_004_s6_given_float_start_coord_when_submitted_then_reject
     # THEN argparse rejects the non-integer value with a non-zero exit code
     assert exc_info.value.code != 0
     assert "invalid int value" in captured.err or "2.5" in captured.err
+
+
+def test_command_story_004_s7_given_origin_in_5x5_grid_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S7: Non-negative position (0,0) within 5x5 grid is accepted."""
+    # GIVEN grid 5x5, position (0,0), orientation N, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Rover Controller is initialised at (0,0)
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert captured.err == ""
