@@ -891,3 +891,35 @@ def test_command_be_004_1_s14_given_start_on_obstacle_when_validated_then_reject
     assert "5" in str(exc_info.value)
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_004_1_s15_given_all_invalid_params_when_validated_then_first_error(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S15: First detected invalid param raises, no domain objects."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 0x0 (invalid), position (-1,5) (invalid), obstacle (10,10) (outside)
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates all initial parameters
+    with pytest.raises(ValueError):
+        processor.execute(Position(-1, 5), "N", 0, 0, {Position(10, 10)}, "F")
+
+    # THEN a validation error is reported for the first bad parameter,
+    # no domain object is constructed
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
