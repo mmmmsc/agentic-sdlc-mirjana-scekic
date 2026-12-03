@@ -1965,3 +1965,34 @@ def test_command_fe_004_1_s1_given_all_params_when_submitted_then_forwarded(
     assert "Direction: N" in captured.out
     assert "Obstacle: None" in captured.out
     assert captured.err == ""
+
+
+def test_command_fe_004_1_s2_given_invalid_grid_dim_when_submitted_then_error_on_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-004.1-S2: CLI writes validation error to stderr for invalid params."""
+    # GIVEN grid 0x10 (invalid dimension), position (0,0), orientation N
+    # argparse uses type=int so 0 is a valid int; the Command Processor rejects it
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "0",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the CLI receives a validation error from the Command Processor
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes error to stderr, nothing to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
