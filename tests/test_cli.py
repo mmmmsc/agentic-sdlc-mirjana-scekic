@@ -2571,3 +2571,35 @@ def test_command_fe_005_2_s2_given_runtime_error_when_propagates_then_no_catch(
     # THEN the CLI allows the exception to propagate (not caught as ValueError)
     with pytest.raises(RuntimeError, match="unexpected defect"):
         main()
+
+
+def test_command_story_005_s1_given_no_obstacle_when_ffrff_then_stdout_final_state(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S1: Successful execution reports final state to stdout."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command FFRFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the operator submits the command sequence
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN final position (2,2), orientation E, no obstacle written to stdout
+    assert exit_code == 0
+    assert "Position: (2, 2)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
