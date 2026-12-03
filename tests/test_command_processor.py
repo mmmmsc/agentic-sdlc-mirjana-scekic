@@ -831,3 +831,31 @@ def test_command_be_004_1_s12_given_obstacle_neg_coord_when_validated_then_rejec
     # THEN a validation error is reported, Mars Grid is not constructed
     assert "-1" in str(exc_info.value)
     assert len(grid_calls) == 0
+
+
+def test_command_be_004_1_s13_given_obstacle_outside_grid_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S13: Obstacle position outside grid dimensions is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 10x10, obstacle at (10, 5) — outside the grid
+    grid_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the obstacle position
+    with pytest.raises(ValueError):
+        processor.execute(Position(0, 0), "N", 10, 10, {Position(10, 5)}, "F")
+
+    # THEN a validation error is reported, Mars Grid is not constructed
+    assert len(grid_calls) == 0
+
+    # Also check (5, 10)
+    with pytest.raises(ValueError):
+        processor.execute(Position(0, 0), "N", 10, 10, {Position(5, 10)}, "F")
