@@ -1334,3 +1334,60 @@ def test_rover_story_002_s3_given_rover_north_when_rrrr_then_faces_north(
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: N\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_grid_infra_001_1_s1_given_first_exec_5x5_when_second_exec_10x10_then_different_wrap(  # noqa: E501
+    monkeypatch, capsys
+):
+    """GRID-INFRA-001.1-S1: Grid dimensions are not retained after the process exits."""
+    # GIVEN a first execution uses a 5 x 5 grid, rover at (0, 0) facing South,
+    # no obstacles, and command string F — the rover moves to (0, 4) (wraps from y=-1)
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "S",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution ends at (0, 4) — raw target (0, -1) wraps to (0, 4)
+    assert exit_code_first == 0
+    assert captured_first.out == "Position: (0, 4)\nDirection: S\nObstacle: None\n"
+
+    # WHEN a second execution uses a 10 x 10 grid, rover at (0, 0) facing South,
+    # no obstacles, and command string F
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "S",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution applies wrapping for a 10 x 10 grid:
+    # the raw target (0, -1) wraps to (0, 9), not (0, 4);
+    # no grid dimensions from the first execution are present;
+    # no persistent storage is read or written
+    assert exit_code_second == 0
+    assert captured_second.out == "Position: (0, 9)\nDirection: S\nObstacle: None\n"
+    assert captured_second.err == ""
