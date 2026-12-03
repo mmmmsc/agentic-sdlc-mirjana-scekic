@@ -859,3 +859,35 @@ def test_command_be_004_1_s13_given_obstacle_outside_grid_when_validated_then_re
     # Also check (5, 10)
     with pytest.raises(ValueError):
         processor.execute(Position(0, 0), "N", 10, 10, {Position(5, 10)}, "F")
+
+
+def test_command_be_004_1_s14_given_start_on_obstacle_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S14: Starting position coinciding with obstacle is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 10x10, obstacle at (5,5), starting position (5,5)
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates all initial parameters
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(5, 5), "N", 10, 10, {Position(5, 5)}, "F")
+
+    # THEN a validation error is reported, Grid and Rover are not constructed
+    assert "5" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
