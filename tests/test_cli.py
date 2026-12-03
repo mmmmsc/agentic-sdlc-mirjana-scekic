@@ -2336,3 +2336,36 @@ def test_command_story_004_s11_given_invalid_orientation_when_submitted_then_err
     assert "Error:" in captured.err
     assert "U" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_004_s12_given_obstacle_outside_grid_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S12: Obstacle coordinate outside grid is rejected."""
+    # GIVEN grid 10x10, obstacle at (10,5) — outside the grid
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "10",
+        "5",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
