@@ -2439,3 +2439,298 @@ def test_command_story_004_s14_given_start_on_obstacle_when_submitted_then_error
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_fe_005_1_s1_given_success_result_when_cli_runs_then_stdout_has_state(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-005.1-S1: CLI writes position, orientation, no obstacle to stdout."""
+    # GIVEN CP returns position (2,2), orientation E, no obstacle
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the CLI receives the execution result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes position, orientation, obstacle status to stdout
+    assert exit_code == 0
+    assert "Position: (2, 2)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
+
+
+def test_command_fe_005_1_s2_given_obstacle_result_when_cli_runs_then_obstacle_shown(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-005.1-S2: CLI writes position, orientation, obstacle to stdout."""
+    # GIVEN CP returns position (0,1), orientation N, obstacle at (0,2)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the CLI receives the execution result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes position, orientation, and obstacle position to stdout
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert "Direction: N" in captured.out
+    assert "Obstacle: (0, 2)" in captured.out
+    assert captured.err == ""
+
+
+def test_command_fe_005_2_s1_given_invalid_position_when_cli_runs_then_stderr_error(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-005.2-S1: CLI writes error to stderr; no result to stdout."""
+    # GIVEN CP returns a validation error for starting position (-1, 0)
+    argv = [
+        "mars_rover",
+        "--position",
+        "-1",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the CLI receives the validation error
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes an error message to stderr; nothing to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_fe_005_2_s2_given_runtime_error_when_propagates_then_no_catch(
+    monkeypatch,
+):
+    """COMMAND-FE-005.2-S2: CLI allows unhandled exceptions to propagate."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN an unhandled exception raised during domain execution
+    def boom(*a, **kw):
+        raise RuntimeError("unexpected defect")
+
+    monkeypatch.setattr(cp.CommandProcessor, "execute", boom)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "mars_rover",
+            "--position",
+            "0",
+            "0",
+            "--direction",
+            "N",
+            "--grid",
+            "10",
+            "10",
+            "--commands",
+            "F",
+        ],
+    )
+
+    # WHEN the exception propagates to the top level
+    # THEN the CLI allows the exception to propagate (not caught as ValueError)
+    with pytest.raises(RuntimeError, match="unexpected defect"):
+        main()
+
+
+def test_command_story_005_s1_given_no_obstacle_when_ffrff_then_stdout_final_state(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S1: Successful execution reports final state to stdout."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command FFRFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the operator submits the command sequence
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN final position (2,2), orientation E, no obstacle written to stdout
+    assert exit_code == 0
+    assert "Position: (2, 2)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_005_s2_given_obstacle_when_fff_then_halt_reported_to_stdout(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S2: Execution halted by obstacle reports state and obstacle."""
+    # GIVEN grid 10x10, obstacle at (0,2), rover at (0,0) facing N, command FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+        "--obstacles",
+        "0",
+        "2",
+    ]
+
+    # WHEN the operator submits the command sequence and execution proceeds
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN position (0,1), orientation N, obstacle (0,2) written to stdout
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert "Direction: N" in captured.out
+    assert "Obstacle: (0, 2)" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_005_s3_given_invalid_position_when_submitted_then_stderr_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S3: Validation error to stderr; no result to stdout."""
+    # GIVEN grid 10x10, starting position (-1,0), orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "-1",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a descriptive validation error is written to stderr; no result to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_005_s4_given_invalid_command_when_fxf_then_stderr_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S4: Invalid command string reported to stderr; no result."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error identifying X is written to stderr; no result to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert "X" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_005_s5_given_runtime_error_when_propagates_then_traceback(
+    monkeypatch,
+):
+    """COMMAND-STORY-005-S5: Unexpected runtime error propagates as Python exception."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN valid input but an unhandled exception raised during execution
+    def boom(*a, **kw):
+        raise RuntimeError("programming defect")
+
+    monkeypatch.setattr(cp.CommandProcessor, "execute", boom)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "mars_rover",
+            "--position",
+            "0",
+            "0",
+            "--direction",
+            "N",
+            "--grid",
+            "10",
+            "10",
+            "--commands",
+            "F",
+        ],
+    )
+
+    # WHEN the exception propagates to the top level
+    # THEN the exception propagates; Python writes the traceback to stderr
+    with pytest.raises(RuntimeError, match="programming defect"):
+        main()

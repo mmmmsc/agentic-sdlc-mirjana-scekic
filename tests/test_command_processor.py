@@ -923,3 +923,76 @@ def test_command_be_004_1_s15_given_all_invalid_params_when_validated_then_first
     # no domain object is constructed
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_005_1_s1_given_valid_input_when_ffrff_then_returns_pos_2_2_east():
+    """COMMAND-BE-005.1-S1: CP returns final position and orientation on success."""
+    # GIVEN command sequence FFRFF, rover at (0,0) facing N, grid 10x10, no obstacles
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor orchestrates execution
+    result = processor.execute(Position(0, 0), "N", 10, 10, set(), "FFRFF")
+
+    # THEN the returned result contains position (2,2), orientation E, no obstacle
+    assert result.position == Position(2, 2)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
+
+
+def test_command_be_005_1_s2_given_obstacle_when_fff_then_returns_halt_with_obstacle():
+    """COMMAND-BE-005.1-S2: CP returns position, orientation, and obstacle."""
+    # GIVEN command sequence FFF, rover at (0,0) facing N, grid 10x10, obstacle at (0,2)
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor orchestrates execution
+    result = processor.execute(Position(0, 0), "N", 10, 10, {Position(0, 2)}, "FFF")
+
+    # THEN the returned result contains position (0,1), orientation N, obstacle (0,2)
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 2)
+
+
+def test_command_be_005_1_s3_given_invalid_position_when_executed_then_raises_no_result(
+    monkeypatch,
+):
+    """COMMAND-BE-005.1-S3: CP raises validation error; no domain result generated."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN starting position (-1, 0), orientation N, grid 10x10
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the input
+    with pytest.raises(ValueError):
+        processor.execute(Position(-1, 0), "N", 10, 10, set(), "F")
+
+    # THEN a validation error is raised; no domain object is constructed
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
+
+
+def test_command_be_005_1_s4_given_direct_call_when_f_then_returns_result_no_io():
+    """COMMAND-BE-005.1-S4: CP isolated from CLI; domain logic independent of I/O."""
+    # GIVEN CP called directly, grid 10x10, rover at (0,0) facing N, command F
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor orchestrates execution
+    result = processor.execute(Position(0, 0), "N", 10, 10, set(), "F")
+
+    # THEN the returned result contains position (0,1), orientation N, no obstacle
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
