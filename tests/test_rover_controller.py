@@ -120,3 +120,20 @@ def test_rover_be_003_1_s4_given_direct_construction_when_ff_f_then_result_obsta
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle == Position(0, 2)
+
+
+def test_rover_be_001_1_s1_given_rover_facing_north_when_f_then_y_increments():
+    """ROVER-BE-001.1-S1: F increments y-coordinate facing North."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command F is passed to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (0, 1), orientation is North,
+    # and the result indicates no obstacle
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
