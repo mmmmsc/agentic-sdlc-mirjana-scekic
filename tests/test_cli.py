@@ -1996,3 +1996,43 @@ def test_command_fe_004_1_s2_given_invalid_grid_dim_when_submitted_then_error_on
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_004_s1_given_all_valid_params_when_submitted_then_executes(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S1: All valid parameters initialise system and execute."""
+    # GIVEN grid 10x10, position (3,4), orientation E,
+    # obstacles at (1,1),(5,5),(9,0), command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "3",
+        "4",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "1",
+        "1",
+        "5",
+        "5",
+        "9",
+        "0",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN all validation passes, final position is (4,4), direction E, no obstacle
+    assert exit_code == 0
+    assert "Position: (4, 4)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
