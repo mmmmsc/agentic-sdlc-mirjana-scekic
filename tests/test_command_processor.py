@@ -623,3 +623,32 @@ def test_command_be_004_1_s3_given_float_grid_dim_when_validated_then_rejected(
     assert "5.5" in str(exc_info.value)
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_004_1_s4_given_zero_grid_width_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S4: Grid width 0 or negative is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid width 0 (or -1), height 5, position (0,0), orientation N
+    grid_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the grid dimensions
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), "N", 0, 5, set(), "F")
+
+    # THEN a validation error is reported and Mars Grid is not constructed
+    assert "grid width" in str(exc_info.value).lower() or "0" in str(exc_info.value)
+    assert len(grid_calls) == 0
+
+    # Also check -1
+    with pytest.raises(ValueError):
+        processor.execute(Position(0, 0), "N", -1, 5, set(), "F")
