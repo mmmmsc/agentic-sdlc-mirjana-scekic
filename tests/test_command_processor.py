@@ -754,3 +754,16 @@ def test_command_be_004_1_s8_given_start_pos_outside_grid_when_validated_then_re
     # Also check (0, 5)
     with pytest.raises(ValueError):
         processor.execute(Position(0, 5), "N", 5, 5, set(), "F")
+
+
+def test_command_be_004_1_s9_given_orientation_s_when_validated_then_accepted():
+    """COMMAND-BE-004.1-S9: Valid orientations N, E, S, W are accepted."""
+    # GIVEN grid 10x10, position (0,0), orientation S, no obstacles
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor validates the orientation S
+    result = processor.execute(Position(0, 0), "S", 10, 10, set(), "F")
+
+    # THEN validation succeeds and orientation South is accepted
+    assert result.direction == Direction.S
+    assert result.obstacle is None
