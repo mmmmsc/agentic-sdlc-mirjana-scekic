@@ -2215,3 +2215,33 @@ def test_command_story_004_s7_given_origin_in_5x5_grid_when_submitted_then_accep
     assert exit_code == 0
     assert "Position: (0, 1)" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_004_s8_given_negative_start_coord_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S8: Negative starting coordinate is rejected with error."""
+    # GIVEN grid 10x10, starting position (-1, 5), orientation N
+    argv = [
+        "mars_rover",
+        "--position",
+        "-1",
+        "5",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
