@@ -1870,3 +1870,33 @@ def test_command_story_003_s1_given_fblr_string_when_submitted_then_accepted(
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: N\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_command_story_003_s2_given_fxf_string_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-003-S2: Command string with unrecognised character is rejected."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command string FXF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FXF",
+    ]
+
+    # WHEN the operator submits the command string FXF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN command string is rejected; error on stderr, nothing on stdout
+    assert exit_code == 1
+    assert "X" in captured.err
+    assert captured.out == ""
