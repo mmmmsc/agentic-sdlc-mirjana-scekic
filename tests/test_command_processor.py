@@ -276,3 +276,37 @@ def test_command_be_002_2_s1_given_valid_grid_and_obstacles_when_validating_then
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_command_be_002_2_s2_given_zero_grid_dimension_when_validating_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-002.2-S2: Zero grid dimension is rejected."""
+    # GIVEN grid dimensions 0 x 10, starting position (0, 0), orientation N, command F
+    import mars_rover.command_processor as cp
+
+    constructions = []
+
+    class FakeGrid:
+        def __init__(self, *args, **kwargs):
+            constructions.append(args)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the grid parameters
+    # THEN a validation error is reported for the non-positive grid dimension
+    # and the Mars Grid is not constructed
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(
+            Position(0, 0),
+            Direction.N,
+            0,
+            10,
+            set(),
+            "F",
+        )
+
+    assert "0" in str(exc_info.value)
+    assert constructions == [], "Mars Grid must not be constructed"
