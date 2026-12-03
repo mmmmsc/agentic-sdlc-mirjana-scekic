@@ -1669,3 +1669,40 @@ def test_grid_infra_002_1_s1_given_obstacle_first_run_when_second_run_no_obstacl
     assert exit_code_second == 0
     assert captured_second.out == "Position: (0, 3)\nDirection: N\nObstacle: None\n"
     assert captured_second.err == ""
+
+
+def test_grid_fe_002_1_s1_given_obstacle_result_when_cli_displays_then_halt_to_stdout(
+    monkeypatch, capsys
+):
+    """GRID-FE-002.1-S1: Display halt result with obstacle position."""
+    # GIVEN the Command Processor returns position (0, 1), orientation North,
+    # and obstacle position (0, 2) — produced by a 10 x 10 grid with an
+    # obstacle at (0, 2), rover at (0, 0) facing North, command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "0",
+        "2",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the CLI receives the obstacle result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes the last valid position (0, 1) to stdout,
+    # the orientation North to stdout, and the obstacle position (0, 2) to stdout;
+    # the obstacle outcome is not reported as a validation error or runtime error
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
+    assert captured.err == ""
