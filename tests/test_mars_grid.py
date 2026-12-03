@@ -68,3 +68,15 @@ def test_rover_be_003_2_s4_given_south_move_off_edge_when_wrapped_then_blocked()
     assert result.position == Position(0, 0)
     assert result.direction == Direction.S
     assert result.obstacle == Position(0, 4)
+
+
+def test_grid_be_001_1_s1_given_5x5_grid_when_wrap_y_minus_1_then_returns_0_4():
+    """GRID-BE-001.1-S1: y below zero wraps to maximum y."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (0, -1)
+    result = grid.wrap(Position(0, -1))
+
+    # THEN the returned position is (0, 4)
+    assert result == Position(0, 4)
