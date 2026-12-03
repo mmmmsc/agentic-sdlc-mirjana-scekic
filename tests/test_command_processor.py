@@ -310,3 +310,44 @@ def test_command_be_002_2_s2_given_zero_grid_dimension_when_validating_then_reje
 
     assert "0" in str(exc_info.value)
     assert constructions == [], "Mars Grid must not be constructed"
+
+
+def test_command_be_002_2_s3_given_obstacle_outside_grid_when_validating_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-002.2-S3: Obstacle position outside grid bounds is rejected."""
+    # GIVEN grid dimensions 5 x 5, obstacle declared at (5, 0) which is outside
+    # the grid, starting position (0, 0), orientation N, command F
+    import mars_rover.command_processor as cp
+
+    constructions = []
+
+    class FakeGrid:
+        def __init__(self, *args, **kwargs):
+            constructions.append(args)
+
+        def wrap(self, pos):
+            return pos
+
+        def is_blocked(self, pos):
+            return False
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the grid parameters
+    # THEN a validation error is reported for the out-of-bounds obstacle
+    # and the Mars Grid is not constructed
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(
+            Position(0, 0),
+            Direction.N,
+            5,
+            5,
+            {Position(5, 0)},
+            "F",
+        )
+
+    assert "5" in str(exc_info.value)
+    assert constructions == [], "Mars Grid must not be constructed"

@@ -28,13 +28,24 @@ class CommandProcessor:
         return commands
 
     def validate_starting_state(
-        self, position: Position, direction, grid_width: int, obstacles: set
+        self,
+        position: Position,
+        direction,
+        grid_width: int,
+        grid_height: int,
+        obstacles: set,
     ) -> None:
-        """Validate the starting position and orientation.
+        """Validate obstacles, start position and orientation.
 
-        Serves: COMMAND-BE-002.1-S2, COMMAND-BE-002.1-S3, COMMAND-BE-002.1-S4,
-        COMMAND-BE-002.1-S5.
+        Serves: COMMAND-BE-002.1-S2 to S5, COMMAND-BE-002.2-S3.
         """
+        # Validate obstacle positions are inside the grid
+        for obs in obstacles:
+            if obs.x < 0 or obs.y < 0 or obs.x >= grid_width or obs.y >= grid_height:
+                raise ValueError(
+                    f"Invalid obstacle position: ({obs.x}, {obs.y})"
+                    " (must be inside the grid)"
+                )
         # Validate orientation (accepts Direction and text like "N")
         try:
             Direction(direction)
@@ -67,10 +78,12 @@ class CommandProcessor:
     ) -> ExecutionResult:
         """Initialize components and execute the command sequence.
 
-        Serves: COMMAND-BE-001.2-S1, COMMAND-BE-002.1-S2.
+        Serves: COMMAND-BE-001.2-S1, COMMAND-BE-002.1-S2, COMMAND-BE-002.2-S3.
         """
         # Validate the starting state before constructing any domain object
-        self.validate_starting_state(position, direction, grid_width, obstacles)
+        self.validate_starting_state(
+            position, direction, grid_width, grid_height, obstacles
+        )
 
         # Parse commands
         commands = self.parse_commands(command_string)
