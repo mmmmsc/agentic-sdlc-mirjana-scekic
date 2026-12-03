@@ -248,3 +248,31 @@ def test_command_be_002_1_s5_given_start_on_obstacle_when_validating_then_reject
 
     assert "(2, 3)" in str(exc_info.value)
     assert constructions == [], "Rover Controller must not be constructed"
+
+
+def test_command_be_002_2_s1_given_valid_grid_and_obstacles_when_validating_then_accepted():  # noqa: E501
+    """COMMAND-BE-002.2-S1: Valid grid dimensions and obstacle positions pass."""
+    # GIVEN grid dimensions 10 x 10, obstacle at (3, 4),
+    # starting position (0, 0), orientation N
+    start_position = Position(0, 0)
+    start_direction = Direction.N
+    grid_width = 10
+    grid_height = 10
+    obstacles = {Position(3, 4)}
+    command_string = "F"
+
+    # WHEN the Command Processor validates the grid parameters
+    processor = CommandProcessor()
+    result = processor.execute(
+        start_position,
+        start_direction,
+        grid_width,
+        grid_height,
+        obstacles,
+        command_string,
+    )
+
+    # THEN validation succeeds; grid dimensions and obstacle position are accepted
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
