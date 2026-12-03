@@ -792,3 +792,17 @@ def test_command_be_004_1_s10_given_invalid_orientation_when_validated_then_reje
     # THEN a validation error is reported, Rover Controller is not constructed
     assert "X" in str(exc_info.value)
     assert len(rover_calls) == 0
+
+
+def test_command_be_004_1_s11_given_obstacle_in_bounds_when_validated_then_accepted():
+    """COMMAND-BE-004.1-S11: Obstacle within grid bounds is accepted."""
+    # GIVEN grid 10x10, obstacle at (3,4), position (0,0), orientation N
+    processor = CommandProcessor()
+    obstacles = {Position(3, 4)}
+
+    # WHEN the Command Processor validates the obstacle position
+    result = processor.execute(Position(0, 0), "N", 10, 10, obstacles, "F")
+
+    # THEN validation succeeds and obstacle is accepted
+    assert result.position == Position(0, 1)
+    assert result.obstacle is None
