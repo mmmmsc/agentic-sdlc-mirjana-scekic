@@ -726,3 +726,31 @@ def test_command_be_004_1_s7_given_negative_start_coord_when_validated_then_reje
     # Also check (5, -1)
     with pytest.raises(ValueError):
         processor.execute(Position(5, -1), "N", 10, 10, set(), "F")
+
+
+def test_command_be_004_1_s8_given_start_pos_outside_grid_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S8: Starting position outside grid dimensions is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 5x5, starting position (5, 0) — outside the grid
+    rover_calls = []
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting position
+    with pytest.raises(ValueError):
+        processor.execute(Position(5, 0), "N", 5, 5, set(), "F")
+
+    # THEN a validation error is reported, Rover Controller is not constructed
+    assert len(rover_calls) == 0
+
+    # Also check (0, 5)
+    with pytest.raises(ValueError):
+        processor.execute(Position(0, 5), "N", 5, 5, set(), "F")

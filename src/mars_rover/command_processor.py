@@ -79,6 +79,11 @@ class CommandProcessor:
                 f"Invalid starting position: ({position.x}, {position.y})"
                 " (position must be inside the grid)"
             )
+        if position.y >= grid_height:
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (position must be inside the grid)"
+            )
 
     def execute(
         self,
