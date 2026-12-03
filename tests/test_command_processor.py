@@ -528,3 +528,36 @@ def test_command_be_003_1_s3_given_ffzff_string_when_validated_then_rejects_z(
     assert "Z" in str(exc_info.value)
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_003_1_s4_given_fxf_string_when_called_directly_then_error_no_io(
+    monkeypatch,
+):
+    """COMMAND-BE-003.1-S4: Command Processor tested in isolation from CLI."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN the Command Processor is called directly with FXF (no CLI)
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the input
+    with pytest.raises(ValueError):
+        processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FXF")
+
+    # THEN the Command Processor returns a validation error,
+    # the Rover Controller and Mars Grid are never constructed
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
