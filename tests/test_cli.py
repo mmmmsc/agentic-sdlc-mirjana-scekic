@@ -621,6 +621,60 @@ def test_rover_story_003_s2_given_obstacle_at_first_step_when_fff_then_no_move(
     assert captured.err == ""
 
 
+def test_command_infra_002_1_s1_given_prior_run_when_second_run_starts_then_only_supplied_state(  # noqa: E501
+    monkeypatch, capsys
+):
+    """COMMAND-INFRA-002.1-S1: Initial state is not retained after the process exits."""
+    # GIVEN a first execution with position (2, 3), orientation E, grid
+    # 10 x 10, obstacle at (3, 4), and command string F
+    first_argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "3",
+        "4",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", first_argv)
+    first_code = main()
+    first_out = capsys.readouterr().out
+    assert first_code == 0
+    assert first_out == "Position: (3, 3)\nDirection: E\nObstacle: None\n"
+
+    # WHEN a second execution starts with position (0, 0), orientation N,
+    # grid 5 x 5, no obstacles, and command string F
+    second_argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", second_argv)
+    second_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the second execution uses only the state supplied to it:
+    # final position (0, 1), orientation N, no obstacle carried over
+    assert second_code == 0
+    assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
+
+
 def test_rover_story_003_s3_given_blocked_f_when_executed_then_value_not_exception(
     monkeypatch, capsys
 ):
@@ -656,3 +710,199 @@ def test_rover_story_003_s3_given_blocked_f_when_executed_then_value_not_excepti
     assert captured.out == ("Position: (0, 0)\nDirection: N\nObstacle: (0, 1)\n")
     assert captured.err == ""
     assert "Traceback" not in captured.err
+
+
+def test_command_fe_002_1_s1_given_initial_state_when_cli_runs_then_forwards_to_processor(  # noqa: E501
+    monkeypatch, capsys
+):
+    """COMMAND-FE-002.1-S1: CLI forwards initial state to processor unchanged."""
+    # GIVEN position (2, 3), orientation E, grid 10 x 10, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits the input through the CLI
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI forwards all values to the Command Processor (result proves
+    # the correct starting state reached the processor) and performs no domain logic
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert "Position: (3, 3)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
+
+
+def test_command_fe_002_1_s2_given_invalid_start_when_cli_runs_then_error_on_stderr(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-002.1-S2: CLI writes validation error to stderr for invalid initial state."""  # noqa: E501
+    # GIVEN the Command Processor returns a validation error because
+    # starting position (5, 0) is outside a 5 x 5 grid
+    argv = [
+        "mars_rover",
+        "--position",
+        "5",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the CLI receives the validation error
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI writes a descriptive error message to stderr and
+    # no successful result is written to stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert "5" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_002_s1_given_valid_initial_state_when_submitted_then_executes(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S1: Valid initial state initialises rover and grid."""
+    # GIVEN starting position (2, 3), orientation E, grid 10 x 10,
+    # no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "E",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the Mars Grid is initialised with 10 x 10, the Rover Controller
+    # is initialised with (2, 3) East, and execution proceeds
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert "Position: (3, 3)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
+
+
+def test_command_story_002_s2_given_position_outside_grid_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S2: Starting position outside grid dimensions is rejected."""
+    # GIVEN grid 5 x 5, no obstacles, starting position (5, 0) outside grid,
+    # orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "5",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN a descriptive validation error is reported and no result is on stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_002_s3_given_start_on_obstacle_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S3: Starting position on an obstacle is rejected."""
+    # GIVEN grid 10 x 10, obstacle at (2, 3), starting position (2, 3),
+    # orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "2",
+        "3",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "2",
+        "3",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN a descriptive validation error is reported and no result is on stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
+
+
+def test_command_story_002_s4_given_invalid_orientation_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-002-S4: Invalid orientation is rejected."""
+    # GIVEN grid 10 x 10, no obstacles, starting position (0, 0),
+    # orientation X (unrecognised), command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "X",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN a descriptive validation error is reported and no result is on stdout
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
