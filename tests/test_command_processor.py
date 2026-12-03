@@ -462,3 +462,36 @@ def test_command_be_003_1_s1_given_fblr_string_when_validated_then_accepted():
     assert result.position == Position(0, 0)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_command_be_003_1_s2_given_fxf_string_when_validated_then_rejects_x(
+    monkeypatch,
+):
+    """COMMAND-BE-003.1-S2: Unrecognised character rejects the entire string."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN all starting parameters are valid and command string is FXF
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the command string FXF
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FXF")
+
+    # THEN a validation error identifies X, the Grid and Rover are not constructed
+    assert "X" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
