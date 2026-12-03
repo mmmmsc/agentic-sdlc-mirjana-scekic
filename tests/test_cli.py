@@ -1391,3 +1391,36 @@ def test_grid_infra_001_1_s1_given_first_exec_5x5_when_second_exec_10x10_then_di
     assert exit_code_second == 0
     assert captured_second.out == "Position: (0, 9)\nDirection: S\nObstacle: None\n"
     assert captured_second.err == ""
+
+
+def test_grid_fe_001_1_s1_given_wrapped_result_when_cli_displays_then_to_stdout(
+    monkeypatch, capsys
+):
+    """GRID-FE-001.1-S1: Display wrapped position on stdout."""
+    # GIVEN the Command Processor returns position (0, 4), orientation South,
+    # and no obstacle — produced when the rover at (0, 0) facing South on a
+    # 5 x 5 grid executes F and wraps from raw target (0, -1) to (0, 4)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "S",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "F",
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+
+    # WHEN the CLI receives the execution result
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes the final position (0, 4) to stdout,
+    # the final orientation South to stdout, and no obstacle
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 4)\nDirection: S\nObstacle: None\n"
+    assert captured.err == ""
