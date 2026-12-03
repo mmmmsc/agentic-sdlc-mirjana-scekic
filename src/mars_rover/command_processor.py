@@ -28,17 +28,23 @@ class CommandProcessor:
         return commands
 
     def validate_starting_state(
-        self, position: Position, direction, grid_width: int
+        self, position: Position, direction, grid_width: int, obstacles: set
     ) -> None:
         """Validate the starting position and orientation.
 
-        Serves: COMMAND-BE-002.1-S2, COMMAND-BE-002.1-S3, COMMAND-BE-002.1-S4.
+        Serves: COMMAND-BE-002.1-S2, COMMAND-BE-002.1-S3, COMMAND-BE-002.1-S4,
+        COMMAND-BE-002.1-S5.
         """
         # Validate orientation (accepts Direction and text like "N")
         try:
             Direction(direction)
         except ValueError:
             raise ValueError(f"Invalid direction: '{direction}'") from None
+        if position in obstacles:
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (starting cell is occupied by an obstacle)"
+            )
         if position.x < 0 or position.y < 0:
             raise ValueError(
                 f"Invalid starting position: ({position.x}, {position.y})"
@@ -64,7 +70,7 @@ class CommandProcessor:
         Serves: COMMAND-BE-001.2-S1, COMMAND-BE-002.1-S2.
         """
         # Validate the starting state before constructing any domain object
-        self.validate_starting_state(position, direction, grid_width)
+        self.validate_starting_state(position, direction, grid_width, obstacles)
 
         # Parse commands
         commands = self.parse_commands(command_string)

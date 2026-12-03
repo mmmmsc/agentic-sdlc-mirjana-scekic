@@ -209,3 +209,42 @@ def test_command_be_002_1_s4_given_unrecognised_orientation_when_validating_then
 
     assert "X" in str(exc_info.value)
     assert constructions == [], "Rover Controller must not be constructed"
+
+
+def test_command_be_002_1_s5_given_start_on_obstacle_when_validating_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-002.1-S5: Starting position on an obstacle is rejected."""
+    # GIVEN grid dimensions 10 x 10, an obstacle at position (2, 3),
+    # starting position (2, 3) and starting orientation N
+    import mars_rover.command_processor as cp
+
+    constructions = []
+
+    class FakeComponent:
+        def __init__(self, *args, **kwargs):
+            constructions.append(args)
+
+        def execute(self, commands):
+            raise AssertionError("commands must not execute on invalid state")
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeComponent)
+    monkeypatch.setattr(cp, "RoverController", FakeComponent)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting state
+    # THEN a validation error is reported because the starting cell
+    # is occupied and the Rover Controller is not constructed
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(
+            Position(2, 3),
+            Direction.N,
+            10,
+            10,
+            {Position(2, 3)},
+            "F",
+        )
+
+    assert "(2, 3)" in str(exc_info.value)
+    assert constructions == [], "Rover Controller must not be constructed"
