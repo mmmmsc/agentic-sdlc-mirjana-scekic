@@ -1579,3 +1579,34 @@ def test_grid_story_001_s5_given_rover_south_at_0_4_when_b_then_wraps_to_0_0(
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: S\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_grid_story_001_s6_given_rover_west_at_4_0_when_b_then_wraps_to_0_0(
+    monkeypatch, capsys
+):
+    """GRID-STORY-001-S6: Move backward beyond east boundary wraps to west edge."""
+    # GIVEN the grid is 5 x 5 with no obstacles,
+    # the rover starts at position (4, 0) facing West
+    argv = [
+        "mars_rover",
+        "--position",
+        "4",
+        "0",
+        "--direction",
+        "W",
+        "--grid",
+        "5",
+        "5",
+        "--commands",
+        "B",
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+
+    # WHEN the operator submits command B
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the rover's final position is (0, 0), orientation West, no obstacle
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: W\nObstacle: None\n"
+    assert captured.err == ""
