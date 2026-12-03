@@ -2125,3 +2125,33 @@ def test_command_story_004_s4_given_negative_grid_dim_when_submitted_then_error(
     # THEN a validation error is reported, nothing on stdout
     assert exit_code == 1
     assert captured.out == ""
+
+
+def test_command_story_004_s5_given_float_grid_dim_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S5: Non-integer grid dimension 5.5 is rejected by argparse."""
+    # GIVEN grid 5.5x10 (non-integer width supplied via CLI)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "5.5",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+    captured = capsys.readouterr()
+
+    # THEN argparse rejects the non-integer value with a non-zero exit code
+    assert exc_info.value.code != 0
+    assert "invalid int value" in captured.err or "5.5" in captured.err
