@@ -291,3 +291,20 @@ def test_rover_be_001_1_s10_given_direct_construction_when_f_north_then_moves():
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_rover_be_002_1_s2_given_rover_facing_east_when_r_then_faces_south():
+    """ROVER-BE-002.1-S2: R rotates East to South."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation East, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.E, grid)
+
+    # WHEN the command R is passed to the Rover Controller
+    result = rover.execute([Command.R])
+
+    # THEN the returned orientation is South, position is (0, 0),
+    # and the result indicates no obstacle
+    assert result.direction == Direction.S
+    assert result.position == Position(0, 0)
+    assert result.obstacle is None
