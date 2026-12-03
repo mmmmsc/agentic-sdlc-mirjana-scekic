@@ -951,3 +951,34 @@ def test_command_be_005_1_s2_given_obstacle_when_fff_then_returns_halt_with_obst
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle == Position(0, 2)
+
+
+def test_command_be_005_1_s3_given_invalid_position_when_executed_then_raises_no_result(
+    monkeypatch,
+):
+    """COMMAND-BE-005.1-S3: CP raises validation error; no domain result generated."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN starting position (-1, 0), orientation N, grid 10x10
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the input
+    with pytest.raises(ValueError):
+        processor.execute(Position(-1, 0), "N", 10, 10, set(), "F")
+
+    # THEN a validation error is raised; no domain object is constructed
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
