@@ -342,3 +342,20 @@ def test_rover_be_002_1_s4_given_rover_facing_west_when_r_then_faces_north():
     assert result.direction == Direction.N
     assert result.position == Position(0, 0)
     assert result.obstacle is None
+
+
+def test_rover_be_002_1_s5_given_rover_facing_north_when_l_then_faces_west():
+    """ROVER-BE-002.1-S5: L rotates North to West."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation North, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command L is passed to the Rover Controller
+    result = rover.execute([Command.L])
+
+    # THEN the returned orientation is West, position is (0, 0),
+    # and the result indicates no obstacle
+    assert result.direction == Direction.W
+    assert result.position == Position(0, 0)
+    assert result.obstacle is None
