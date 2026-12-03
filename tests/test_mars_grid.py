@@ -187,3 +187,18 @@ def test_grid_be_002_1_s3_given_two_obstacles_when_queried_twice_then_set_unchan
 
     # AND the obstacle set still contains exactly (0, 2) and (3, 4)
     assert grid.obstacles == frozenset({Position(0, 2), Position(3, 4)})
+
+
+def test_grid_be_002_1_s4_given_direct_construction_when_queried_then_no_io():
+    """GRID-BE-002.1-S4: Mars Grid tested in isolation from Rover Controller and CLI."""
+    # GIVEN a Mars Grid instance is constructed directly with dimensions 10 x 10
+    # and an obstacle at (0, 2); no Rover Controller, Command Processor,
+    # or CLI is involved
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2)})
+
+    # WHEN the obstacle-check query is called directly with position (0, 2)
+    result = grid.is_blocked(Position(0, 2))
+
+    # THEN the Mars Grid reports the cell is blocked;
+    # no subprocess interaction or I/O setup is required
+    assert result is True
