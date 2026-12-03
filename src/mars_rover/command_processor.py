@@ -39,6 +39,12 @@ class CommandProcessor:
 
         Serves: COMMAND-BE-002.1-S2 to S5, COMMAND-BE-002.2-S3.
         """
+        # Validate grid width is not a float
+        if isinstance(grid_width, float):
+            raise ValueError(
+                f"Invalid grid width: {grid_width} (must be a positive integer)"
+            )
+
         # Validate obstacle positions are inside the grid
         for obs in obstacles:
             if obs.x < 0 or obs.y < 0 or obs.x >= grid_width or obs.y >= grid_height:

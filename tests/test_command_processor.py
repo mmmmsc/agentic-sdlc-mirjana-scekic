@@ -591,3 +591,35 @@ def test_command_be_004_1_s2_given_1x1_grid_when_validated_then_accepted():
     assert result.position == Position(0, 0)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_command_be_004_1_s3_given_float_grid_dim_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S3: Non-integer grid dimension 5.5 is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 5.5x10 (non-integer width), position (0,0), orientation N
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the grid dimensions
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), "N", 5.5, 10, set(), "F")
+
+    # THEN a validation error is reported, Grid and Rover are not constructed
+    assert "5.5" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
