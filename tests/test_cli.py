@@ -2305,3 +2305,34 @@ def test_command_story_004_s10_given_orientation_s_when_submitted_then_accepted(
     assert exit_code == 0
     assert "Direction: S" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_004_s11_given_invalid_orientation_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S11: Invalid orientation U is rejected with error."""
+    # GIVEN grid 10x10, position (0,0), orientation U (not valid)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "U",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert "U" in captured.err
+    assert captured.out == ""
