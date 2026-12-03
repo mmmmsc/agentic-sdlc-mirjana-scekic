@@ -1930,3 +1930,38 @@ def test_command_story_003_s3_given_ffzff_string_when_submitted_then_rejected(
     assert exit_code == 1
     assert "Z" in captured.err
     assert captured.out == ""
+
+
+def test_command_fe_004_1_s1_given_all_params_when_submitted_then_forwarded(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-004.1-S1: CLI forwards all parameters to Command Processor."""
+    # GIVEN grid 10x10, obstacle at (3,4), position (0,0), orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "3",
+        "4",
+    ]
+
+    # WHEN the operator submits the input through the CLI
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI forwards all parameters and returns the execution result
+    assert exit_code == 0
+    assert "Position: (0, 1)" in captured.out
+    assert "Direction: N" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
