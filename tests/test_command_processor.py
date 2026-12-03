@@ -767,3 +767,28 @@ def test_command_be_004_1_s9_given_orientation_s_when_validated_then_accepted():
     # THEN validation succeeds and orientation South is accepted
     assert result.direction == Direction.S
     assert result.obstacle is None
+
+
+def test_command_be_004_1_s10_given_invalid_orientation_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S10: Invalid orientation X is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 10x10, position (0,0), orientation X (not N/E/S/W)
+    rover_calls = []
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the orientation
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), "X", 10, 10, set(), "F")
+
+    # THEN a validation error is reported, Rover Controller is not constructed
+    assert "X" in str(exc_info.value)
+    assert len(rover_calls) == 0
