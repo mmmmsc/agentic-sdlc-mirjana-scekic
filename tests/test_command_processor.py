@@ -351,3 +351,51 @@ def test_command_be_002_2_s3_given_obstacle_outside_grid_when_validating_then_re
 
     assert "5" in str(exc_info.value)
     assert constructions == [], "Mars Grid must not be constructed"
+
+
+def test_command_be_002_3_s1_given_validated_params_when_executing_then_grid_constructed(  # noqa: E501
+    monkeypatch,
+):
+    """COMMAND-BE-002.3-S1: Mars Grid initialised with validated dimensions and obstacles."""  # noqa: E501
+    # GIVEN validated grid dimensions 10 x 10, obstacles at (3, 4) and (7, 2),
+    # starting position (0, 0), orientation N
+    import mars_rover.command_processor as cp
+
+    grid_calls = []
+
+    class FakeGrid:
+        def __init__(self, width, height, obstacles):
+            grid_calls.append((width, height, frozenset(obstacles)))
+
+        def wrap(self, pos):
+            return pos
+
+        def is_blocked(self, pos):
+            return False
+
+    class FakeRover:
+        def __init__(self, pos, direction, grid):
+            pass
+
+        def execute(self, commands):
+            from mars_rover.domain import ExecutionResult
+
+            return ExecutionResult(
+                position=Position(0, 1), direction=Direction.N, obstacle=None
+            )
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+    obstacles = {Position(3, 4), Position(7, 2)}
+
+    # WHEN the Command Processor initialises the Mars Grid
+    processor.execute(Position(0, 0), Direction.N, 10, 10, obstacles, "F")
+
+    # THEN the Mars Grid is constructed with width 10, height 10, and the two obstacles
+    assert len(grid_calls) == 1
+    width, height, obs_set = grid_calls[0]
+    assert width == 10
+    assert height == 10
+    assert obs_set == frozenset({Position(3, 4), Position(7, 2)})
