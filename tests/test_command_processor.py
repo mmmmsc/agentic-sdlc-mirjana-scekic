@@ -698,3 +698,31 @@ def test_command_be_004_1_s6_given_float_start_x_when_validated_then_rejected(
     assert "2.5" in str(exc_info.value)
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_004_1_s7_given_negative_start_coord_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S7: Negative starting coordinate is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 10x10, starting position (-1, 5), orientation N
+    rover_calls = []
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting position
+    with pytest.raises(ValueError):
+        processor.execute(Position(-1, 5), "N", 10, 10, set(), "F")
+
+    # THEN a validation error is reported, Rover Controller is not constructed
+    assert len(rover_calls) == 0
+
+    # Also check (5, -1)
+    with pytest.raises(ValueError):
+        processor.execute(Position(5, -1), "N", 10, 10, set(), "F")
