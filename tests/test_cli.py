@@ -2638,3 +2638,33 @@ def test_command_story_005_s2_given_obstacle_when_fff_then_halt_reported_to_stdo
     assert "Direction: N" in captured.out
     assert "Obstacle: (0, 2)" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_005_s3_given_invalid_position_when_submitted_then_stderr_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-005-S3: Validation error to stderr; no result to stdout."""
+    # GIVEN grid 10x10, starting position (-1,0), orientation N, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "-1",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a descriptive validation error is written to stderr; no result to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
