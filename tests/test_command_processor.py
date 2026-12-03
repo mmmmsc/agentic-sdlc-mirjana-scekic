@@ -561,3 +561,19 @@ def test_command_be_003_1_s4_given_fxf_string_when_called_directly_then_error_no
     # the Rover Controller and Mars Grid are never constructed
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_004_1_s1_given_valid_all_params_when_validated_then_accepted():
+    """COMMAND-BE-004.1-S1: Grid, obstacles, and starting position all valid."""
+    # GIVEN valid: grid 15x20, position (5,10), orientation E,
+    # obstacles at (7,8) and (12,15) — both within bounds, not on start
+    processor = CommandProcessor()
+    obstacles = {Position(7, 8), Position(12, 15)}
+
+    # WHEN the Command Processor validates all initial parameters
+    result = processor.execute(Position(5, 10), "E", 15, 20, obstacles, "F")
+
+    # THEN validation succeeds and the result carries the expected state
+    assert result.position == Position(6, 10)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
