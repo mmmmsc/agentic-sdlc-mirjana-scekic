@@ -273,3 +273,21 @@ def test_rover_be_001_1_s9_given_rover_facing_west_when_b_then_x_increments():
     assert result.position == Position(4, 3)
     assert result.direction == Direction.W
     assert result.obstacle is None
+
+
+def test_rover_be_001_1_s10_given_direct_construction_when_f_north_then_moves():
+    """ROVER-BE-001.1-S10: Rover Controller tested in isolation."""
+    # GIVEN a 10 x 10 Mars Grid instance is constructed directly with no obstacles
+    # and the Rover Controller is constructed directly with position (0, 0)
+    # and orientation North, with no CLI or Command Processor involved
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.N, grid)
+
+    # WHEN the command F is passed directly to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (0, 1), orientation is North,
+    # and no subprocess interaction or I/O setup is required
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
