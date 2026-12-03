@@ -168,3 +168,22 @@ def test_grid_be_002_1_s2_given_obstacle_at_0_2_when_queried_0_1_then_unblocked(
 
     # THEN the Mars Grid reports the cell is unblocked
     assert result is False
+
+
+def test_grid_be_002_1_s3_given_two_obstacles_when_queried_twice_then_set_unchanged():
+    """GRID-BE-002.1-S3: Obstacle query does not modify the obstacle set."""
+    # GIVEN a Mars Grid constructed with dimensions 10 x 10
+    # and obstacles at (0, 2) and (3, 4)
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2), Position(3, 4)})
+
+    # WHEN the obstacle-check query is called with position (0, 2),
+    # then called again with position (0, 2)
+    first = grid.is_blocked(Position(0, 2))
+    second = grid.is_blocked(Position(0, 2))
+
+    # THEN both queries return blocked
+    assert first is True
+    assert second is True
+
+    # AND the obstacle set still contains exactly (0, 2) and (3, 4)
+    assert grid.obstacles == frozenset({Position(0, 2), Position(3, 4)})
