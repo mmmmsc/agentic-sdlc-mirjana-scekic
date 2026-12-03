@@ -666,3 +666,35 @@ def test_command_be_004_1_s5_given_origin_position_when_validated_then_accepted(
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_command_be_004_1_s6_given_float_start_x_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S6: Non-integer starting coordinate 2.5 is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 10x10, starting position (2.5, 3), orientation N
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the starting position
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(2.5, 3), "N", 10, 10, set(), "F")
+
+    # THEN a validation error is reported, Grid and Rover are not constructed
+    assert "2.5" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0

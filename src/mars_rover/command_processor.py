@@ -45,6 +45,13 @@ class CommandProcessor:
                 f"Invalid grid width: {grid_width} (must be a positive integer)"
             )
 
+        # Validate starting coordinates are not floats
+        if isinstance(position.x, float):
+            raise ValueError(
+                f"Invalid starting position: ({position.x}, {position.y})"
+                " (coordinates must be integers)"
+            )
+
         # Validate obstacle positions are inside the grid
         for obs in obstacles:
             if obs.x < 0 or obs.y < 0 or obs.x >= grid_width or obs.y >= grid_height:
