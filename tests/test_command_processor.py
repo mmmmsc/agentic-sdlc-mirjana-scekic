@@ -937,3 +937,17 @@ def test_command_be_005_1_s1_given_valid_input_when_ffrff_then_returns_pos_2_2_e
     assert result.position == Position(2, 2)
     assert result.direction == Direction.E
     assert result.obstacle is None
+
+
+def test_command_be_005_1_s2_given_obstacle_when_fff_then_returns_halt_with_obstacle():
+    """COMMAND-BE-005.1-S2: CP returns position, orientation, and obstacle."""
+    # GIVEN command sequence FFF, rover at (0,0) facing N, grid 10x10, obstacle at (0,2)
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor orchestrates execution
+    result = processor.execute(Position(0, 0), "N", 10, 10, {Position(0, 2)}, "FFF")
+
+    # THEN the returned result contains position (0,1), orientation N, obstacle (0,2)
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle == Position(0, 2)
