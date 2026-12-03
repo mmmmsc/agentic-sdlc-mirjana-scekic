@@ -128,3 +128,17 @@ def test_grid_be_001_1_s5_given_5x5_grid_when_wrap_in_bounds_then_unchanged():
 
     # THEN the returned position is (2, 3)
     assert result == Position(2, 3)
+
+
+def test_grid_be_001_1_s6_given_direct_construction_when_wrap_called_then_no_io():
+    """GRID-BE-001.1-S6: Mars Grid tested in isolation from Rover Controller and CLI."""
+    # GIVEN a Mars Grid instance is constructed directly with dimensions 5 x 5
+    # and no obstacles; no Rover Controller, Command Processor, or CLI is involved
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called directly with position (0, -1)
+    result = grid.wrap(Position(0, -1))
+
+    # THEN the returned position is (0, 4);
+    # no subprocess interaction or I/O setup is required
+    assert result == Position(0, 4)
