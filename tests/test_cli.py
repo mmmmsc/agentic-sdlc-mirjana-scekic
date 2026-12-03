@@ -2036,3 +2036,33 @@ def test_command_story_004_s1_given_all_valid_params_when_submitted_then_execute
     assert "Direction: E" in captured.out
     assert "Obstacle: None" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_004_s2_given_1x1_grid_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S2: 1x1 grid (minimum valid) is accepted."""
+    # GIVEN grid 1x1, position (0,0), orientation N, no obstacles, command F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "1",
+        "1",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds and Mars Grid 1x1 is initialised (F wraps to (0,0))
+    assert exit_code == 0
+    assert "Position: (0, 0)" in captured.out
+    assert captured.err == ""
