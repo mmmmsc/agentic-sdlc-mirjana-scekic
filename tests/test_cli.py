@@ -1150,3 +1150,187 @@ def test_rover_story_001_s5_given_rover_west_at_5_0_when_f_then_moves_to_4_0(
     assert exit_code == 0
     assert captured.out == "Position: (4, 0)\nDirection: W\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_rover_infra_002_1_s1_given_first_exec_when_second_starts_then_no_orientation(
+    monkeypatch, capsys
+):
+    """ROVER-INFRA-002.1-S1: Orientation not retained after process exits."""
+    # GIVEN a first execution at (0, 0) facing North, grid 10 x 10,
+    # no obstacles, and command string L — it ends with orientation West
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "L",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution ends with orientation West
+    assert exit_code_first == 0
+    assert "Direction: W" in captured_first.out
+
+    # WHEN a second execution starts at (0, 0) facing North,
+    # grid 10 x 10, no obstacles, and command string R
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "R",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution starts from orientation North and ends East —
+    # no orientation from the first execution is present, and no persistent
+    # storage is read or written
+    assert exit_code_second == 0
+    assert captured_second.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
+    assert captured_second.err == ""
+
+
+def test_rover_fe_002_1_s1_given_rotation_result_when_cli_displays_then_to_stdout(
+    monkeypatch, capsys
+):
+    """ROVER-FE-002.1-S1: Display orientation after a successful rotation."""
+    # GIVEN the Command Processor returns position (0, 0),
+    # orientation East, and no obstacle (rover at (0, 0) facing North, command R)
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "R",
+    ]
+
+    # WHEN the CLI receives the execution result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the CLI writes the final position (0, 0) to stdout,
+    # the final orientation East to stdout, and indicates no obstacle
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
+    assert captured.err == ""
+
+
+def test_rover_story_002_s1_given_rover_north_when_r_then_faces_east(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-002-S1: Rotate right from North."""
+    # GIVEN a 10 x 10 grid with no obstacles,
+    # the rover starts at position (0, 0) facing North
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "R",
+    ]
+
+    # WHEN the operator submits the command R
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the rover's final orientation is East, position is (0, 0),
+    # and the result indicates no obstacle was encountered
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: E\nObstacle: None\n"
+    assert captured.err == ""
+
+
+def test_rover_story_002_s2_given_rover_north_when_l_then_faces_west(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-002-S2: Rotate left from North."""
+    # GIVEN a 10 x 10 grid with no obstacles,
+    # the rover starts at position (0, 0) facing North
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "L",
+    ]
+
+    # WHEN the operator submits the command L
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the rover's final orientation is West, position is (0, 0),
+    # and the result indicates no obstacle was encountered
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: W\nObstacle: None\n"
+    assert captured.err == ""
+
+
+def test_rover_story_002_s3_given_rover_north_when_rrrr_then_faces_north(
+    monkeypatch, capsys
+):
+    """ROVER-STORY-002-S3: Four right rotations return to original orientation."""
+    # GIVEN a 10 x 10 grid with no obstacles,
+    # the rover starts at position (0, 0) facing North
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "RRRR",
+    ]
+
+    # WHEN the operator submits the command sequence RRRR
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+
+    # THEN the rover's final orientation is North, position is (0, 0),
+    # and the result indicates no obstacle was encountered
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
