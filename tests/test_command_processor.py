@@ -446,3 +446,19 @@ def test_command_be_002_3_s2_given_validated_state_when_executing_then_rover_con
     assert pos == Position(2, 3)
     assert direction == Direction.E
     assert grid is sentinel_grid
+
+
+def test_command_be_003_1_s1_given_fblr_string_when_validated_then_accepted():
+    """COMMAND-BE-003.1-S1: Each of F, B, L, R is a valid command character."""
+    # GIVEN all starting parameters are valid and command string is FBLR
+
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor validates the command string
+    result = processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FBLR")
+
+    # THEN validation succeeds and the parsed sequence contains F, B, L, R
+    # (rover returns to (0,0) facing N after FBLR: F→(0,1), B→(0,0), L→W, R→N)
+    assert result.position == Position(0, 0)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
