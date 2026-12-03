@@ -2506,3 +2506,33 @@ def test_command_fe_005_1_s2_given_obstacle_result_when_cli_runs_then_obstacle_s
     assert "Direction: N" in captured.out
     assert "Obstacle: (0, 2)" in captured.out
     assert captured.err == ""
+
+
+def test_command_fe_005_2_s1_given_invalid_position_when_cli_runs_then_stderr_error(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-005.2-S1: CLI writes error to stderr; no result to stdout."""
+    # GIVEN CP returns a validation error for starting position (-1, 0)
+    argv = [
+        "mars_rover",
+        "--position",
+        "-1",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the CLI receives the validation error
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes an error message to stderr; nothing to stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
