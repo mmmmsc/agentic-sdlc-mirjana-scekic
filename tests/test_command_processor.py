@@ -806,3 +806,28 @@ def test_command_be_004_1_s11_given_obstacle_in_bounds_when_validated_then_accep
     # THEN validation succeeds and obstacle is accepted
     assert result.position == Position(0, 1)
     assert result.obstacle is None
+
+
+def test_command_be_004_1_s12_given_obstacle_neg_coord_when_validated_then_rejected(
+    monkeypatch,
+):
+    """COMMAND-BE-004.1-S12: Obstacle with negative coordinate is rejected."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN grid 10x10, obstacle at (-1, 5), position (0,0), orientation N
+    grid_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the obstacle position
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), "N", 10, 10, {Position(-1, 5)}, "F")
+
+    # THEN a validation error is reported, Mars Grid is not constructed
+    assert "-1" in str(exc_info.value)
+    assert len(grid_calls) == 0
