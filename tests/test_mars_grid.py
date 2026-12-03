@@ -155,3 +155,16 @@ def test_grid_be_002_1_s1_given_obstacle_at_0_2_when_queried_then_blocked():
 
     # THEN the Mars Grid reports the cell is blocked
     assert result is True
+
+
+def test_grid_be_002_1_s2_given_obstacle_at_0_2_when_queried_0_1_then_unblocked():
+    """GRID-BE-002.1-S2: Obstacle query returns unblocked for a free position."""
+    # GIVEN a Mars Grid constructed with dimensions 10 x 10
+    # and an obstacle at position (0, 2)
+    grid = MarsGrid(width=10, height=10, obstacles={Position(0, 2)})
+
+    # WHEN the obstacle-check query is called with position (0, 1)
+    result = grid.is_blocked(Position(0, 1))
+
+    # THEN the Mars Grid reports the cell is unblocked
+    assert result is False
