@@ -2406,3 +2406,36 @@ def test_command_story_004_s13_given_multi_obstacles_in_bounds_when_submitted_th
     assert exit_code == 0
     assert "Position: (0, 1)" in captured.out
     assert captured.err == ""
+
+
+def test_command_story_004_s14_given_start_on_obstacle_when_submitted_then_error(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-004-S14: Starting position on an obstacle is rejected."""
+    # GIVEN grid 10x10, obstacle at (3,4), starting position (3,4)
+    argv = [
+        "mars_rover",
+        "--position",
+        "3",
+        "4",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "F",
+        "--obstacles",
+        "3",
+        "4",
+    ]
+
+    # WHEN the operator submits these parameters
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN a validation error is reported, nothing on stdout
+    assert exit_code == 1
+    assert "Error:" in captured.err
+    assert captured.out == ""
