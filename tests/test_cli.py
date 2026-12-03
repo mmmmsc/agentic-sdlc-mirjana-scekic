@@ -2699,3 +2699,38 @@ def test_command_story_005_s4_given_invalid_command_when_fxf_then_stderr_error(
     assert "Error:" in captured.err
     assert "X" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_005_s5_given_runtime_error_when_propagates_then_traceback(
+    monkeypatch,
+):
+    """COMMAND-STORY-005-S5: Unexpected runtime error propagates as Python exception."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN valid input but an unhandled exception raised during execution
+    def boom(*a, **kw):
+        raise RuntimeError("programming defect")
+
+    monkeypatch.setattr(cp.CommandProcessor, "execute", boom)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "mars_rover",
+            "--position",
+            "0",
+            "0",
+            "--direction",
+            "N",
+            "--grid",
+            "10",
+            "10",
+            "--commands",
+            "F",
+        ],
+    )
+
+    # WHEN the exception propagates to the top level
+    # THEN the exception propagates; Python writes the traceback to stderr
+    with pytest.raises(RuntimeError, match="programming defect"):
+        main()
