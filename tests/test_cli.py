@@ -1840,3 +1840,33 @@ def test_command_fe_003_1_s1_given_fxf_command_when_cli_receives_error_then_stde
     assert exit_code == 1
     assert "X" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_003_s1_given_fblr_string_when_submitted_then_accepted(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-003-S1: Valid command string accepted and parsed (E2E)."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command string FBLR
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FBLR",
+    ]
+
+    # WHEN the operator submits the command string FBLR
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN validation succeeds, execution proceeds, final pos (0,0) facing N, no obs
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
