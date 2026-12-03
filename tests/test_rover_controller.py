@@ -154,3 +154,20 @@ def test_rover_be_001_1_s2_given_rover_facing_north_when_b_then_y_decrements():
     assert result.position == Position(0, 1)
     assert result.direction == Direction.N
     assert result.obstacle is None
+
+
+def test_rover_be_001_1_s3_given_rover_facing_east_when_f_then_x_increments():
+    """ROVER-BE-001.1-S3: F increments x-coordinate facing East."""
+    # GIVEN the Rover Controller is constructed with position (0, 0),
+    # orientation East, and a 10 x 10 Mars Grid with no obstacles
+    grid = MarsGrid(width=10, height=10, obstacles=set())
+    rover = RoverController(Position(0, 0), Direction.E, grid)
+
+    # WHEN the command F is passed to the Rover Controller
+    result = rover.execute([Command.F])
+
+    # THEN the returned position is (1, 0), orientation is East,
+    # and the result indicates no obstacle
+    assert result.position == Position(1, 0)
+    assert result.direction == Direction.E
+    assert result.obstacle is None
