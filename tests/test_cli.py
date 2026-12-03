@@ -1900,3 +1900,33 @@ def test_command_story_003_s2_given_fxf_string_when_submitted_then_rejected(
     assert exit_code == 1
     assert "X" in captured.err
     assert captured.out == ""
+
+
+def test_command_story_003_s3_given_ffzff_string_when_submitted_then_rejected(
+    monkeypatch, capsys
+):
+    """COMMAND-STORY-003-S3: Validation rejects on the first unrecognised character."""
+    # GIVEN grid 10x10, no obstacles, rover at (0,0) facing N, command string FFZFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFZFF",
+    ]
+
+    # WHEN the operator submits the command string FFZFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN entire string is rejected; no F before Z executed; error on stderr
+    assert exit_code == 1
+    assert "Z" in captured.err
+    assert captured.out == ""
