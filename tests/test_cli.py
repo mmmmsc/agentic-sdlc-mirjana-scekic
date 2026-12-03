@@ -2536,3 +2536,38 @@ def test_command_fe_005_2_s1_given_invalid_position_when_cli_runs_then_stderr_er
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_fe_005_2_s2_given_runtime_error_when_propagates_then_no_catch(
+    monkeypatch,
+):
+    """COMMAND-FE-005.2-S2: CLI allows unhandled exceptions to propagate."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN an unhandled exception raised during domain execution
+    def boom(*a, **kw):
+        raise RuntimeError("unexpected defect")
+
+    monkeypatch.setattr(cp.CommandProcessor, "execute", boom)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "mars_rover",
+            "--position",
+            "0",
+            "0",
+            "--direction",
+            "N",
+            "--grid",
+            "10",
+            "10",
+            "--commands",
+            "F",
+        ],
+    )
+
+    # WHEN the exception propagates to the top level
+    # THEN the CLI allows the exception to propagate (not caught as ValueError)
+    with pytest.raises(RuntimeError, match="unexpected defect"):
+        main()
