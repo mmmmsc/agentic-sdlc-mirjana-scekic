@@ -1610,3 +1610,202 @@ def test_grid_story_001_s6_given_rover_west_at_4_0_when_b_then_wraps_to_0_0(
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: W\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_grid_infra_002_1_s1_given_obstacle_first_run_when_second_run_no_obstacles_then_no_carryover(  # noqa: E501
+    monkeypatch, capsys
+):
+    """GRID-INFRA-002.1-S1: Obstacle set is not retained after the process exits."""
+    # GIVEN a first execution uses a 10 x 10 grid with an obstacle at (0, 2),
+    # rover at (0, 0) facing North, and command string FFF
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "0",
+        "2",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution halts at (0, 1) due to the obstacle at (0, 2)
+    assert exit_code_first == 0
+    assert captured_first.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
+
+    # WHEN a second execution uses a 10 x 10 grid with no obstacles,
+    # rover at (0, 0) facing North, and command string FFF
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution has no obstacle at (0, 2):
+    # all three commands execute and the rover's final position is (0, 3);
+    # no persistent storage is read or written
+    assert exit_code_second == 0
+    assert captured_second.out == "Position: (0, 3)\nDirection: N\nObstacle: None\n"
+    assert captured_second.err == ""
+
+
+def test_grid_fe_002_1_s1_given_obstacle_result_when_cli_displays_then_halt_to_stdout(
+    monkeypatch, capsys
+):
+    """GRID-FE-002.1-S1: Display halt result with obstacle position."""
+    # GIVEN the Command Processor returns position (0, 1), orientation North,
+    # and obstacle position (0, 2) — produced by a 10 x 10 grid with an
+    # obstacle at (0, 2), rover at (0, 0) facing North, command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "0",
+        "2",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the CLI receives the obstacle result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes the last valid position (0, 1) to stdout,
+    # the orientation North to stdout, and the obstacle position (0, 2) to stdout;
+    # the obstacle outcome is not reported as a validation error or runtime error
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
+    assert captured.err == ""
+
+
+def test_grid_story_002_s1_given_obstacle_at_0_2_when_fff_submitted_then_halts(
+    monkeypatch, capsys
+):
+    """GRID-STORY-002-S1: Rover halts before an obstacle in a straight path."""
+    # GIVEN the grid is 10 x 10 with an obstacle at (0, 2),
+    # the rover starts at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "0",
+        "2",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the rover moves to (0, 1) on the first command,
+    # halts before (0, 2) on the second command, and the result
+    # carries position (0, 1), orientation North, and obstacle (0, 2)
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
+    assert captured.err == ""
+
+
+def test_grid_story_002_s2_given_no_obstacle_when_fff_submitted_then_moves_freely(
+    monkeypatch, capsys
+):
+    """GRID-STORY-002-S2: Rover moves freely when no obstacle is present."""
+    # GIVEN the grid is 10 x 10 with no obstacles,
+    # the rover starts at (0, 0) facing North, and command string FFF
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the operator submits the command sequence FFF
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN all three commands execute and the rover's final position is (0, 3),
+    # orientation North, and the result indicates no obstacle was encountered
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 3)\nDirection: N\nObstacle: None\n"
+    assert captured.err == ""
+
+
+def test_grid_story_002_s3_given_obstacle_at_wrapped_cell_when_f_south_then_halts(
+    monkeypatch, capsys
+):
+    """GRID-STORY-002-S3: Rover halts before an obstacle reached by wrapping."""
+    # GIVEN the grid is 5 x 5 with an obstacle at (0, 4),
+    # the rover starts at (0, 0) facing South, and command string F
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "S",
+        "--grid",
+        "5",
+        "5",
+        "--obstacles",
+        "0",
+        "4",
+        "--commands",
+        "F",
+    ]
+
+    # WHEN the operator submits command F
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the raw target (0, -1) wraps to (0, 4), which is blocked;
+    # the rover halts at (0, 0) facing South and reports obstacle at (0, 4)
+    assert exit_code == 0
+    assert captured.out == "Position: (0, 0)\nDirection: S\nObstacle: (0, 4)\n"
+    assert captured.err == ""
