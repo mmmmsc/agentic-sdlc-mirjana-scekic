@@ -2439,3 +2439,35 @@ def test_command_story_004_s14_given_start_on_obstacle_when_submitted_then_error
     assert exit_code == 1
     assert "Error:" in captured.err
     assert captured.out == ""
+
+
+def test_command_fe_005_1_s1_given_success_result_when_cli_runs_then_stdout_has_state(
+    monkeypatch, capsys
+):
+    """COMMAND-FE-005.1-S1: CLI writes position, orientation, no obstacle to stdout."""
+    # GIVEN CP returns position (2,2), orientation E, no obstacle
+    argv = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFRFF",
+    ]
+
+    # WHEN the CLI receives the execution result
+    monkeypatch.setattr(sys, "argv", argv)
+    exit_code = main()
+    captured = capsys.readouterr()
+
+    # THEN the CLI writes position, orientation, obstacle status to stdout
+    assert exit_code == 0
+    assert "Position: (2, 2)" in captured.out
+    assert "Direction: E" in captured.out
+    assert "Obstacle: None" in captured.out
+    assert captured.err == ""
