@@ -1610,3 +1610,62 @@ def test_grid_story_001_s6_given_rover_west_at_4_0_when_b_then_wraps_to_0_0(
     assert exit_code == 0
     assert captured.out == "Position: (0, 0)\nDirection: W\nObstacle: None\n"
     assert captured.err == ""
+
+
+def test_grid_infra_002_1_s1_given_obstacle_first_run_when_second_run_no_obstacles_then_no_carryover(  # noqa: E501
+    monkeypatch, capsys
+):
+    """GRID-INFRA-002.1-S1: Obstacle set is not retained after the process exits."""
+    # GIVEN a first execution uses a 10 x 10 grid with an obstacle at (0, 2),
+    # rover at (0, 0) facing North, and command string FFF
+    argv_first = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--obstacles",
+        "0",
+        "2",
+        "--commands",
+        "FFF",
+    ]
+
+    # WHEN the first execution runs
+    monkeypatch.setattr(sys, "argv", argv_first)
+    exit_code_first = main()
+    captured_first = capsys.readouterr()
+
+    # THEN the first execution halts at (0, 1) due to the obstacle at (0, 2)
+    assert exit_code_first == 0
+    assert captured_first.out == "Position: (0, 1)\nDirection: N\nObstacle: (0, 2)\n"
+
+    # WHEN a second execution uses a 10 x 10 grid with no obstacles,
+    # rover at (0, 0) facing North, and command string FFF
+    argv_second = [
+        "mars_rover",
+        "--position",
+        "0",
+        "0",
+        "--direction",
+        "N",
+        "--grid",
+        "10",
+        "10",
+        "--commands",
+        "FFF",
+    ]
+    monkeypatch.setattr(sys, "argv", argv_second)
+    exit_code_second = main()
+    captured_second = capsys.readouterr()
+
+    # THEN the second execution has no obstacle at (0, 2):
+    # all three commands execute and the rover's final position is (0, 3);
+    # no persistent storage is read or written
+    assert exit_code_second == 0
+    assert captured_second.out == "Position: (0, 3)\nDirection: N\nObstacle: None\n"
+    assert captured_second.err == ""
