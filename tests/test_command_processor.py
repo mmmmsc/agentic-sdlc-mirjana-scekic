@@ -652,3 +652,17 @@ def test_command_be_004_1_s4_given_zero_grid_width_when_validated_then_rejected(
     # Also check -1
     with pytest.raises(ValueError):
         processor.execute(Position(0, 0), "N", -1, 5, set(), "F")
+
+
+def test_command_be_004_1_s5_given_origin_position_when_validated_then_accepted():
+    """COMMAND-BE-004.1-S5: Non-negative integer starting coordinates are accepted."""
+    # GIVEN grid 10x10, position (0,0), orientation N, no obstacles
+    processor = CommandProcessor()
+
+    # WHEN the Command Processor validates the starting position
+    result = processor.execute(Position(0, 0), "N", 10, 10, set(), "F")
+
+    # THEN validation succeeds and position (0,0) is accepted
+    assert result.position == Position(0, 1)
+    assert result.direction == Direction.N
+    assert result.obstacle is None
