@@ -68,3 +68,77 @@ def test_rover_be_003_2_s4_given_south_move_off_edge_when_wrapped_then_blocked()
     assert result.position == Position(0, 0)
     assert result.direction == Direction.S
     assert result.obstacle == Position(0, 4)
+
+
+def test_grid_be_001_1_s1_given_5x5_grid_when_wrap_y_minus_1_then_returns_0_4():
+    """GRID-BE-001.1-S1: y below zero wraps to maximum y."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (0, -1)
+    result = grid.wrap(Position(0, -1))
+
+    # THEN the returned position is (0, 4)
+    assert result == Position(0, 4)
+
+
+def test_grid_be_001_1_s2_given_5x5_grid_when_wrap_y_equals_height_then_returns_0_0():
+    """GRID-BE-001.1-S2: y equal to height wraps to zero."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (0, 5)
+    result = grid.wrap(Position(0, 5))
+
+    # THEN the returned position is (0, 0)
+    assert result == Position(0, 0)
+
+
+def test_grid_be_001_1_s3_given_5x5_grid_when_wrap_x_minus_1_then_returns_4_0():
+    """GRID-BE-001.1-S3: x below zero wraps to maximum x."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (-1, 0)
+    result = grid.wrap(Position(-1, 0))
+
+    # THEN the returned position is (4, 0)
+    assert result == Position(4, 0)
+
+
+def test_grid_be_001_1_s4_given_5x5_grid_when_wrap_x_equals_width_then_returns_0_0():
+    """GRID-BE-001.1-S4: x equal to width wraps to zero."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (5, 0)
+    result = grid.wrap(Position(5, 0))
+
+    # THEN the returned position is (0, 0)
+    assert result == Position(0, 0)
+
+
+def test_grid_be_001_1_s5_given_5x5_grid_when_wrap_in_bounds_then_unchanged():
+    """GRID-BE-001.1-S5: In-bounds coordinate is returned unchanged."""
+    # GIVEN a Mars Grid constructed with dimensions 5 x 5 and no obstacles
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called with the raw target position (2, 3)
+    result = grid.wrap(Position(2, 3))
+
+    # THEN the returned position is (2, 3)
+    assert result == Position(2, 3)
+
+
+def test_grid_be_001_1_s6_given_direct_construction_when_wrap_called_then_no_io():
+    """GRID-BE-001.1-S6: Mars Grid tested in isolation from Rover Controller and CLI."""
+    # GIVEN a Mars Grid instance is constructed directly with dimensions 5 x 5
+    # and no obstacles; no Rover Controller, Command Processor, or CLI is involved
+    grid = MarsGrid(width=5, height=5, obstacles=set())
+
+    # WHEN the wrap query is called directly with position (0, -1)
+    result = grid.wrap(Position(0, -1))
+
+    # THEN the returned position is (0, 4);
+    # no subprocess interaction or I/O setup is required
+    assert result == Position(0, 4)
