@@ -495,3 +495,36 @@ def test_command_be_003_1_s2_given_fxf_string_when_validated_then_rejects_x(
     assert "X" in str(exc_info.value)
     assert len(grid_calls) == 0
     assert len(rover_calls) == 0
+
+
+def test_command_be_003_1_s3_given_ffzff_string_when_validated_then_rejects_z(
+    monkeypatch,
+):
+    """COMMAND-BE-003.1-S3: Unrecognised char mid-string prevents all commands."""
+    import mars_rover.command_processor as cp
+
+    # GIVEN all starting parameters are valid and command string is FFZFF
+    grid_calls = []
+    rover_calls = []
+
+    class FakeGrid:
+        def __init__(self, *a, **kw):
+            grid_calls.append(a)
+
+    class FakeRover:
+        def __init__(self, *a, **kw):
+            rover_calls.append(a)
+
+    monkeypatch.setattr(cp, "MarsGrid", FakeGrid)
+    monkeypatch.setattr(cp, "RoverController", FakeRover)
+
+    processor = cp.CommandProcessor()
+
+    # WHEN the Command Processor validates the command string FFZFF
+    with pytest.raises(ValueError) as exc_info:
+        processor.execute(Position(0, 0), Direction.N, 10, 10, set(), "FFZFF")
+
+    # THEN a validation error is returned, Grid and Rover are not constructed
+    assert "Z" in str(exc_info.value)
+    assert len(grid_calls) == 0
+    assert len(rover_calls) == 0
