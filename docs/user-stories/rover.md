@@ -17,12 +17,12 @@ Domain: **Rover Controller** — rover state, movement rules, rotation, obstacle
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 5.4.3 - Rover Controller](../../architecture/05-building-block-view.md#543-rover-controller)
-- [Chapter 5.4.4 - Mars Grid](../../architecture/05-building-block-view.md#544-mars-grid)
-- [Chapter 6.4 - Obstacle Detection and Execution Termination](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
-- [Chapter 8.3.2 - Obstacle Outcomes](../../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes)
-- [Chapter 10.3 (QS-04)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
-- [ADR-003 - Boundary Wrapping and Obstacle Handling](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+- [Chapter 5.4.3 - Rover Controller](../architecture/05-building-block-view.md#543-rover-controller)
+- [Chapter 5.4.4 - Mars Grid](../architecture/05-building-block-view.md#544-mars-grid)
+- [Chapter 6.4 - Obstacle Detection and Execution Termination](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
+- [Chapter 8.3.2 - Obstacle Outcomes](../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes)
+- [Chapter 10.3 (QS-04)](../architecture/10-quality-requirements.md#103-quality-scenarios)
+- [ADR-003 - Boundary Wrapping and Obstacle Handling](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 ### Original User Story
 
@@ -35,7 +35,7 @@ SO THAT I know exactly where the rover halted and what blocked its path.
 
 **Scenario ID:** ROVER-STORY-003-S1
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 10.3 (QS-04)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 10.3 (QS-04)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The grid is 10 x 10.
@@ -57,7 +57,7 @@ SO THAT I know exactly where the rover halted and what blocked its path.
 
 **Scenario ID:** ROVER-STORY-003-S2
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller)
 
 **GIVEN**
 * The grid is 10 x 10.
@@ -78,7 +78,7 @@ SO THAT I know exactly where the rover halted and what blocked its path.
 
 **Scenario ID:** ROVER-STORY-003-S3
 
-**Architecture Reference:** [Chapter 8.3.2](../../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 8.3.2](../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 10 x 10.
@@ -103,7 +103,7 @@ SO THAT I know exactly where the rover halted and what blocked its path.
 
 **Parent Story:** ROVER-STORY-003
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.2](../../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.3.2](../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the rover's last valid position, its orientation, and the
@@ -114,7 +114,7 @@ SO THAT I know where the rover stopped and what blocked it.
 
 **Scenario ID:** ROVER-FE-003.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns a result indicating
@@ -137,7 +137,7 @@ SO THAT I know where the rover stopped and what blocked it.
 
 **Scenario ID:** ROVER-FE-003.1-S2
 
-**Architecture Reference:** [Chapter 8.3.2](../../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 8.3.2](../architecture/08-cross-cutting-concepts.md#832-obstacle-outcomes), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns an obstacle result.
@@ -158,7 +158,7 @@ SO THAT I know where the rover stopped and what blocked it.
 
 **Parent Story:** ROVER-STORY-003
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 AS A Developer
 I WANT the Rover Controller to halt immediately when the Mars Grid reports
@@ -169,7 +169,7 @@ SO THAT obstacle outcomes can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-003.1-S1
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 10.3 (QS-04)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 10.3 (QS-04)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -192,7 +192,7 @@ SO THAT obstacle outcomes can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-003.1-S2
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -213,7 +213,7 @@ SO THAT obstacle outcomes can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-003.1-S3
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -234,7 +234,7 @@ SO THAT obstacle outcomes can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-003.1-S4
 
-**Architecture Reference:** [Chapter 10.3 (QS-07)](../../architecture/10-quality-requirements.md#103-quality-scenarios), [Chapter 8.6](../../architecture/08-cross-cutting-concepts.md#86-testability)
+**Architecture Reference:** [Chapter 10.3 (QS-07)](../architecture/10-quality-requirements.md#103-quality-scenarios), [Chapter 8.6](../architecture/08-cross-cutting-concepts.md#86-testability)
 
 **GIVEN**
 * A 10 x 10 Mars Grid instance is constructed directly with an
@@ -256,7 +256,7 @@ SO THAT obstacle outcomes can be verified in unit tests without I/O.
 
 **Parent Story:** ROVER-STORY-003
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 AS A Developer
 I WANT the Mars Grid to correctly report whether a given position is
@@ -267,7 +267,7 @@ SO THAT the Rover Controller can halt before entering that cell.
 
 **Scenario ID:** ROVER-BE-003.2-S1
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 10 x 10
@@ -283,7 +283,7 @@ SO THAT the Rover Controller can halt before entering that cell.
 
 **Scenario ID:** ROVER-BE-003.2-S2
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 10 x 10
@@ -299,7 +299,7 @@ SO THAT the Rover Controller can halt before entering that cell.
 
 **Scenario ID:** ROVER-BE-003.2-S3
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 10 x 10
@@ -318,7 +318,7 @@ SO THAT the Rover Controller can halt before entering that cell.
 
 **Scenario ID:** ROVER-BE-003.2-S4
 
-**Architecture Reference:** [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary)
+**Architecture Reference:** [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5
@@ -344,7 +344,7 @@ SO THAT the Rover Controller can halt before entering that cell.
 
 **Parent Story:** ROVER-STORY-003
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT obstacle positions to be held in memory only for the duration of
@@ -355,7 +355,7 @@ SO THAT obstacle configurations from one run cannot affect another run.
 
 **Scenario ID:** ROVER-INFRA-003.1-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution uses a 10 x 10 grid with an obstacle at (0, 2).
@@ -379,9 +379,9 @@ SO THAT obstacle configurations from one run cannot affect another run.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Applicable — in-memory only | ROVER-INFRA-003.1 |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Deployment and diagnostic output infrastructure is established by
@@ -406,12 +406,12 @@ The obstacle result is a normal execution outcome written to stdout
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-2)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 4.5 - Domain Model](../../architecture/04-solution-strategy.md#45-domain-model)
-- [Chapter 5.4.3 - Rover Controller](../../architecture/05-building-block-view.md#543-rover-controller)
-- [Chapter 6.2 - Successful Command Sequence Execution](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
-- [Chapter 10.3 (QS-01)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
-- [ADR-003 - Boundary Wrapping and Obstacle Handling](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+- [Chapter 1.2 - Requirements Overview (FR-2)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 4.5 - Domain Model](../architecture/04-solution-strategy.md#45-domain-model)
+- [Chapter 5.4.3 - Rover Controller](../architecture/05-building-block-view.md#543-rover-controller)
+- [Chapter 6.2 - Successful Command Sequence Execution](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+- [Chapter 10.3 (QS-01)](../architecture/10-quality-requirements.md#103-quality-scenarios)
+- [ADR-003 - Boundary Wrapping and Obstacle Handling](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 ### Original User Story
 
@@ -424,7 +424,7 @@ SO THAT I can navigate the rover to any reachable position on the grid.
 
 **Scenario ID:** ROVER-STORY-001-S1
 
-**Architecture Reference:** [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 10.3 (QS-01)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 10.3 (QS-01)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -443,7 +443,7 @@ SO THAT I can navigate the rover to any reachable position on the grid.
 
 **Scenario ID:** ROVER-STORY-001-S2
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -462,7 +462,7 @@ SO THAT I can navigate the rover to any reachable position on the grid.
 
 **Scenario ID:** ROVER-STORY-001-S3
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -481,7 +481,7 @@ SO THAT I can navigate the rover to any reachable position on the grid.
 
 **Scenario ID:** ROVER-STORY-001-S4
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -500,7 +500,7 @@ SO THAT I can navigate the rover to any reachable position on the grid.
 
 **Scenario ID:** ROVER-STORY-001-S5
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -523,7 +523,7 @@ SO THAT I can navigate the rover to any reachable position on the grid.
 
 **Parent Story:** ROVER-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the rover's final position and orientation after submitting
@@ -534,7 +534,7 @@ SO THAT I can confirm the rover moved in the expected direction.
 
 **Scenario ID:** ROVER-FE-001.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns position (0, 1),
@@ -556,7 +556,7 @@ SO THAT I can confirm the rover moved in the expected direction.
 
 **Parent Story:** ROVER-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 AS A Developer
 I WANT the Rover Controller to calculate the correct target position for
@@ -567,7 +567,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S1
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 10.3 (QS-01)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 10.3 (QS-01)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -586,7 +586,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S2
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 2),
@@ -605,7 +605,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S3
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -624,7 +624,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S4
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 5),
@@ -643,7 +643,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S5
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (5, 0),
@@ -662,7 +662,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S6
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (3, 3),
@@ -681,7 +681,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S7
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (3, 3),
@@ -700,7 +700,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S8
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (3, 3),
@@ -719,7 +719,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S9
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (3, 3),
@@ -738,7 +738,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-001.1-S10
 
-**Architecture Reference:** [Chapter 8.6](../../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-07)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 8.6](../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-07)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * A 10 x 10 Mars Grid instance is constructed directly
@@ -763,7 +763,7 @@ SO THAT movement rules can be verified in unit tests without I/O.
 
 **Parent Story:** ROVER-STORY-001
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT the rover's position and orientation to exist only in memory for
@@ -774,7 +774,7 @@ SO THAT movement results from one run do not carry over to another run.
 
 **Scenario ID:** ROVER-INFRA-001.1-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution starts with position (0, 0), orientation North,
@@ -795,9 +795,9 @@ SO THAT movement results from one run do not carry over to another run.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Applicable — in-memory only | ROVER-INFRA-001.1 |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Deployment and diagnostic output infrastructure is established by
@@ -821,11 +821,11 @@ state between runs.
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-3)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 4.5 - Domain Model](../../architecture/04-solution-strategy.md#45-domain-model)
-- [Chapter 5.4.3 - Rover Controller](../../architecture/05-building-block-view.md#543-rover-controller)
-- [Chapter 6.2 - Successful Command Sequence Execution](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
-- [Chapter 10.3 (QS-02)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+- [Chapter 1.2 - Requirements Overview (FR-3)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 4.5 - Domain Model](../architecture/04-solution-strategy.md#45-domain-model)
+- [Chapter 5.4.3 - Rover Controller](../architecture/05-building-block-view.md#543-rover-controller)
+- [Chapter 6.2 - Successful Command Sequence Execution](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+- [Chapter 10.3 (QS-02)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 ### Original User Story
 
@@ -838,7 +838,7 @@ commands.
 
 **Scenario ID:** ROVER-STORY-002-S1
 
-**Architecture Reference:** [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 10.3 (QS-02)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 10.3 (QS-02)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -857,7 +857,7 @@ commands.
 
 **Scenario ID:** ROVER-STORY-002-S2
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -876,7 +876,7 @@ commands.
 
 **Scenario ID:** ROVER-STORY-002-S3
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -899,7 +899,7 @@ commands.
 
 **Parent Story:** ROVER-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the rover's final orientation after submitting L or R commands
@@ -909,7 +909,7 @@ SO THAT I can confirm the rover is facing the expected direction.
 
 **Scenario ID:** ROVER-FE-002.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns position (0, 0),
@@ -931,7 +931,7 @@ SO THAT I can confirm the rover is facing the expected direction.
 
 **Parent Story:** ROVER-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model), [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model), [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution)
 
 AS A Developer
 I WANT the Rover Controller to apply the correct 90-degree orientation
@@ -942,7 +942,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S1
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 10.3 (QS-02)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 10.3 (QS-02)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -961,7 +961,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S2
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -980,7 +980,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S3
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -999,7 +999,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S4
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -1018,7 +1018,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S5
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -1037,7 +1037,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S6
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -1056,7 +1056,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S7
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -1075,7 +1075,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S8
 
-**Architecture Reference:** [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../../architecture/04-solution-strategy.md#45-domain-model)
+**Architecture Reference:** [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller), [Chapter 4.5](../architecture/04-solution-strategy.md#45-domain-model)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -1094,7 +1094,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Scenario ID:** ROVER-BE-002.1-S9
 
-**Architecture Reference:** [Chapter 6.2](../../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 5.4.3](../../architecture/05-building-block-view.md#543-rover-controller)
+**Architecture Reference:** [Chapter 6.2](../architecture/06-runtime-view.md#62-scenario-1-successful-command-sequence-execution), [Chapter 5.4.3](../architecture/05-building-block-view.md#543-rover-controller)
 
 **GIVEN**
 * The Rover Controller is constructed with position (0, 0),
@@ -1117,7 +1117,7 @@ SO THAT rotation rules can be verified in unit tests without I/O.
 
 **Parent Story:** ROVER-STORY-002
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT the rover's orientation to exist only in memory for the duration
@@ -1128,7 +1128,7 @@ SO THAT orientation changes from one run do not carry over to another run.
 
 **Scenario ID:** ROVER-INFRA-002.1-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution starts with position (0, 0), orientation North,
@@ -1150,9 +1150,9 @@ SO THAT orientation changes from one run do not carry over to another run.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Applicable — in-memory only | ROVER-INFRA-002.1 |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Deployment and diagnostic output infrastructure is established by

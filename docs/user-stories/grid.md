@@ -16,12 +16,12 @@ Domain: **Mars Grid** — grid dimensions, boundary wrapping, obstacle detection
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-4)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 5.4.4 - Mars Grid](../../architecture/05-building-block-view.md#544-mars-grid)
-- [Chapter 5.4.3 - Rover Controller](../../architecture/05-building-block-view.md#543-rover-controller)
-- [Chapter 6.3 - Movement Across a Grid Boundary with Wrapping](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping)
-- [Chapter 10.3 (QS-03)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
-- [ADR-003 - Boundary Wrapping and Obstacle Handling](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+- [Chapter 1.2 - Requirements Overview (FR-4)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 5.4.4 - Mars Grid](../architecture/05-building-block-view.md#544-mars-grid)
+- [Chapter 5.4.3 - Rover Controller](../architecture/05-building-block-view.md#543-rover-controller)
+- [Chapter 6.3 - Movement Across a Grid Boundary with Wrapping](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping)
+- [Chapter 10.3 (QS-03)](../architecture/10-quality-requirements.md#103-quality-scenarios)
+- [ADR-003 - Boundary Wrapping and Obstacle Handling](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 ### Original User Story
 
@@ -35,7 +35,7 @@ it being stopped by the edges.
 
 **Scenario ID:** GRID-STORY-001-S1
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [Chapter 10.3 (QS-03)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [Chapter 10.3 (QS-03)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * The grid is 5 x 5 with no obstacles.
@@ -54,7 +54,7 @@ it being stopped by the edges.
 
 **Scenario ID:** GRID-STORY-001-S2
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 5 x 5 with no obstacles.
@@ -73,7 +73,7 @@ it being stopped by the edges.
 
 **Scenario ID:** GRID-STORY-001-S3
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 5 x 5 with no obstacles.
@@ -92,7 +92,7 @@ it being stopped by the edges.
 
 **Scenario ID:** GRID-STORY-001-S4
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 5 x 5 with no obstacles.
@@ -111,7 +111,7 @@ it being stopped by the edges.
 
 **Scenario ID:** GRID-STORY-001-S5
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 5 x 5 with no obstacles.
@@ -130,7 +130,7 @@ it being stopped by the edges.
 
 **Scenario ID:** GRID-STORY-001-S6
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 5 x 5 with no obstacles.
@@ -153,7 +153,7 @@ it being stopped by the edges.
 
 **Parent Story:** GRID-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the rover's final position after it crosses a boundary
@@ -163,7 +163,7 @@ SO THAT I can confirm the wrap-around was applied correctly.
 
 **Scenario ID:** GRID-FE-001.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns position (0, 4),
@@ -185,7 +185,7 @@ SO THAT I can confirm the wrap-around was applied correctly.
 
 **Parent Story:** GRID-STORY-001
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 AS A Developer
 I WANT the Mars Grid wrap query to resolve any raw target coordinate to
@@ -196,7 +196,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Scenario ID:** GRID-BE-001.1-S1
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [Chapter 10.3 (QS-03)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [Chapter 10.3 (QS-03)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5 and no obstacles.
@@ -211,7 +211,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Scenario ID:** GRID-BE-001.1-S2
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5 and no obstacles.
@@ -226,7 +226,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Scenario ID:** GRID-BE-001.1-S3
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5 and no obstacles.
@@ -241,7 +241,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Scenario ID:** GRID-BE-001.1-S4
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5 and no obstacles.
@@ -256,7 +256,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Scenario ID:** GRID-BE-001.1-S5
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5 and no obstacles.
@@ -271,7 +271,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Scenario ID:** GRID-BE-001.1-S6
 
-**Architecture Reference:** [Chapter 8.6](../../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-06)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 8.6](../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-06)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * A Mars Grid instance is constructed directly with
@@ -293,7 +293,7 @@ SO THAT the Rover Controller always receives a valid grid position.
 
 **Parent Story:** GRID-STORY-001
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT the Mars Grid dimensions to exist only in memory for the duration
@@ -304,7 +304,7 @@ SO THAT grid configuration from one run does not carry over to another run.
 
 **Scenario ID:** GRID-INFRA-001.1-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution uses a 5 x 5 grid, rover at (0, 0) facing South,
@@ -326,9 +326,9 @@ SO THAT grid configuration from one run does not carry over to another run.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Applicable — in-memory only | GRID-INFRA-001.1 |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Deployment and diagnostic output infrastructure is established by
@@ -352,11 +352,11 @@ dimension state between runs.
 **Status:** Approved
 
 **Architecture References:**
-- [Chapter 1.2 - Requirements Overview (FR-5)](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 5.4.4 - Mars Grid](../../architecture/05-building-block-view.md#544-mars-grid)
-- [Chapter 5.4.3 - Rover Controller](../../architecture/05-building-block-view.md#543-rover-controller)
-- [Chapter 6.4 - Obstacle Detection and Execution Termination](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
-- [ADR-003 - Boundary Wrapping and Obstacle Handling](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+- [Chapter 1.2 - Requirements Overview (FR-5)](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 5.4.4 - Mars Grid](../architecture/05-building-block-view.md#544-mars-grid)
+- [Chapter 5.4.3 - Rover Controller](../architecture/05-building-block-view.md#543-rover-controller)
+- [Chapter 6.4 - Obstacle Detection and Execution Termination](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination)
+- [ADR-003 - Boundary Wrapping and Obstacle Handling](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 ### Original User Story
 
@@ -369,7 +369,7 @@ SO THAT the rover navigates correctly around terrain features.
 
 **Scenario ID:** GRID-STORY-002-S1
 
-**Architecture Reference:** [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 10 x 10 with an obstacle at (0, 2).
@@ -389,7 +389,7 @@ SO THAT the rover navigates correctly around terrain features.
 
 **Scenario ID:** GRID-STORY-002-S2
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 10 x 10 with no obstacles.
@@ -409,7 +409,7 @@ SO THAT the rover navigates correctly around terrain features.
 
 **Scenario ID:** GRID-STORY-002-S3
 
-**Architecture Reference:** [Chapter 6.3](../../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [Chapter 6.4](../../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 6.3](../architecture/06-runtime-view.md#63-scenario-2-movement-across-a-grid-boundary-with-wrapping), [Chapter 6.4](../architecture/06-runtime-view.md#64-scenario-3-obstacle-detection-and-execution-termination), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * The grid is 5 x 5 with an obstacle at (0, 4).
@@ -432,7 +432,7 @@ SO THAT the rover navigates correctly around terrain features.
 
 **Parent Story:** GRID-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 AS A Rover Operator
 I WANT to see the rover's last valid position and the obstacle position
@@ -443,7 +443,7 @@ SO THAT I know what terrain feature stopped the rover.
 
 **Scenario ID:** GRID-FE-002.1-S1
 
-**Architecture Reference:** [Chapter 5.4.1](../../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
+**Architecture Reference:** [Chapter 5.4.1](../architecture/05-building-block-view.md#541-cli-interface-layer), [Chapter 8.4](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostic-output)
 
 **GIVEN**
 * The Command Processor returns position (0, 1),
@@ -467,7 +467,7 @@ SO THAT I know what terrain feature stopped the rover.
 
 **Parent Story:** GRID-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 AS A Developer
 I WANT the Mars Grid obstacle-check query to return the correct blocked
@@ -479,7 +479,7 @@ defensive checks.
 
 **Scenario ID:** GRID-BE-002.1-S1
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 10 x 10
@@ -495,7 +495,7 @@ defensive checks.
 
 **Scenario ID:** GRID-BE-002.1-S2
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 10 x 10
@@ -511,7 +511,7 @@ defensive checks.
 
 **Scenario ID:** GRID-BE-002.1-S3
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 10 x 10
@@ -529,7 +529,7 @@ defensive checks.
 
 **Scenario ID:** GRID-BE-002.1-S4
 
-**Architecture Reference:** [Chapter 8.6](../../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-06)](../../architecture/10-quality-requirements.md#103-quality-scenarios)
+**Architecture Reference:** [Chapter 8.6](../architecture/08-cross-cutting-concepts.md#86-testability), [Chapter 10.3 (QS-06)](../architecture/10-quality-requirements.md#103-quality-scenarios)
 
 **GIVEN**
 * A Mars Grid instance is constructed directly with
@@ -547,7 +547,7 @@ defensive checks.
 
 **Parent Story:** GRID-STORY-002
 
-**Architecture Reference:** [Chapter 5.4.4](../../architecture/05-building-block-view.md#544-mars-grid), [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.4.4](../architecture/05-building-block-view.md#544-mars-grid), [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 AS A Developer
 I WANT the Mars Grid obstacle-check query to always receive an already-wrapped
@@ -558,7 +558,7 @@ SO THAT the obstacle check operates on a valid in-bounds position.
 
 **Scenario ID:** GRID-BE-002.2-S1
 
-**Architecture Reference:** [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5
@@ -579,7 +579,7 @@ SO THAT the obstacle check operates on a valid in-bounds position.
 
 **Scenario ID:** GRID-BE-002.2-S2
 
-**Architecture Reference:** [Chapter 5.5](../../architecture/05-building-block-view.md#55-interface-summary), [ADR-003](../../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
+**Architecture Reference:** [Chapter 5.5](../architecture/05-building-block-view.md#55-interface-summary), [ADR-003](../architecture/09-architecture-decisions.md#adr-003-boundary-wrapping-and-obstacle-handling)
 
 **GIVEN**
 * A Mars Grid is constructed with dimensions 5 x 5
@@ -604,7 +604,7 @@ SO THAT the obstacle check operates on a valid in-bounds position.
 
 **Parent Story:** GRID-STORY-002
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 AS A Developer
 I WANT obstacle positions to exist only in memory for the current run
@@ -614,7 +614,7 @@ SO THAT obstacle configurations do not carry over between runs.
 
 **Scenario ID:** GRID-INFRA-002.1-S1
 
-**Architecture Reference:** [Chapter 7.6](../../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
+**Architecture Reference:** [Chapter 7.6](../architecture/07-deployment-view.md#76-in-memory-state-management), [Chapter 8.8](../architecture/08-cross-cutting-concepts.md#88-state-management-and-separation-of-responsibilities)
 
 **GIVEN**
 * A first execution uses a 10 x 10 grid with an obstacle at (0, 2),
@@ -636,9 +636,9 @@ SO THAT obstacle configurations do not carry over between runs.
 
 | Area | Applicability | Coverage |
 |---|---|---|
-| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-application-deployment) |
+| Deployment | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.1](command.md#command-infra-0011---local-docker-based-deployment-and-test-execution) |
 | Data store | Applicable — in-memory only | GRID-INFRA-002.1 |
-| Event handling | Not applicable | [Chapter 7.7](../../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
+| Event handling | Not applicable | [Chapter 7.7](../architecture/07-deployment-view.md#77-infrastructure-dependencies) |
 | Monitoring and observability | Shared with COMMAND-STORY-001 | [COMMAND-INFRA-001.3](command.md#command-infra-0013---diagnostic-output) |
 
 Deployment and diagnostic output infrastructure is established by
